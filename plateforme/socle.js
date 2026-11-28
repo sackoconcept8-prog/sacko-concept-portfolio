@@ -108,7 +108,7 @@ function coTitreMenu(k,t){const R=coS().renommer||{};return R[k]?coL(R[k]):t}
 /* ---------- Barre d'outils : notifications + demande sur mesure ---------- */
 let CO_NB_NOTIFS=0,CO_NB_SUP=0;
 function coOutils(){if(!CTX)return'';return`<span class="co-barre"><button type="button" class="co-ico" title="${esc(L('Notifications','Notifications'))}" onclick="aller('co_notifs')">${svg('co_notifs')}${CO_NB_NOTIFS?`<b>${CO_NB_NOTIFS>99?'99+':CO_NB_NOTIFS}</b>`:''}</button>
-  <button type="button" class="co-ico" title="${esc(L('Aide et support','Help & support'))}" onclick="coSupport()" id="co-sup-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 014.6 1.3c0 1.7-2.1 2-2.1 3.2M12 17h.01"/></svg>${CO_NB_SUP?`<b>${CO_NB_SUP}</b>`:''}</button>
+  ${window.ILANO_DEMO?'':`<button type="button" class="co-ico" title="${esc(L('Aide et support','Help & support'))}" onclick="coSupport()" id="co-sup-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1121 12z"/><path d="M9.5 9.5a2.5 2.5 0 014.6 1.3c0 1.7-2.1 2-2.1 3.2M12 17h.01"/></svg>${CO_NB_SUP?`<b>${CO_NB_SUP}</b>`:''}</button>`}
     <button type="button" class="btn sec pt" onclick="coDemander()" title="${esc(L('Demander une fonctionnalité','Request a feature'))}">💡 <span class="co-txt">${esc(L('Demander une fonctionnalité','Request a feature'))}</span></button></span>`}
 async function coCompterNotifs(){if(!CTX)return;try{const{count}=await sb.from('co_notifications').select('id',{count:'exact',head:true}).eq('espace_id',E()).eq('lu',false);
   const n=count||0;if(n!==CO_NB_NOTIFS){CO_NB_NOTIFS=n;document.querySelectorAll('.co-ico b').forEach(b=>b.textContent=n);if(!document.querySelector('.co-ico b')&&n&&document.querySelector('.co-ico'))document.querySelector('.co-ico').insertAdjacentHTML('beforeend',`<b>${n}</b>`)}}catch{}}
@@ -146,7 +146,7 @@ async function coSupport(){clearInterval(CO_SUP_T);
 /* Bandeau : la taille de l'équipe dépasse le pack */
 const CO_PACKS=[['demarrage',10,'Démarrage','Starter'],['pme',50,'PME','SME'],['croissance',500,'Croissance','Growth'],['entreprise',null,'Entreprise','Enterprise']];
 function coPackPour(n){return CO_PACKS.find(p=>p[1]===null||n<=p[1])}
-function coBandeaux(){if(!estGerant()||!CTX)return'';const lic=(CTX.licences||[]).find(l=>!l.inclus_dans);const n=+CTX.taille||0;
+function coBandeaux(){if(!estGerant()||!CTX||window.ILANO_DEMO)return'';const lic=(CTX.licences||[]).find(l=>!l.inclus_dans);const n=+CTX.taille||0;
   const max=lic?.employes_max??({'1-10':10,'11-50':50,'51-500':500}[CTX.espace.effectif]??null);
   if(!max||n<=max)return'';const p=coPackPour(n);
   return`<div class="rh-bandeau rap"><span>${esc(L(`📈 Votre équipe compte ${n} personnes : elle dépasse votre pack (${max} maximum). Le pack ${p[2]} est fait pour vous.`,`📈 Your team has ${n} people — more than your plan allows (${max} max). The ${p[3]} plan is made for you.`))}</span><button class="btn pt" onclick="aller('abonnement')">${esc(L('Voir le pack','See the plan'))}</button></div>`}
@@ -887,6 +887,27 @@ function coInfoSecteur(){const o=$('#i-sect').selectedOptions[0];const m=o?.data
   else if(m==='generique')z.innerHTML=`✓ ${esc(L('Votre espace démarre avec le socle Ilano : clients, agenda, prestations, devis et factures, dépenses. Demandez ensuite les fonctionnalités propres à votre métier.','Your workspace starts with the Ilano core: customers, calendar, services, quotes & invoices, expenses. Then request the features your trade needs.'))}`;
 }
 function coModeleInscription(){return $('#i-sect').selectedOptions[0]?.dataset.modele||'commerce'}
+
+/* ---------- Démonstration publique (?demo=secteur) ---------- */
+const CO_DEMO_EMAIL='demo@sackoconcept.com';
+const CO_DEMO_NOMS={hotel:['Hôtel','Hotel'],ecole:['École','School'],clinique:['Clinique','Clinic'],immobilier:['Immobilier','Real estate'],transport:['Transport','Transport'],beaute:['Salon de beauté','Beauty salon'],nettoyage:['Nettoyage','Cleaning'],commerce:['Commerce','Shop'],rh:['RH','HR']};
+async function coLancerDemo(secteur){
+  const z=document.createElement('div');z.id='demo-att';z.style.cssText='position:fixed;inset:0;background:#f5f7f6;display:grid;place-items:center;z-index:9999;font:600 16px "Plus Jakarta Sans",system-ui;color:#071E3E;text-align:center;padding:20px';
+  z.innerHTML=`<div><img src="ilano-icone.svg" alt="" style="width:64px;height:64px"><p>${esc(L('Ouverture de la démonstration…','Opening the demo…'))}</p></div>`;document.body.appendChild(z);
+  try{const r=await fetch(SB_URL+'/functions/v1/demo',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({secteur})});
+    const d=await r.json();if(!r.ok||!d.access_token)throw new Error(d.erreur||'demo');
+    await sb.auth.setSession({access_token:d.access_token,refresh_token:d.refresh_token});
+    if(d.espace_id)localStorageSet('espace',d.espace_id);
+    history.replaceState(null,'',location.pathname+(params.get('lang')?'?lang='+params.get('lang'):''));
+    z.remove();demarrer()}
+  catch(e){z.innerHTML=`<div><p>${esc(L('La démonstration n’a pas pu s’ouvrir. Vérifiez votre connexion et réessayez.','The demo could not open. Check your connection and try again.'))}</p><button class="btn" onclick="location.reload()">${esc(L('Réessayer','Try again'))}</button></div>`}
+}
+async function coDetecterDemo(){try{const{data:{session}}=await sb.auth.getSession();window.ILANO_DEMO=session?.user?.email===CO_DEMO_EMAIL}catch{window.ILANO_DEMO=false}return window.ILANO_DEMO}
+function coBandeauDemo(){if(!window.ILANO_DEMO||!CTX)return'';const m=CTX.espace.modele||'commerce';
+  return`<div class="co-demo"><div><b>👋 ${esc(L('Démonstration Ilano','Ilano demo'))} · ${esc(coL(CO_DEMO_NOMS[m]||['','']))}</b><br><small>${esc(L('Les données sont fictives : essayez tout, modifiez, ajoutez. Tout est remis à zéro chaque nuit.','Data is fictitious: try anything, edit, add. Everything resets every night.'))}</small></div>
+   <span class="co-demo-b"><a class="btn pt" href="#" onclick="coQuitterDemo('${m}');return false">${esc(L('Créer mon espace — 14 jours gratuits','Create my workspace — 14 days free'))}</a><a class="btn sec pt" target="_blank" href="https://wa.me/15054642331?text=${encodeURIComponent(L('Bonjour, j’ai vu la démonstration Ilano ('+coL(CO_DEMO_NOMS[m]||['',''])+') et j’aimerais en savoir plus.','Hello, I saw the Ilano demo ('+coL(CO_DEMO_NOMS[m]||['',''])+') and would like to know more.'))}">WhatsApp</a></span></div>`}
+async function coQuitterDemo(m){try{await sb.auth.signOut()}catch{}window.ILANO_DEMO=false;try{localStorage.removeItem('sc_espace')}catch{}location.href=location.pathname+'?secteur='+encodeURIComponent(m||'')+'&lang='+LANG}
+(()=>{const st=document.createElement('style');st.textContent=`.co-demo{background:#eef6ff;border:1px solid #b9e6fe;border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.co-demo small{color:var(--mut)}.co-demo-b{display:flex;gap:8px;flex-wrap:wrap}.co-demo-b a{text-decoration:none}`;document.head.appendChild(st)})();
 
 /* ---------- Table des vues ---------- */
 window.CO_VUES={co_accueil:coAccueil,co_agenda:coAgenda,co_clients:coClients,co_ressources:coRessources,co_prestations:coPrestations,co_factures:coFactures,

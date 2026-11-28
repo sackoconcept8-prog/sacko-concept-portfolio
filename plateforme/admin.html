@@ -31,6 +31,7 @@ main{max-width:1200px;margin:0 auto;padding:22px 18px 60px}
 .modale{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:440px}
 .grille2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.esp{grid-template-columns:44px 1fr}.esp img,.esp .ph{width:44px;height:44px}.acts{grid-column:1/-1;justify-content:flex-start}}
+.dm-liens>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f2f4f7;flex-wrap:wrap}.dm-liens small{color:var(--mut);word-break:break-all}
 </style>
 </head>
 <body>
@@ -253,8 +254,11 @@ function demos(){const z=$('#demos');
   z.innerHTML=`<h3 style="margin:0 0 4px">👁 Espaces de démonstration</h3><p style="color:var(--mut);margin:0 0 10px;font-size:14px">Un espace par secteur, rempli d'exemples. Ouvrez-le pour voir exactement ce que voit votre client, et pour faire vos démonstrations.</p>
    ${DEMOS.length?`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px">${DEMOS.map(x=>`<button class="btn sec" style="justify-content:flex-start;text-align:left;padding:12px" data-demo="${x.id}">${DEMO_IC[x.modele]||'✨'} <span><b>${esc(x.nom)}</b><br><small>${esc(x.modele)}</small></span></button>`).join('')}</div>`
     :'<p style="color:var(--mut)">Aucun espace de démonstration.</p>'}
+   ${DEMOS.length?`<h4 style="margin:16px 0 6px">🔗 Liens à envoyer aux clients</h4><p style="color:var(--mut);margin:0 0 8px;font-size:13px">Le client entre directement dans la démo de son secteur, sans compte ni mot de passe. Il peut tout essayer : les démos sont remises à zéro chaque nuit, et aucun e-mail ni SMS ne part depuis une démo.</p>
+    <div class="dm-liens">${DEMOS.map(x=>{const u=location.origin+'/plateforme/?demo='+x.modele;return`<div><span>${DEMO_IC[x.modele]||'✨'} <b>${esc(x.nom)}</b><br><small>${esc(u)}</small></span><span style="white-space:nowrap"><button class="btn sec pt" data-cp="${esc(u)}">Copier</button> <a class="btn sec pt" target="_blank" href="https://wa.me/?text=${encodeURIComponent('Découvrez Ilano, le logiciel de gestion pensé pour votre activité. Essayez la démonstration, sans inscription : '+u)}">WhatsApp</a></span></div>`}).join('')}</div>`:''}
    ${DEMOS.some(x=>x.modele==='ecole')?`<p style="font-size:14px;margin:12px 0 0">👨‍👩‍👧 Espace parents de la démo école (famille Mensah, 3 enfants) : <a href="/plateforme/parents.html?t=demo-famille-mensah" target="_blank">ouvrir</a> · code <b>1234</b></p>`:''}
    ${ROLE==='admin'?`<button class="btn lien pt" id="dm-reset" style="margin-top:10px">↻ ${DEMOS.length?'Remettre les démos à zéro':'Créer les espaces de démonstration'}</button>`:''}`;
+  document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.cp);b.textContent='Copié ✓'}catch{prompt('Copiez ce lien :',b.dataset.cp)}});
   document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('sc_espace',b.dataset.demo)}catch{}location.href='/plateforme/'});
   if($('#dm-reset'))$('#dm-reset').onclick=async()=>{if(DEMOS.length&&!confirm('Remettre toutes les démos à leur état de départ ? Ce que vous y avez ajouté sera effacé.'))return;
     $('#dm-reset').disabled=true;const{error}=await sb.rpc('ilano_reinitialiser_demos');if(error)alert(error.message);charger()};

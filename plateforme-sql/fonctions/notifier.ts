@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
     // ---------- Mot de passe oublié (sans connexion) ----------
     if (b.action === 'reset') {
       const email = String(b.email ?? '').trim().toLowerCase();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.endsWith('.membres.sackoconcept.com')) return rep({ ok: true });
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.endsWith('.membres.sackoconcept.com') || email === 'demo@sackoconcept.com') return rep({ ok: true });
       const retour = String(b.retour ?? '').startsWith(SITE) || String(b.retour ?? '').startsWith('https://www.sackoconcept.com') ? String(b.retour) : `${SITE}/plateforme/`;
       const { data, error } = await admin.auth.admin.generateLink({ type: 'recovery', email, options: { redirectTo: retour } });
       if (error || !data?.properties?.action_link) return rep({ ok: true }); // ne révèle pas si le compte existe
@@ -105,6 +105,8 @@ Deno.serve(async (req) => {
     if (!m) return rep({ erreur: t('Accès refusé', 'Access denied') }, 403);
     const es = m.espaces;
     const gerant = ['proprietaire', 'gerant'].includes(m.role);
+    // Démonstration publique : aucun envoi réel (sauf une demande de fonctionnalité, qui prévient SACKO CONCEPT).
+    if (u.email === 'demo@sackoconcept.com' && b.action !== 'demande') return rep({ erreur: t('Envoi désactivé dans la démonstration', 'Sending is disabled in the demo') }, 403);
 
     // ---------- Invitation d'un nouveau membre ----------
     if (b.action === 'invitation') {

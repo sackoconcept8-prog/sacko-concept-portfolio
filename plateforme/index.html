@@ -515,6 +515,7 @@ $('#f-reset').onsubmit=async ev=>{ev.preventDefault();if($('#r-pass').value!==$(
 /* ============ Démarrage de l'espace ============ */
 let ESPACES=[];
 async function demarrer(nouveau){
+  if(typeof coDetecterDemo==='function')await coDetecterDemo();
   const{data,error}=await sb.rpc('mes_espaces');
   if(error||!data?.length){await sb.auth.signOut();montrerAuth();$('#c-err').textContent=error?erreurMsg(error):'Aucun espace actif pour ce compte. Contactez le support Ilano.';return}
   const choisi=data.find(x=>x.espace.id===localStorageGet('espace'))||data[0];
@@ -550,7 +551,7 @@ function localStorageGet(k){try{return localStorage.getItem('sc_'+k)}catch{retur
 function localStorageSet(k,v){try{localStorage.setItem('sc_'+k,v)}catch{}}
 const ROLES={proprietaire:'Propriétaire',gerant:'Gérant',vendeur:'Vendeur',employe:'Employé'};
 const estGerant=()=>['proprietaire','gerant'].includes(CTX?.membre?.role);
-$('#deco').onclick=async()=>{await sb.auth.signOut();location.href=location.pathname+(params.get('e')?'?e='+params.get('e'):'')};
+$('#deco').onclick=async()=>{if(window.ILANO_DEMO&&typeof coQuitterDemo==='function')return coQuitterDemo(CTX?.espace?.modele);await sb.auth.signOut();location.href=location.pathname+(params.get('e')?'?e='+params.get('e'):'')};
 
 /* ============ Menu ============ */
 const IC={
@@ -570,7 +571,7 @@ function pages(){
   const r=CTX.logiciels.includes('rhpro');const emp=CTX.membre.role==='employe'&&r;
   const coP=coPrincipal(),co=coActif()&&coMod('clients');
   return [...(coP?coPages(g):[]),g&&!coP&&(a||!r)&&['accueil','Tableau de bord'],a&&!emp&&['caisse','Caisse'],a&&g&&['articles','Articles'],a&&g&&['mouvements','Entrées / sorties'],
-    a&&!emp&&['ventes','Ventes'],a&&!emp&&!co&&['clients','Clients'],...(r?rhPages(g):[]),...(!coP?coPages(g):[]),g&&['equipe','Équipe'],g&&['abonnement','Abonnement'],g&&['reglages','Mon espace'],...coPagesFin(g)].filter(Boolean).map(([k,t])=>[k,coTitreMenu(k,t)]);
+    a&&!emp&&['ventes','Ventes'],a&&!emp&&!co&&['clients','Clients'],...(r?rhPages(g):[]),...(!coP?coPages(g):[]),g&&!window.ILANO_DEMO&&['equipe','Équipe'],g&&!window.ILANO_DEMO&&['abonnement','Abonnement'],g&&!window.ILANO_DEMO&&['reglages','Mon espace'],...coPagesFin(g)].filter(Boolean).map(([k,t])=>[k,coTitreMenu(k,t)]);
 }
 function construireMenu(){
   $('#nav').innerHTML=pages().map(([k,t])=>[k,tr(t)]).map(([k,t])=>`<button data-v="${k}">${svg(k)}${t}</button>`).join('');
@@ -587,7 +588,7 @@ function entete(titre,btn=''){
   const e=CTX.espace;let bandeau='';
   if(e.statut==='essai'&&estGerant()){const j=Math.max(0,Math.ceil((new Date(e.essai_fin)-Date.now())/864e5));
     bandeau=`<div class="essai">⏳ Essai gratuit : <b>${j} jour${j>1?'s':''} restant${j>1?'s':''}</b>. <a href="#" onclick="aller('abonnement');return false">Choisir ma formule</a></div>`}
-  return bandeau+bandeauxLicence()+coBandeaux()+`<div class="entete"><h1>${titre}</h1><div>${btn}${coOutils()}</div></div>`;
+  return (window.ILANO_DEMO&&typeof coBandeauDemo==='function'?coBandeauDemo():bandeau+bandeauxLicence()+coBandeaux())+`<div class="entete"><h1>${titre}</h1><div>${btn}${coOutils()}</div></div>`;
 }
 const C=()=>$('#contenu');
 function modale(html,onOk){
@@ -899,7 +900,8 @@ let _pi=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(
 $('#installer').onclick=async()=>{if(!_pi)return;_pi.prompt();await _pi.userChoice;_pi=null;$('#installer').classList.add('cache')};
 window.addEventListener('appinstalled',()=>$('#installer').classList.add('cache'));
 rhInscriptionInit();coInscriptionInit();appliquerLangue();$('#i-lang').value=LANG;if(LANG==='en')$('#i-dev').value='USD';
-(async()=>{const{data:{session}}=await sb.auth.getSession();
+(async()=>{const dm=(params.get('demo')||'').toLowerCase();if(dm&&typeof coLancerDemo==='function'){coLancerDemo(dm);return}
+  const{data:{session}}=await sb.auth.getSession();
   if(session&&!location.hash.includes('type=recovery'))demarrer();else montrerAuth()})();
 </script>
 </body>
