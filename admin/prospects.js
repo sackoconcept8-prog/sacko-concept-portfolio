@@ -126,6 +126,7 @@ async function pSave(r,ch){
 const P_LV="v=6"; // changer ce numéro force WhatsApp à recharger l'aperçu des liens
 function pLinkFix(t,a){t=String(t).replace(/https?:\/\/(www\.)?sackoconcept\.com\/(securipro|btppro|nettopro)\/?(\?[^\s]*)?/g,(m,w,app)=>"https://www.sackoconcept.com/"+app+"/?"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?secteur=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?secteur="+sec+"&"+P_LV);
+  t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/site-web\.html(\?[^\s]*)?/g,"https://www.sackoconcept.com/site-web.html?"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?demo=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?demo="+sec+"&"+P_LV);
   if(!/sackoconcept\.com\/(securipro|btppro|nettopro|plateforme)/.test(t)&&!(a==="siteweb"&&/sackoconcept\.com\/site-web/.test(t))){const u=P_APPS[a].url+(P_APPS[a].url.includes("?")?"&":"?")+P_LV,lb=/^Hello/.test(t)?(P_APPS[a].lb?"14-day free trial: ":"Free demo: "):(P_APPS[a].lb||"Démo gratuite : ");t=/\nHawa Sacko/.test(t)?t.replace(/\nHawa Sacko/,"\n"+lb+u+"\nHawa Sacko"):t+"\n"+lb+u}
   return t.replace(/ de le /g," du ").replace(/ de Ilano/g," d'Ilano")}
