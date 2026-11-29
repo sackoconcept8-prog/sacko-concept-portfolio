@@ -129,8 +129,8 @@ function pLinkFix(t,a){t=String(t).replace(/https?:\/\/(www\.)?sackoconcept\.com
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?demo=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?demo="+sec+"&"+P_LV);
   if(!/sackoconcept\.com\/(securipro|btppro|nettopro|plateforme)/.test(t)&&!(a==="siteweb"&&/sackoconcept\.com\/site-web/.test(t))){const u=P_APPS[a].url+(P_APPS[a].url.includes("?")?"&":"?")+P_LV,lb=/^Hello/.test(t)?(P_APPS[a].lb?"14-day free trial: ":"Free demo: "):(P_APPS[a].lb||"Démo gratuite : ");t=/\nHawa Sacko/.test(t)?t.replace(/\nHawa Sacko/,"\n"+lb+u+"\nHawa Sacko"):t+"\n"+lb+u}
   return t.replace(/ de le /g," du ").replace(/ de Ilano/g," d'Ilano")}
-/* Prix du site web selon le pays du prospect (offre 30 000 F CFA) */
-function pPrix(r){const p=String(r.Pays||"");return /France|Belgique|Luxembourg|Suisse|Martinique|Guadeloupe|Guyane|Réunion|Monaco/i.test(p)?"49 €":/Canada|Québec/i.test(p)?"75 $ CA":/Haïti|États-Unis|USA|Guinée|Royaume-Uni|Rwanda|Burundi|Madagascar|Maurice|Djibouti|RD Congo|Congo-Kinshasa/i.test(p)&&!/Équatoriale/.test(p)?"55 $":"30 000 F CFA"}
+/* Prix du site web : en dollars partout */
+function pPrix(r){return"55 $"}
 function pMsg(r,k){const a=pApp(r);return pLinkFix(pTpl(k,a).split("{prix}").join(pPrix(r)).split("{agence}").join(r.Agence||(a==="securipro"?"votre agence":P_APPS[a].def||"votre entreprise")),a)}
 const P_SAMPLE = [
   ["2026-11-05","Sénégal","DIS – Dakar Intérim Sécurité","Dakar","+221 33 825 58 34","Fixe","Grande","Plus de 1 000 agents, convoyage de fonds.","","À contacter","","","contact@exemple-dis.sn",""],

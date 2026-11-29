@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre site web – SACKO CONCEPT</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Nous créons votre site web d'abord. S'il vous plaît, vous payez. À partir de 30 000 F CFA avant le 31 décembre.">
+<meta name="description" content="Nous créons votre site web d'abord. S'il vous plaît, vous payez. À partir de 55 $ avant le 31 décembre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
@@ -26,14 +26,14 @@
     <div class="navcta"><a class="navlink-client hide-sm" href="espace-client.html">Espace client</a><a class="btn btn-ghost hide-sm" href="devis.html">Demander un devis</a><a class="btn btn-gold" href="commencer.html"><span class="lg-label">Commencer gratuitement</span><span class="sm-label">Essai gratuit</span></a></div>
   </div>
 </nav>
-<header class="pagehead"><div class="wrap"><div class="eyebrow">Offre fin d'année · avant le 31 décembre</div><h1>Votre site web professionnel</h1><p>Remplissez ce formulaire : <b>votre site vous est envoyé prêt sous 48 heures</b>. S'il vous plaît, vous payez ; sinon, vous passez à autre chose sans rien devoir. Site vitrine à partir de <b class="px1">30 000 F CFA</b>, site complet avec paiement en ligne et contenus publicitaires à <b class="px2">60 000 F CFA</b>, en profitant de l'offre avant le 31 décembre.</p></div></header>
+<header class="pagehead"><div class="wrap"><div class="eyebrow">Offre fin d'année · avant le 31 décembre</div><h1>Votre site web professionnel</h1><p>Remplissez ce formulaire : <b>votre site vous est envoyé prêt sous 48 heures</b>. S'il vous plaît, vous payez ; sinon, vous passez à autre chose sans rien devoir. Site vitrine à partir de <b class="px1">55 $</b>, site complet avec paiement en ligne et contenus publicitaires à <b class="px2">109 $</b>, en profitant de l'offre avant le 31 décembre.</p></div></header>
 <section style="padding-top:24px"><div class="wrap"><div class="form-wrap">
 <form class="qform" id="siteform" novalidate>
   <fieldset>
     <legend>Votre formule</legend>
     <div class="f full"><div class="plans">
-      <label class="plan"><input type="radio" name="formule" value="Site vitrine" required checked><span><b>Site vitrine</b><em>à partir de <span class="px1">30 000 F CFA</span></em><small>Vos services, vos photos, votre bouton WhatsApp et votre emplacement sur Google Maps.</small></span></label>
-      <label class="plan"><input type="radio" name="formule" value="Site complet"><span><b>Site complet</b><em class="px2">60 000 F CFA</em><small>Tout le site vitrine, plus des liens de paiement (Mobile Money et carte) pour que vos clients paient en ligne, et des contenus publicitaires pour vos réseaux sociaux.</small></span><i class="tag">Le plus complet</i></label>
+      <label class="plan"><input type="radio" name="formule" value="Site vitrine" required checked><span><b>Site vitrine</b><em>à partir de <span class="px1">55 $</span></em><small>Vos services, vos photos, votre bouton WhatsApp et votre emplacement sur Google Maps.</small></span></label>
+      <label class="plan"><input type="radio" name="formule" value="Site complet"><span><b>Site complet</b><em class="px2">109 $</em><small>Tout le site vitrine, plus des liens de paiement (Mobile Money et carte) pour que vos clients paient en ligne, et des contenus publicitaires pour vos réseaux sociaux.</small></span><i class="tag">Le plus complet</i></label>
     </div></div>
   </fieldset>
   <fieldset>
@@ -75,7 +75,7 @@
 <aside class="side-card">
   <h3>Comment ça marche</h3>
   <ol><li><b>Vous remplissez ce formulaire</b> en 3 minutes.</li><li><b>Sous 48 heures</b>, vous recevez sur WhatsApp le lien de votre site prêt.</li><li><b>Il vous plaît ?</b> Vous payez et il est mis en ligne. Sinon, vous passez à autre chose sans rien devoir.</li></ol>
-  <p class="small" style="color:var(--muted)">Site vitrine à partir de <span class="px1">30 000 F CFA</span> · Site complet <span class="px2">60 000 F CFA</span>. Offre valable avant le 31 décembre.</p>
+  <p class="small" style="color:var(--muted)">Site vitrine à partir de <span class="px1">55 $</span> · Site complet <span class="px2">109 $</span>. Offre valable avant le 31 décembre.</p>
 </aside>
 </div></div></section>
 <footer>
@@ -95,9 +95,7 @@
 const SCRIPT_URL = window.SACKO_SCRIPT_URL || "COLLER";
 const f=document.getElementById("siteform"), msg=document.getElementById("msg"), send=document.getElementById("send");
 let logo=null, photos=[];
-const PX=[[/France|Belgique|Luxembourg|Suisse|Martinique|Guadeloupe|Guyane|Réunion/,"49 €","99 €"],[/Canada/,"75 $ CA","149 $ CA"],[/Haïti|États-Unis|Royaume-Uni|Guinée|Rwanda|Burundi|Madagascar|Djibouti|RD Congo|Maroc|Tunisie|Algérie|Autre/,"55 $","109 $"]];
-function prix(){const p=document.getElementById("pays").value;let a="30 000 F CFA",b="60 000 F CFA";for(const x of PX)if(x[0].test(p)){a=x[1];b=x[2]}document.querySelectorAll(".px1").forEach(e=>e.textContent=a);document.querySelectorAll(".px2").forEach(e=>e.textContent=b);return[a,b]}
-document.getElementById("pays").addEventListener("change",prix);
+function prix(){return["55 $","109 $"]}
 
 function size(n){return n>1048576?(n/1048576).toFixed(1)+" Mo":Math.max(1,Math.round(n/1024))+" Ko"}
 function list(el,arr,rm){el.innerHTML="";arr.forEach((x,i)=>{const li=document.createElement("li");li.innerHTML="<span></span><button type='button'>Retirer</button>";li.firstChild.textContent=x.name+" · "+size(x.size);li.lastChild.onclick=()=>rm(i);el.appendChild(li)})}
