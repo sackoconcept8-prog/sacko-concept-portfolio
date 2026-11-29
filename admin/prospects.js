@@ -123,7 +123,7 @@ async function pSave(r,ch){
   if(!saved){const ed=pJSON(P_EDIT_KEY);ed[r._row]=Object.assign(ed[r._row]||{},ch,{Agence:r.Agence});store.set(P_EDIT_KEY,JSON.stringify(ed))}
   return saved;
 }
-const P_LV="v=5"; // changer ce numéro force WhatsApp à recharger l'aperçu des liens
+const P_LV="v=6"; // changer ce numéro force WhatsApp à recharger l'aperçu des liens
 function pLinkFix(t,a){t=String(t).replace(/https?:\/\/(www\.)?sackoconcept\.com\/(securipro|btppro|nettopro)\/?(\?[^\s]*)?/g,(m,w,app)=>"https://www.sackoconcept.com/"+app+"/?"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?secteur=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?secteur="+sec+"&"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?demo=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?demo="+sec+"&"+P_LV);
