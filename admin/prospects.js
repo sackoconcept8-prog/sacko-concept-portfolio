@@ -24,7 +24,8 @@ const P_APPS = {
   btppro:{n:"BTP Pro",url:"https://www.sackoconcept.com/btppro/",subj:"BTP Pro – logiciel de gestion pour entreprises de routes et travaux publics",en:"BTP Pro – management software for road and public works companies"},
   nettopro:{n:"NettoPro",url:"https://www.sackoconcept.com/nettopro/",subj:"NettoPro – logiciel de gestion pour sociétés de nettoyage",en:"NettoPro – management software for cleaning companies"},
   clinique:{n:"Ilano Clinique",brand:"Ilano",url:"https://www.sackoconcept.com/plateforme/?demo=clinique",lb:"Démo gratuite, sans inscription : ",subj:"Ilano – logiciel de gestion pour cliniques",en:"Ilano – management software for clinics",def:"votre clinique"},
-  ecole:{n:"Ilano École",brand:"Ilano",url:"https://www.sackoconcept.com/plateforme/?demo=ecole",lb:"Démo gratuite, sans inscription : ",subj:"Ilano – logiciel de gestion pour écoles privées",en:"Ilano – management software for private schools",def:"votre établissement"}
+  ecole:{n:"Ilano École",brand:"Ilano",url:"https://www.sackoconcept.com/plateforme/?demo=ecole",lb:"Démo gratuite, sans inscription : ",subj:"Ilano – logiciel de gestion pour écoles privées",en:"Ilano – management software for private schools",def:"votre établissement"},
+  siteweb:{n:"Site web",brand:"SACKO CONCEPT",url:"https://www.sackoconcept.com/",lb:"Nos réalisations : ",subj:"Votre site web professionnel pour démarrer 2027",en:"Your professional website to start 2027",def:"votre entreprise"}
 };
 function pMk(app,sujet,quoi,points,enQuoi,enPoints){const n=P_APPS[app].brand||P_APPS[app].n,u=P_APPS[app].url,s="\nHawa Sacko · SACKO CONCEPT";return{
   premier:"Bonjour,\nJ'aimerais m'entretenir avec vous au sujet de "+sujet+".\nNous avons conçu "+n+", un logiciel pour "+quoi+" : "+points+".\nJe peux vous le présenter en 15 minutes."+s,
@@ -52,9 +53,17 @@ const P_TPLX = {
     relance3:"Bonjour,\nJe ne veux pas vous déranger davantage. Si la gestion de l'école redevient un sujet, la démonstration d'Ilano reste ouverte : https://www.sackoconcept.com/plateforme/?demo=ecole\nBelle continuation à {agence}."+"\nHawa Sacko · SACKO CONCEPT",
     appel:"Bonjour,\nMerci pour notre échange. Comme convenu, voici Ilano, notre logiciel pour écoles privées.\nVous pouvez essayer la démonstration ici, sans inscription : https://www.sackoconcept.com/plateforme/?demo=ecole\nJe vous propose une présentation de 15 minutes, quand vous voulez."+"\nHawa Sacko · SACKO CONCEPT",
     en:"Hello,\nI would like to speak with you about your school's relationship with parents.\nWe built Ilano, a software where each parent follows on their phone, for all their children: marks, averages, rank, report cards, absences and fees due.\nYou manage classes, teachers, report cards and school fees in one place."+"\nHawa Sacko · SACKO CONCEPT"},
+  siteweb:{
+    premier:"Bonjour,\nJ'aimerais m'entretenir avec vous au sujet de la présence en ligne de {agence}.\nNous créons des sites web professionnels pour les entreprises, prêts en 72 h : vos services, vos photos, votre bouton WhatsApp et votre emplacement sur Google Maps.\nPour démarrer 2027, nous proposons un prix promotionnel jusqu'au 31 décembre."+"\nHawa Sacko · SACKO CONCEPT",
+    grandes:"Bonjour,\nJ'aimerais m'entretenir avec la direction de {agence} au sujet de votre site web.\nNous créons des sites professionnels à vos couleurs, prêts en 72 h, pour que vos clients vous trouvent sur Google et vous écrivent directement sur WhatsApp.\nPour démarrer 2027, nous proposons un prix promotionnel jusqu'au 31 décembre."+"\nHawa Sacko · SACKO CONCEPT",
+    relance:"Bonjour,\nJe reviens vers vous au sujet du site web pour {agence}.\nLe prix promotionnel reste valable jusqu'au 31 décembre, et le site est en ligne en 72 h.\nVoulez-vous que je vous envoie une proposition ?"+"\nHawa Sacko · SACKO CONCEPT",
+    relance2:"Bonjour,\nJe me permets de vous relancer pour le site web de {agence}.\nVous pouvez voir nos réalisations ici : https://www.sackoconcept.com/\nDites-moi si vous souhaitez en profiter avant la fin de la promotion."+"\nHawa Sacko · SACKO CONCEPT",
+    relance3:"Bonjour,\nJe ne veux pas vous déranger davantage. Si un site web redevient un projet pour {agence}, je reste disponible : https://www.sackoconcept.com/\nBelle fin d'année à vous."+"\nHawa Sacko · SACKO CONCEPT",
+    appel:"Bonjour,\nMerci pour notre échange. Comme convenu, voici nos réalisations : https://www.sackoconcept.com/\nJe vous envoie la proposition pour le site de {agence}, au prix promotionnel valable jusqu'au 31 décembre."+"\nHawa Sacko · SACKO CONCEPT",
+    en:"Hello,\nI would like to speak with you about the online presence of {agence}.\nWe build professional websites, live in 72 hours: your services, photos, WhatsApp button and Google Maps location.\nTo start 2027, we offer a promotional price until December 31."+"\nHawa Sacko · SACKO CONCEPT"},
   nettopro:pMk("nettopro","la gestion de vos agents et de vos sites","les sociétés de nettoyage","planning des agents, pointage, contrôles qualité, devis et factures","managing your cleaning teams","a software for cleaning companies, with staff scheduling, check-in, quality checks, quotes and invoices")
 };
-function pApp(r){const a=String(r.Application||"").toLowerCase();return a.includes("btp")?"btppro":a.includes("nett")?"nettopro":a.includes("clini")?"clinique":/[ée]cole/.test(a)?"ecole":"securipro"}
+function pApp(r){const a=String(r.Application||"").toLowerCase();return a.includes("site")?"siteweb":a.includes("btp")?"btppro":a.includes("nett")?"nettopro":a.includes("clini")?"clinique":/[ée]cole/.test(a)?"ecole":"securipro"}
 function pTplBase(k,app){return app&&app!=="securipro"?(P_TPLX[app][k]||P_TPL[k].t):P_TPL[k].t}
 function pTplKey(k,app){return app&&app!=="securipro"?app+":"+k:k}
 function pSubj(r,tk){const a=P_APPS[pApp(r)];return tk==="en"?a.en:a.subj}
@@ -118,7 +127,7 @@ const P_LV="v=5"; // changer ce numéro force WhatsApp à recharger l'aperçu de
 function pLinkFix(t,a){t=String(t).replace(/https?:\/\/(www\.)?sackoconcept\.com\/(securipro|btppro|nettopro)\/?(\?[^\s]*)?/g,(m,w,app)=>"https://www.sackoconcept.com/"+app+"/?"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?secteur=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?secteur="+sec+"&"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?demo=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?demo="+sec+"&"+P_LV);
-  if(!/sackoconcept\.com\/(securipro|btppro|nettopro|plateforme)/.test(t)){const u=P_APPS[a].url+(P_APPS[a].url.includes("?")?"&":"?")+P_LV,lb=/^Hello/.test(t)?(P_APPS[a].lb?"14-day free trial: ":"Free demo: "):(P_APPS[a].lb||"Démo gratuite : ");t=/\nHawa Sacko/.test(t)?t.replace(/\nHawa Sacko/,"\n"+lb+u+"\nHawa Sacko"):t+"\n"+lb+u}
+  if(!/sackoconcept\.com\/(securipro|btppro|nettopro|plateforme)/.test(t)&&!(a==="siteweb"&&/sackoconcept\.com\/?(\s|$)/.test(t))){const u=P_APPS[a].url+(P_APPS[a].url.includes("?")?"&":"?")+P_LV,lb=/^Hello/.test(t)?(P_APPS[a].lb?"14-day free trial: ":"Free demo: "):(P_APPS[a].lb||"Démo gratuite : ");t=/\nHawa Sacko/.test(t)?t.replace(/\nHawa Sacko/,"\n"+lb+u+"\nHawa Sacko"):t+"\n"+lb+u}
   return t.replace(/ de le /g," du ").replace(/ de Ilano/g," d'Ilano")}
 function pMsg(r,k){const a=pApp(r);return pLinkFix(pTpl(k,a).split("{agence}").join(r.Agence||(a==="securipro"?"votre agence":P_APPS[a].def||"votre entreprise")),a)}
 const P_SAMPLE = [
