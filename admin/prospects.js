@@ -54,16 +54,19 @@ const P_TPLX = {
     appel:"Bonjour,\nMerci pour notre échange. Comme convenu, voici Ilano, notre logiciel pour écoles privées.\nVous pouvez essayer la démonstration ici, sans inscription : https://www.sackoconcept.com/plateforme/?demo=ecole\nJe vous propose une présentation de 15 minutes, quand vous voulez."+"\nHawa Sacko · SACKO CONCEPT",
     en:"Hello,\nI would like to speak with you about your school's relationship with parents.\nWe built Ilano, a software where each parent follows on their phone, for all their children: marks, averages, rank, report cards, absences and fees due.\nYou manage classes, teachers, report cards and school fees in one place."+"\nHawa Sacko · SACKO CONCEPT"},
   siteweb:{
-    premier:"Bonjour,\nDémarrez 2027 avec un site web professionnel pour {agence}.\nNous le créons pour vous en 48 heures, et vous payez seulement s'il vous plaît : à partir de {prix}, offre valable jusqu'au 31 décembre.\nPour en profiter, remplissez ce formulaire (3 minutes) : https://www.sackoconcept.com/site-web.html"+"\nHawa Sacko · SACKO CONCEPT",
-    grandes:"Bonjour,\nDémarrez 2027 avec un site web professionnel pour {agence}.\nNous le créons à vos couleurs en 48 heures, et vous payez seulement s'il vous plaît : à partir de {prix}, offre valable jusqu'au 31 décembre.\nPour en profiter, remplissez ce formulaire (3 minutes) : https://www.sackoconcept.com/site-web.html"+"\nHawa Sacko · SACKO CONCEPT",
-    relance:"Bonjour,\nJe reviens vers vous au sujet du site web pour {agence}.\nRemplissez le formulaire (3 minutes) et recevez votre site prêt sous 48 heures : https://www.sackoconcept.com/site-web.html\nVous payez seulement s'il vous plaît, à partir de {prix} avant le 31 décembre."+"\nHawa Sacko · SACKO CONCEPT",
+    premier:"Bonjour,\nDémarrez 2027 avec un site web professionnel pour {agence}.\nNous le créons pour vous en 48 heures, et vous payez seulement s'il vous plaît : à partir de {prix}, offre valable jusqu'au 31 décembre.\nRépondez OUI et je vous envoie le formulaire."+"\nHawa Sacko · SACKO CONCEPT",
+    grandes:"Bonjour,\nDémarrez 2027 avec un site web professionnel pour {agence}.\nNous le créons à vos couleurs en 48 heures, et vous payez seulement s'il vous plaît : à partir de {prix}, offre valable jusqu'au 31 décembre.\nRépondez OUI et je vous envoie le formulaire."+"\nHawa Sacko · SACKO CONCEPT",
+    relance:"Bonjour,\nJe reviens vers vous au sujet du site web pour {agence}.\nIl est prêt en 48 heures, et vous payez seulement s'il vous plaît : à partir de {prix}, jusqu'au 31 décembre.\nRépondez OUI et je vous envoie le formulaire."+"\nHawa Sacko · SACKO CONCEPT",
     relance2:"Bonjour,\nJe me permets de vous relancer pour le site web de {agence}.\nIl suffit de remplir ce formulaire avec votre logo (3 minutes) : https://www.sackoconcept.com/site-web.html\nVotre site est prêt sous 48 heures, et vous payez seulement s'il vous plaît : à partir de {prix} avant le 31 décembre."+"\nHawa Sacko · SACKO CONCEPT",
     relance3:"Bonjour,\nJe ne veux pas vous déranger davantage. L'offre site web (prêt sous 48 heures, payé seulement s'il vous plaît, à partir de {prix}) reste ouverte jusqu'au 31 décembre : https://www.sackoconcept.com/site-web.html\nBelle fin d'année à {agence}."+"\nHawa Sacko · SACKO CONCEPT",
-    appel:"Bonjour,\nMerci pour notre échange. Comme convenu, remplissez ce formulaire avec votre logo et vos informations (3 minutes) : https://www.sackoconcept.com/site-web.html\nVous recevez le site de {agence} prêt sous 48 heures, et vous payez seulement s'il vous plaît : à partir de {prix} avec l'offre avant le 31 décembre."+"\nHawa Sacko · SACKO CONCEPT",
-    en:"Hello,\nStart 2027 with a professional website for {agence}.\nWe build it for you in 48 hours, and you only pay if you like it: from {prix}, offer valid until December 31.\nTo get it, fill in this form (3 minutes): https://www.sackoconcept.com/site-web.html"+"\nHawa Sacko · SACKO CONCEPT"},
+    appel:"Merci ! Voici le formulaire à remplir avec votre logo et vos informations (3 minutes) : https://www.sackoconcept.com/site-web.html\nVous recevez le site de {agence} prêt sous 48 heures, et vous payez seulement s'il vous plaît."+"\nHawa Sacko · SACKO CONCEPT",
+    en:"Hello,\nStart 2027 with a professional website for {agence}.\nWe build it for you in 48 hours, and you only pay if you like it: from {prix}, offer valid until December 31.\nReply YES and I will send you the form."+"\nHawa Sacko · SACKO CONCEPT"},
   nettopro:pMk("nettopro","la gestion de vos agents et de vos sites","les sociétés de nettoyage","planning des agents, pointage, contrôles qualité, devis et factures","managing your cleaning teams","a software for cleaning companies, with staff scheduling, check-in, quality checks, quotes and invoices")
 };
 function pApp(r){const a=String(r.Application||"").toLowerCase();return a.includes("site")?"siteweb":a.includes("btp")?"btppro":a.includes("nett")?"nettopro":a.includes("clini")?"clinique":/[ée]cole/.test(a)?"ecole":"securipro"}
+const P_TN={siteweb:{appel:["Il a répondu OUI","Envoie le lien du formulaire"]}};
+function pTn(k,app){return(P_TN[app]&&P_TN[app][k]||[P_TPL[k].n])[0]}
+function pTd(k,app){return(P_TN[app]&&P_TN[app][k]||[0,P_TPL[k].d])[1]}
 function pTplBase(k,app){return app&&app!=="securipro"?(P_TPLX[app][k]||P_TPL[k].t):P_TPL[k].t}
 function pTplKey(k,app){return app&&app!=="securipro"?app+":"+k:k}
 function pSubj(r,tk){const a=P_APPS[pApp(r)];return tk==="en"?a.en:a.subj}
@@ -128,7 +131,7 @@ function pLinkFix(t,a){t=String(t).replace(/https?:\/\/(www\.)?sackoconcept\.com
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?secteur=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?secteur="+sec+"&"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/site-web\.html(\?[^\s]*)?/g,"https://www.sackoconcept.com/site-web.html?"+P_LV);
   t=t.replace(/https?:\/\/(www\.)?sackoconcept\.com\/plateforme\/\?demo=([a-z]+)(&[^\s]*)?/g,(m,w,sec)=>"https://www.sackoconcept.com/plateforme/?demo="+sec+"&"+P_LV);
-  if(!/sackoconcept\.com\/(securipro|btppro|nettopro|plateforme)/.test(t)&&!(a==="siteweb"&&/sackoconcept\.com\/site-web/.test(t))){const u=P_APPS[a].url+(P_APPS[a].url.includes("?")?"&":"?")+P_LV,lb=/^Hello/.test(t)?(P_APPS[a].lb?"14-day free trial: ":"Free demo: "):(P_APPS[a].lb||"Démo gratuite : ");t=/\nHawa Sacko/.test(t)?t.replace(/\nHawa Sacko/,"\n"+lb+u+"\nHawa Sacko"):t+"\n"+lb+u}
+  if(a!=="siteweb"&&!/sackoconcept\.com\/(securipro|btppro|nettopro|plateforme)/.test(t)){const u=P_APPS[a].url+(P_APPS[a].url.includes("?")?"&":"?")+P_LV,lb=/^Hello/.test(t)?(P_APPS[a].lb?"14-day free trial: ":"Free demo: "):(P_APPS[a].lb||"Démo gratuite : ");t=/\nHawa Sacko/.test(t)?t.replace(/\nHawa Sacko/,"\n"+lb+u+"\nHawa Sacko"):t+"\n"+lb+u}
   return t.replace(/ de le /g," du ").replace(/ de Ilano/g," d'Ilano")}
 /* Prix du site web : en dollars partout */
 function pPrix(r){return"55 $"}
@@ -217,7 +220,7 @@ function openPros(r,tk){
       '<div class="acts">'+(tel?'<a class="qa" href="tel:+'+tel+'">'+PI.tel+'Appeler</a>':'')+(mob?'<a class="qa" data-send="sms" href="sms:+'+mob+'?&body='+encodeURIComponent(msg)+'">'+PI.sms+'SMS</a>':'')+'<button class="qa" id="pEdit">+ Ajouter un contact</button></div>'+
     '</div>'+
     (!wa?'<p class="muted small" style="margin:0">'+(r.Type==="Fixe"?'Numéro fixe : appelle et demande le WhatsApp ou l\'e-mail du gérant, puis ajoute-le avec « Ajouter un contact ».':'Pas de WhatsApp : envoie un SMS, ou cherche sa page Facebook.')+'</p>':'')+
-    '<div><div class="eyebrow" style="margin-bottom:8px">Message</div><div class="status-row">'+Object.keys(P_TPL).map(k=>'<button type="button" data-tk="'+k+'" aria-pressed="'+(k===tk)+'">'+esc(P_TPL[k].n)+'</button>').join("")+'</div></div>'+
+    '<div><div class="eyebrow" style="margin-bottom:8px">Message</div><div class="status-row">'+Object.keys(P_TPL).map(k=>'<button type="button" data-tk="'+k+'" aria-pressed="'+(k===tk)+'">'+esc(pTn(k,pApp(r)))+'</button>').join("")+'</div></div>'+
     '<p class="pros-msg">'+esc(msg)+'</p>'+
     '<div class="acts"><button class="btn" id="pCopy">Copier le message</button><button class="btn" id="pCopyN">Copier le numéro</button></div>'+
     (t?'<p class="muted small" style="margin:0">Dernier message envoyé le '+new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+(pRel(r)?' · '+pRel(r)+' relance'+(pRel(r)>1?'s':''):'')+'.</p>':'')+
@@ -267,7 +270,7 @@ function editTpl(app){
   $("sheetTitle").textContent="Mes messages · "+P_APPS[app].n;
   $("sheetBody").innerHTML='<div class="status-row">'+Object.keys(P_APPS).map(k=>'<button type="button" data-ta="'+k+'" aria-pressed="'+(k===app)+'">'+esc(P_APPS[k].n)+'</button>').join("")+'</div>'+
     '<p class="muted small" style="margin:0">{agence} est remplacé par le nom du prospect. L\'application choisit seule le bon message : premier contact, puis relance 1, 2 et dernière relance. Tes changements restent sur cet appareil.</p>'+
-    Object.keys(P_TPL).map(k=>'<label class="pros-tpl"><span><b>'+esc(P_TPL[k].n)+'</b> · <span class="muted">'+esc(P_TPL[k].d)+'</span></span><textarea id="tpl_'+k+'" rows="6">'+esc(o[pTplKey(k,app)]||pTplBase(k,app))+'</textarea></label>').join("")+
+    Object.keys(P_TPL).map(k=>'<label class="pros-tpl"><span><b>'+esc(pTn(k,app))+'</b> · <span class="muted">'+esc(pTd(k,app))+'</span></span><textarea id="tpl_'+k+'" rows="6">'+esc(o[pTplKey(k,app)]||pTplBase(k,app))+'</textarea></label>').join("")+
     '<div class="acts"><button class="btn gold" id="tplSave">Enregistrer</button><button class="btn" id="tplReset">Revenir aux messages d\'origine</button></div>';
   $("sheetBody").querySelectorAll("[data-ta]").forEach(b=>b.onclick=()=>editTpl(b.dataset.ta));
   $("tplSave").onclick=()=>{const n=pJSON(P_TPL_KEY);Object.keys(P_TPL).forEach(k=>{const v=$("tpl_"+k).value.trim();const key=pTplKey(k,app);if(v&&v!==pTplBase(k,app))n[key]=v;else delete n[key]});store.set(P_TPL_KEY,JSON.stringify(n));toast("Messages enregistrés");closeSheet()};
