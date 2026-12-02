@@ -626,7 +626,7 @@ async function chargerConseiller(){const [s,a]=await Promise.all([sb.rpc("sites_
 async function chargerCommercial(){const [s,a]=await Promise.all([sb.from("sites").select("*").order("nom"),sb.rpc("agents_noms")]);sites=must(s);agents=must(a).sort((x,y)=>String(x.nom).localeCompare(String(y.nom)));comptes=[]}
 async function ouvrir(t){tab=t;document.body.classList.toggle("consult",!!(moi&&typeof estDG==="function"&&(estDG()||(estResp()&&ONGLETS_FIN.includes(t)))));document.querySelectorAll("#tabs button,#side button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));menu(false);window.scrollTo(0,0);
   $("#main").innerHTML='<p class="muted">Chargement…</p>';
-  try{if(estConseiller())await chargerConseiller();else if(estEncadrement())await charger();else if(estCommercial())await chargerCommercial();else if(estComptable())await chargerComptable();await({accueil:moi.role==="agent"?vAgentAccueil:estConseiller()?vAccueilConseiller:espace==="rh"&&estDirection()?vAccueilRH:vAccueil,planning:vPlanning,pointage:vPointage,monplanning:vMonPlanning,conges:vConges,documents:vDocuments,messages:vMessages,annonces:vAnnonces,mesconges:vMesConges,mesdocs:vMesDocs,mesmsg:vMesMessages,paie:vPaie,materiel:vMateriel,reglages:vReglages,mapaie:vMaPaie,monmat:vMonMateriel,mesdemandes:vMesDemandes,incidents:vIncidents,rondes:vRondes,factures:vFactures,demandes:vDemandesClients,visites:vVisites,"sites-terrain":vSitesTerrain,equipe:vEquipe,rapport:vMonRapport,supervision:vSupervision,rapports:vRapports,client:vClient,"cl-agents":vClientAgents,"cl-incidents":vClientIncidents,"cl-factures":vClientFactures,"cl-demandes":vClientDemandes,sites:vSites,agents:vAgents,comptes:vComptes,support:vSupport,avis:vAvis,recos:vRecos,compta:vCompta,journal:vJournal,tresorerie:vTresorerie,annee:vAnnee,rcl:vRapportsClients,validations:vValidations,rjour:vRapportJour,profil:vMonProfil,controle:vControle,releves:vReleves,hsup:vHeuresSup,groupe:vGroupe,"cl-rapports":vClientRapports,virements:vVirements,budget:vBudget,suivi:vSuiviClients,rstock:vRapportStock,traces:vTraces,pfin:vParamFinance,tdb:vTableauBord,mapresence:vMaPresence,presperso:vPresencePersonnel,ctdb:vTdbCommercial}[t])();exportAuto(t);if(!bonjourVu)bandeauBonjour();if(estConseiller())barreAvis(t);barreSoumission(t);if(t==="rjour")carteValidationsDG();if(t==="documents"&&estDirection())carteDemandesRH()}
+  try{if(estConseiller())await chargerConseiller();else if(estEncadrement())await charger();else if(estCommercial())await chargerCommercial();else if(estComptable())await chargerComptable();await({accueil:moi.role==="agent"?vAgentAccueil:estConseiller()?vAccueilConseiller:espace==="rh"&&estDirection()?vAccueilRH:vAccueil,planning:vPlanning,pointage:vPointage,monplanning:vMonPlanning,conges:vConges,documents:vDocuments,messages:vMessages,annonces:vAnnonces,mesconges:vMesConges,mesdocs:vMesDocs,mesmsg:vMesMessages,paie:vPaie,materiel:vMateriel,reglages:vReglages,mapaie:vMaPaie,monmat:vMonMateriel,mesdemandes:vMesDemandes,incidents:vIncidents,rondes:vRondes,factures:vFactures,demandes:vDemandesClients,visites:vVisites,"sites-terrain":vSitesTerrain,equipe:vEquipe,rapport:vMonRapport,supervision:vSupervision,rapports:vRapports,client:vClient,"cl-agents":vClientAgents,"cl-incidents":vClientIncidents,"cl-factures":vClientFactures,"cl-demandes":vClientDemandes,sites:vSites,agents:vAgents,comptes:vComptes,support:vSupport,avis:vAvis,recos:vRecos,compta:vCompta,journal:vJournal,tresorerie:vTresorerie,annee:vAnnee,rcl:vRapportsClients,validations:vValidations,rjour:vRapportJour,profil:vMonProfil,controle:vControle,releves:vReleves,hsup:vHeuresSup,groupe:vGroupe,"cl-rapports":vClientRapports,virements:vVirements,budget:vBudget,suivi:vSuiviClients,rstock:vRapportStock,traces:vTraces,pfin:vParamFinance,tdb:vTableauBord,mapresence:vMaPresence,presperso:vPresencePersonnel,ctdb:vTdbCommercial}[t])();exportAuto(t);if(!bonjourVu)bandeauBonjour();if(!echeanceVue)bandeauEcheance();if(estConseiller())barreAvis(t);barreSoumission(t);if(t==="rjour")carteValidationsDG();if(t==="documents"&&estDirection())carteDemandesRH()}
   catch(e){$("#main").innerHTML=`<div class="empty">Chargement impossible : ${esc(traduire(e.message))}</div>`}}
 
 
@@ -740,6 +740,32 @@ async function bandeauBonjour(){if(bonjourVu||!moi||["agent","client"].includes(
   ${T.length?`<div class="actions" style="margin-top:10px;flex-wrap:wrap">${T.map(([i,t,l])=>`<button class="btn sm" ${l?`data-bj="${l}"`:'data-bjn="1"'}>${i} ${esc(t)}</button>`).join("")}</div>`:`<p class="sm ok-t" style="margin:10px 0 0">✓ Rien d'urgent pour le moment. Bonne journée !</p>`}`;
   m.insertBefore(b,m.firstChild);b.querySelector("#bj-x").onclick=()=>b.remove();
   b.querySelectorAll("[data-bj]").forEach(x=>x.onclick=()=>{if(document.querySelector(`[data-tab="${x.dataset.bj}"]`))ouvrir(x.dataset.bj)});b.querySelectorAll("[data-bjn]").forEach(x=>x.onclick=e=>{e.stopPropagation();$("#nf-btn").click()})}
+
+/* ---------- bandeau d'échéance : fin d'essai, d'abonnement ou de licence (dirigeant uniquement) ----------
+   Liens de paiement Chariow : à renseigner ici. Sans lien, seul le bouton « Contacter le support » s'affiche.
+   Un lien propre à une agence (colonne agences.lien_paiement, si elle existe) passe avant ces liens. */
+const PAIEMENT_LIENS={essai:"",mensuel:"",annuel:"",licence:""};
+const ECHEANCE_JOURS=10;
+let echeanceVue=false;
+async function bandeauEcheance(){
+  if(echeanceVue||!moi||!ag||!ag.date_expiration)return;
+  const dir=moi.role==="dg"||(typeof estDG==="function"&&estDG());if(!dir)return;
+  const j=Math.ceil((new Date(ag.date_expiration)-Date.now())/864e5);if(j>ECHEANCE_JOURS||j<=0)return;
+  echeanceVue=true;const m=$("#main");if(!m)return;
+  const date=new Date(ag.date_expiration).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  const off=ag.type_offre||"essai";
+  const T={essai:["Votre période d'essai se termine le "+date,"Pour continuer à utiliser le logiciel sans interruption, réglez votre abonnement avant cette date. Toutes vos données (agents, sites, pointages) sont conservées."],
+    mensuel:["Votre abonnement arrive à échéance le "+date,"Renouvelez votre abonnement avant cette date pour que votre équipe garde l'accès sans interruption."],
+    annuel:["Votre abonnement annuel arrive à échéance le "+date,"Pensez au renouvellement avant cette date pour garder l'accès, l'hébergement et la maintenance."],
+    licence:["Votre licence arrive à échéance le "+date,"Le renouvellement annuel couvre l'hébergement, la maintenance et les mises à jour. Réglez-le avant cette date."]}[off]||["Votre accès arrive à échéance le "+date,"Réglez votre abonnement avant cette date pour garder l'accès."];
+  const urg=j<=3,lien=ag.lien_paiement||PAIEMENT_LIENS[off]||"";
+  const b=document.createElement("div");b.className="card";b.style.cssText="border-left:4px solid "+(urg?"#d2232a":"#d97a12")+";background:"+(urg?"#fdeaea":"#fdf1e2");
+  b.innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><div style="font-size:26px">${urg?"⏳":"📅"}</div><div class="grow" style="min-width:220px"><h2 style="margin:0">${esc(T[0])}</h2><p class="sm" style="margin:6px 0 0">${esc(T[1])}</p><p class="muted xs" style="margin:6px 0 0">${j===1?"Dernier jour":"Il reste "+j+" jours"}</p></div><button class="btn sm" id="ech-x" aria-label="Fermer">✕</button></div>
+  <div class="actions" style="margin-top:12px;flex-wrap:wrap">${lien?`<a class="btn pri" href="${esc(lien)}" target="_blank" rel="noopener">💳 Payer en ligne</a>`:""}<a class="btn ${lien?"":"pri"} hide" id="ech-wa" target="_blank" rel="noopener">💬 Contacter le support</a></div>`;
+  m.insertBefore(b,m.firstChild);b.querySelector("#ech-x").onclick=()=>b.remove();
+  const wa=await waSupport();const w=b.querySelector("#ech-wa");
+  if(wa){w.href="https://wa.me/"+wa+"?text="+encodeURIComponent("Bonjour, je souhaite régler l'accès de "+(ag.nom_agence||"mon agence")+" au logiciel (échéance du "+date+").");w.classList.remove("hide")}
+}
 
 /* ---------- présence du personnel encadrant et administratif (hors agents) ---------- */
 const hmS=t=>t?new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"—";
