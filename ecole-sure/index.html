@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>École Sûre — Agence Spéciale | Démonstration</title>
+<meta name="description" content="École Sûre : la sécurité des élèves et la gestion de l'école dans une seule application. Parents, direction et agence de sécurité connectés.">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="../agence-speciale/logo-as2-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf7f0;--paper:#fff;--ink:#17171a;--mute:#5d5f66;--line:#e9e4d8;
+  --gold:#c9982f;--gold-deep:#8f6a17;--gold-soft:#fbf3df;
+  --green:#14894b;--green-soft:#e6f5ec;--red:#d2232a;--red-soft:#fdeaea;
+  --blue:#2463c9;--blue-soft:#e8f0fc;--orange:#d97a12;--orange-soft:#fdf1e2;
+  --r:16px;--shadow:0 6px 24px rgba(23,23,26,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--ink);font-size:15px;line-height:1.5;padding-bottom:40px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;letter-spacing:.2px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;font-size:inherit}
+input,select,textarea{font-family:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;font-weight:600;color:var(--mute);display:block;margin:10px 0 4px}
+
+.ribbon{background:var(--gold-soft);color:var(--gold-deep);font-size:12.5px;text-align:center;padding:6px 12px;border-bottom:1px solid #f0e2bc}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hwrap{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font-family:"Barlow Condensed";font-size:21px;line-height:1;display:block}
+.brand small{color:var(--mute);font-size:11.5px;letter-spacing:.4px;text-transform:uppercase}
+.tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:8px 14px;border-radius:999px;font-weight:700;font-size:13.5px;white-space:nowrap;color:var(--mute);border:1px solid var(--line);background:#fff}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+main{max-width:1180px;margin:auto;padding:18px 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.mt{margin-top:14px}.mt2{margin-top:22px}
+.muted{color:var(--mute)}.small{font-size:13px}
+h2{font-size:26px;line-height:1.1}
+h3{font-size:20px;margin-bottom:8px}
+.sec-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+.sec-title h3{margin:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-green{background:var(--green-soft);color:var(--green)}
+.p-red{background:var(--red-soft);color:var(--red)}
+.p-gold{background:var(--gold-soft);color:var(--gold-deep)}
+.p-blue{background:var(--blue-soft);color:var(--blue)}
+.p-orange{background:var(--orange-soft);color:var(--orange)}
+.p-grey{background:#f1f1f3;color:var(--mute)}
+
+.kpi{padding:16px}
+.kpi .v{font-family:"Barlow Condensed";font-size:34px;font-weight:700;line-height:1}
+.kpi .l{color:var(--mute);font-size:13px;margin-top:4px}
+
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:15px}
+.av.lg{width:72px;height:72px;font-size:24px}
+
+.list>div{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.list>div:last-child{border-bottom:0}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mute);padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tscroll{overflow-x:auto}
+
+/* Accueil */
+.hero{display:grid;gap:22px;grid-template-columns:1.1fr .9fr;align-items:center;padding:16px 0 6px}
+.hero h1{font-size:46px;line-height:1.02}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{font-size:17px;color:var(--mute);margin-top:12px;max-width:560px}
+.choose{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}
+.choose button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.choose button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.choose .e{font-size:28px}
+.choose b{display:block;font-family:"Barlow Condensed";font-size:22px;margin-top:6px}
+.choose span{color:var(--mute);font-size:13.5px}
+.phone{width:290px;margin:auto;background:#fff;border:10px solid #23242a;border-radius:38px;padding:14px 12px 18px;box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.phone .notch{width:90px;height:6px;border-radius:9px;background:#e4e4e8;margin:0 auto 12px}
+.push{background:#f6f6f8;border-radius:14px;padding:10px 12px;margin-bottom:9px;font-size:12.5px;animation:pop .5s both}
+.push b{display:block;font-size:12px}
+.push i{font-style:normal;color:var(--mute);font-size:11px;float:right}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.why{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:26px}
+
+/* Espace parent */
+.kid-switch{display:flex;gap:8px;flex-wrap:wrap}
+.kid-switch button{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;font-weight:700}
+.kid-switch button.on{border-color:var(--gold);background:var(--gold-soft)}
+.kid-switch .av{width:32px;height:32px;font-size:12px}
+.status-big{display:flex;gap:14px;align-items:center;border-radius:var(--r);padding:18px}
+.status-big .dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 6px rgba(20,137,75,.15)}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl>div{position:relative;padding:0 0 16px}
+.tl>div:before{content:"";position:absolute;left:-20px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.tl>div.ok:before{border-color:var(--green)}
+.tl>div.bad:before{border-color:var(--red)}
+.tl b{display:block}
+.subtabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 4px;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{padding:8px 14px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--mute);white-space:nowrap}
+.subtabs button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line)}
+
+/* Carte élève */
+.idcard{width:330px;max-width:100%;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.idcard .top{background:linear-gradient(120deg,#fff 0%,var(--gold-soft) 100%);padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold)}
+.idcard .top img{width:34px;height:34px}
+.idcard .body{display:flex;gap:12px;padding:14px;align-items:center}
+.idcard .flag{height:5px;background:linear-gradient(90deg,#009e60 33%,#fcd116 33% 66%,#3a75c4 66%)}
+.qr{display:block}
+
+/* Portail agent */
+.gate{max-width:440px;margin:auto}
+.scan-res{border-radius:var(--r);padding:18px;margin-top:14px;animation:pop .35s both}
+
+/* Barres rapport */
+.bar{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar .t{height:12px;background:#f1efe8;border-radius:9px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--gold);border-radius:9px}
+
+/* Toasts */
+#toasts{position:fixed;right:14px;top:84px;z-index:60;display:flex;flex-direction:column;gap:8px;max-width:340px;width:calc(100% - 28px)}
+.toast{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.12);font-size:13.5px;animation:pop .35s both}
+.toast.red{border-left-color:var(--red)}
+.toast.gold{border-left-color:var(--gold)}
+.toast b{display:block;margin-bottom:2px}
+
+.modal-bg{position:fixed;inset:0;background:rgba(23,23,26,.35);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:#fff;border-radius:20px;padding:22px;width:100%;max-width:480px;max-height:90vh;overflow:auto}
+
+.sos{position:fixed;right:16px;bottom:18px;z-index:40;background:var(--red);color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 10px 26px rgba(210,35,42,.35);display:none}
+.sos.show{display:inline-flex;align-items:center;gap:8px}
+
+.cta{background:linear-gradient(120deg,#fff,var(--gold-soft));border:1px solid #f0e2bc;border-radius:20px;padding:22px;margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:30px}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .phone{display:none}
+  .tabs{margin-left:0;width:100%}
+  h2{font-size:23px}
+  .bar{grid-template-columns:110px 1fr 28px}
+}
+@media print{
+  header,.ribbon,.sos,#toasts,.noprint,.subtabs{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Démonstration : école, élèves et parents fictifs. Toutes les actions sont simulées.</div>
+<header>
+  <div class="hwrap">
+    <div class="brand" onclick="go('accueil')">
+      <img src="../agence-speciale/logo-as2-192.png" alt="Agence Spéciale">
+      <div><b>École Sûre</b><small>par l'Agence Spéciale · Gabon</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-v="parent">👨‍👩‍👧 Parent</button>
+      <button data-v="directeur">🏫 Direction</button>
+      <button data-v="agence">🛡️ Agence</button>
+      <button data-v="portail">📱 Agent au portail</button>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+<button class="sos" id="sosBtn" onclick="sendSOS()">🚨 SOS</button>
+<div id="toasts"></div>
+<div id="modal"></div>
+
+<script>
+/* ============ DONNÉES DE DÉMONSTRATION ============ */
+const WA = "24166640143";
+const ECOLE = {nom:"Groupe Scolaire Les Palmiers", ville:"Libreville · Louis", directeur:"M. Patrick Ndong", effectif:430};
+const COLORS = ["#c9982f","#14894b","#2463c9","#8f6a17","#d97a12","#7a3fb5","#c23a5b","#2d8c8c"];
+const col = s => COLORS[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const ini = n => n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+const av = (n,cls="") => `<div class="av ${cls}" style="background:${col(n)}">${ini(n)}</div>`;
+const now = () => new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const today = new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+const mois = new Date(new Date().getFullYear(), new Date().getMonth()-1, 1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+
+const S = {
+  view:"accueil", kid:"lea", ptab:"jour", dtab:"tableau", atab:"ecoles",
+  eleves:[
+    {id:"lea", nom:"Léa Moussavou", classe:"CM2 A", mat:"GSP-2214", moy:"15,4", rang:"3e / 38", abs:1, reste:"45 000 F", statut:"in", entree:"07:12", sortie:null,
+     autorises:[{n:"Sylvie Moussavou",l:"Mère",t:"+241 77 12 34 56"},{n:"Jean-Pierre Moussavou",l:"Père",t:"+241 66 98 76 54"},{n:"Mireille Obame",l:"Tante",t:"+241 74 55 21 09"}]},
+    {id:"kevin", nom:"Kévin Moussavou", classe:"5e B", mat:"GSP-1873", moy:"12,8", rang:"14e / 41", abs:3, reste:"60 000 F", statut:"in", entree:"07:05", sortie:null,
+     autorises:[{n:"Sylvie Moussavou",l:"Mère",t:"+241 77 12 34 56"},{n:"Jean-Pierre Moussavou",l:"Père",t:"+241 66 98 76 54"}]},
+    {id:"ines", nom:"Inès Nzé", classe:"CE2 B", mat:"GSP-2361", statut:"out", autorises:[{n:"Carine Nzé",l:"Mère"},{n:"Paul Nzé",l:"Père"}]},
+    {id:"yann", nom:"Yann Mba", classe:"6e A", mat:"GSP-1755", statut:"out", autorises:[{n:"Rose Mba",l:"Mère"}]},
+    {id:"grace", nom:"Grâce Ondo", classe:"CM1 A", mat:"GSP-2290", statut:"out", autorises:[{n:"Alain Ondo",l:"Père"},{n:"Nadège Ondo",l:"Mère"}]},
+    {id:"dany", nom:"Dany Essono", classe:"4e A", mat:"GSP-1602", statut:"out", autorises:[{n:"Hélène Essono",l:"Mère"}]}
+  ],
+  journal:{
+    lea:[{h:"07:12",t:"Entrée à l'école",d:"Carte scannée au portail principal par l'agent R. Mabika",c:"ok"}],
+    kevin:[{h:"07:05",t:"Entrée à l'école",d:"Carte scannée au portail principal par l'agent R. Mabika",c:"ok"}]
+  },
+  incidentsKid:{
+    kevin:[{date:"18 nov.",type:"Bagarre",d:"Altercation avec un camarade pendant la récréation. Aucun blessé.",suite:"Médiation menée par le surveillant général. Les deux élèves se sont excusés.",statut:"Clôturé"}],
+    lea:[]
+  },
+  annonces:[
+    {e:"📣",t:"Sensibilisation au cyberharcèlement",d:"Séance pour les parents du CM2 à la 3e, samedi à 10 h, salle polyvalente."},
+    {e:"🛡️",t:"Nouveau contrôle à l'entrée",d:"À partir de lundi, chaque élève présente sa carte QR au portail."}
+  ],
+  visiteurs:[
+    {h:"08:20",n:"Benoît Ella",m:"Livraison cantine",p:"Intendance",s:"08:45"},
+    {h:"09:05",n:"Claire Biyogo",m:"Rendez-vous avec la direction",p:"Direction",s:null},
+    {h:"10:10",n:"Technicien SEEG",m:"Contrôle compteur électrique",p:"Bâtiment B",s:"10:50"}
+  ],
+  incidents:[
+    {id:"INC-031",date:"Aujourd'hui",type:"Intrusion",lieu:"Mur arrière, bâtiment C",d:"Individu repéré à la ronde de 6 h, reparti à l'arrivée de l'agent.",suite:"Signalé à l'agence. Ronde renforcée sur ce secteur.",statut:"En cours"},
+    {id:"INC-030",date:"28 nov.",type:"Harcèlement",lieu:"Classe de 4e A",d:"Moqueries répétées envers une élève (signalement anonyme).",suite:"Entretien avec les élèves concernés et les parents convoqués.",statut:"En cours"},
+    {id:"INC-029",date:"18 nov.",type:"Bagarre",lieu:"Cour de récréation",d:"Altercation entre deux élèves de 5e B.",suite:"Médiation, excuses, parents informés.",statut:"Clôturé"},
+    {id:"INC-027",date:"12 nov.",type:"Drogue",lieu:"Toilettes garçons",d:"Odeur de tabac signalée.",suite:"Fouille préventive par l'agence, rien trouvé. Séance de prévention programmée.",statut:"Clôturé"}
+  ],
+  signalements:[
+    {code:"SIG-7K2P",date:"Hier",type:"Cyberharcèlement",d:"Des photos d'une élève de 3e circulent dans un groupe WhatsApp de la classe.",statut:"Pris en charge"},
+    {code:"SIG-4M9X",date:"28 nov.",type:"Harcèlement",d:"Une élève de 4e A est moquée tous les jours par un groupe.",statut:"Traité"}
+  ],
+  ecoles:[
+    {n:"Groupe Scolaire Les Palmiers",v:"Louis",agents:3,rondes:"12/12",alerte:"1 incident en cours",s:"ok"},
+    {n:"Complexe Scolaire Saint-Exupéry",v:"Owendo",agents:4,rondes:"15/16",alerte:"1 ronde manquée",s:"warn"},
+    {n:"École Bilingue Les Lauriers",v:"Akanda",agents:2,rondes:"8/8",alerte:"Aucune alerte",s:"ok"}
+  ],
+  agents:[
+    {n:"Rodrigue Mabika",p:"Portail principal · Les Palmiers",h:"06:00 – 14:00",s:"En poste"},
+    {n:"Serge Nguema",p:"Rondes · Les Palmiers",h:"06:00 – 14:00",s:"En ronde"},
+    {n:"Fabrice Ovono",p:"Portail arrière · Les Palmiers",h:"06:00 – 14:00",s:"En poste"},
+    {n:"Aristide Koumba",p:"Portail · Saint-Exupéry",h:"06:00 – 14:00",s:"En poste"},
+    {n:"Gildas Mintsa",p:"Rondes · Saint-Exupéry",h:"06:00 – 14:00",s:"Ronde en retard"},
+    {n:"Ulrich Nziengui",p:"Portail · Les Lauriers",h:"06:00 – 14:00",s:"En poste"}
+  ],
+  rondes:[
+    {pt:"Portail principal",h:"10:02",ok:true},{pt:"Cour de récréation",h:"10:06",ok:true},
+    {pt:"Toilettes garçons",h:"10:09",ok:true},{pt:"Toilettes filles (contrôle extérieur)",h:"10:10",ok:true},
+    {pt:"Mur arrière, bâtiment C",h:"10:14",ok:true},{pt:"Parking enseignants",h:"10:18",ok:true}
+  ],
+  alertes:[
+    {h:"06:04",e:"Les Palmiers",t:"Intrusion : individu au mur arrière",s:"Traitée"},
+    {h:"09:40",e:"Saint-Exupéry",t:"Ronde de 9 h 30 non effectuée",s:"Superviseur prévenu"}
+  ]
+};
+
+/* ============ OUTILS ============ */
+function toast(title,txt,cls=""){
+  const t=document.createElement("div");t.className="toast "+cls;
+  t.innerHTML=`<b>${title}</b>${txt}`;
+  document.getElementById("toasts").prepend(t);
+  setTimeout(()=>{t.style.transition="opacity .4s";t.style.opacity=0;setTimeout(()=>t.remove(),400)},5200);
+}
+function modal(html){document.getElementById("modal").innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`}
+function closeModal(){document.getElementById("modal").innerHTML=""}
+const kid = id => S.eleves.find(e=>e.id===id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Code QR décoratif (illustration de la carte) */
+function qr(seed,size=92){
+  const n=21,c=size/n;let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;
+  let r=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296};
+  let out=`<svg class="qr" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="#fff"/>`;
+  const finder=(x,y)=>`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#17171a"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="#17171a"/>`;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;
+    if(r()>.52)out+=`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" fill="#17171a"/>`;
+  }
+  return out+finder(0,0)+finder(14,0)+finder(0,14)+"</svg>";
+}
+
+/* ============ NAVIGATION ============ */
+function go(v){S.view=v;location.hash=v==="accueil"?"":v;render();window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1)||"accueil";if(h!==S.view){S.view=h;render()}});
+
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+  document.getElementById("sosBtn").classList.toggle("show",["directeur","portail"].includes(S.view));
+  const V={accueil:vAccueil,parent:vParent,directeur:vDirecteur,agence:vAgence,portail:vPortail}[S.view]||vAccueil;
+  document.getElementById("app").innerHTML=V()+cta();
+}
+const cta=()=>S.view==="accueil"?"":`<div class="cta noprint"><div><h3 style="margin:0">Vous voulez École Sûre dans votre établissement ?</h3><div class="muted small">L'Agence Spéciale installe le service, forme le personnel et fournit les cartes élèves.</div></div><a class="btn gold" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent("Bonjour, je souhaite une présentation d'École Sûre pour notre établissement.")}">💬 Demander une présentation</a></div>
+<footer>École Sûre · Agence Spéciale · Sécurité en milieu scolaire · Démonstration</footer>`;
+
+/* ============ ACCUEIL ============ */
+function vAccueil(){
+  return `<section class="hero">
+  <div>
+    <span class="pill p-gold">🛡️ Sécurité en milieu scolaire</span>
+    <h1 class="mt">Les parents savent.<br><span>À chaque instant.</span></h1>
+    <p class="lead">École Sûre réunit dans une seule application la protection des élèves par l'Agence Spéciale et la gestion de l'école. Le parent est prévenu quand son enfant arrive, quand il repart et avec qui.</p>
+    <div class="choose">
+      <button onclick="go('parent')"><div class="e">👨‍👩‍👧</div><b>Espace parent</b><span>Arrivée, sortie, personnes autorisées, notes, incidents, signalement.</span></button>
+      <button onclick="go('directeur')"><div class="e">🏫</div><b>Espace direction</b><span>Visiteurs, incidents, signalements anonymes, rapport du mois.</span></button>
+      <button onclick="go('agence')"><div class="e">🛡️</div><b>Espace agence</b><span>Écoles protégées, agents, rondes QR, alertes SOS.</span></button>
+      <button onclick="go('portail')"><div class="e">📱</div><b>Agent au portail</b><span>Scanner la carte de l'élève et vérifier l'adulte à la sortie.</span></button>
+    </div>
+  </div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="small muted" style="text-align:center;margin-bottom:10px">${today}</div>
+    <div class="push"><i>07:12</i><b>✅ École Sûre</b>Léa est bien arrivée à l'école.</div>
+    <div class="push" style="animation-delay:.4s"><i>10:14</i><b>🛡️ Ronde effectuée</b>Tous les points de contrôle sont validés.</div>
+    <div class="push" style="animation-delay:.8s"><i>12:05</i><b>👋 Sortie</b>Léa a été récupérée par Sylvie Moussavou (Mère).</div>
+    <div class="push" style="animation-delay:1.2s;background:var(--red-soft)"><i>12:07</i><b>🚨 Alerte</b>Une personne non autorisée a demandé Kévin. L'agent l'a retenu à l'entrée.</div>
+  </div>
+</section>
+<div class="why">
+  <div class="card"><div class="ico p-green">🔔</div><h3 class="mt">Parents rassurés</h3><div class="muted small">Une notification à l'arrivée, à la sortie et à chaque incident qui concerne leur enfant.</div></div>
+  <div class="card"><div class="ico p-gold">🪪</div><h3 class="mt">Sortie contrôlée</h3><div class="muted small">L'agent vérifie sur son téléphone la photo de l'adulte autorisé avant de laisser partir l'enfant.</div></div>
+  <div class="card"><div class="ico p-blue">🤫</div><h3 class="mt">Signalement anonyme</h3><div class="muted small">Drogue, harcèlement, violences : l'élève ou le parent alerte sans donner son nom.</div></div>
+  <div class="card"><div class="ico p-orange">📊</div><h3 class="mt">Rapport mensuel</h3><div class="muted small">La direction montre aux parents, chiffres à l'appui, que l'école est sûre.</div></div>
+</div>
+<div class="cta"><div><h3 style="margin:0">Un établissement sécurisé, des parents rassurés</h3><div class="muted small">Démonstration : ${ECOLE.nom}, ${ECOLE.ville}, protégé par l'Agence Spéciale.</div></div><button class="btn gold" onclick="go('parent')">Commencer par l'espace parent →</button></div>
+<footer>École Sûre · Agence Spéciale · Démonstration</footer>`;
+}
+
+/* ============ ESPACE PARENT ============ */
+function vParent(){
+  const k=kid(S.kid);
+  const st = k.statut==="in"
+    ? {bg:"var(--green-soft)",dot:"var(--green)",t:`${k.nom.split(" ")[0]} est à l'école`,d:`Arrivée(e) à ${k.entree} · Portail principal`}
+    : {bg:"var(--blue-soft)",dot:"var(--blue)",t:`${k.nom.split(" ")[0]} a quitté l'école`,d:`Sortie à ${k.sortie} · ${k.recup||""}`};
+  const tabs=[["jour","Aujourd'hui"],["autorises","Personnes autorisées"],["scolarite","Scolarité"],["incidents","Incidents"],["signaler","Signaler"],["infos","Infos de l'école"]];
+  let body="";
+  if(S.ptab==="jour"){
+    body=`<div class="grid g2 mt">
+      <div class="card"><h3>Journal du jour</h3><div class="muted small" style="margin-bottom:12px;text-transform:capitalize">${today}</div>
+        <div class="tl">${(S.journal[k.id]||[]).map(j=>`<div class="${j.c}"><span class="muted small">${j.h}</span><b>${esc(j.t)}</b><span class="small muted">${esc(j.d)}</span></div>`).join("")}</div>
+      </div>
+      <div class="card"><h3>Essayer la démonstration</h3><p class="muted small">Ces boutons simulent ce que fait l'agent au portail. Le parent reçoit la notification aussitôt.</p>
+        <div class="grid mt" style="gap:8px">
+          <button class="btn green block" onclick="simSortie('${k.id}',0)">👋 Sortie avec ${esc(k.autorises[0].n.split(" ")[0])} (${k.autorises[0].l})</button>
+          <button class="btn red block" onclick="simInconnu('${k.id}')">🚨 Un inconnu demande ${esc(k.nom.split(" ")[0])}</button>
+          <button class="btn ghost block" onclick="simRetour('${k.id}')">↺ Remettre l'élève en classe</button>
+        </div>
+      </div>
+    </div>`;
+  } else if(S.ptab==="autorises"){
+    body=`<div class="sec-title"><h3>Qui peut récupérer ${esc(k.nom.split(" ")[0])} ?</h3><button class="btn sm gold" onclick="addAutorise()">+ Ajouter une personne</button></div>
+    <p class="muted small">L'agent voit ces photos sur son téléphone au moment de la sortie. Personne d'autre ne peut repartir avec votre enfant.</p>
+    <div class="grid g3 mt">${k.autorises.map((a,i)=>`<div class="card row">${av(a.n)}<div style="flex:1"><b>${esc(a.n)}</b><div class="small muted">${esc(a.l)}${a.t?" · "+a.t:""}</div>${a.temp?`<span class="pill p-orange mt">Autorisation pour aujourd'hui</span>`:`<span class="pill p-green" style="margin-top:4px">Autorisé(e)</span>`}</div>${i>0?`<button class="btn sm ghost" onclick="delAutorise(${i})">Retirer</button>`:""}</div>`).join("")}</div>`;
+  } else if(S.ptab==="scolarite"){
+    body=`<div class="grid g4 mt">
+      <div class="card kpi"><div class="v">${k.moy}</div><div class="l">Moyenne du 1er trimestre</div></div>
+      <div class="card kpi"><div class="v">${k.rang}</div><div class="l">Rang dans la classe</div></div>
+      <div class="card kpi"><div class="v">${k.abs}</div><div class="l">Absence(s) ce trimestre</div></div>
+      <div class="card kpi"><div class="v" style="font-size:28px">${k.reste}</div><div class="l">Reste à payer</div></div>
+    </div>
+    <div class="card mt"><b>Notes, bulletins, absences et paiements</b><p class="muted small">L'espace complet de la scolarité est déjà disponible : chaque parent suit tous ses enfants depuis son téléphone.</p>
+    <a class="btn ghost sm mt" target="_blank" href="../plateforme/parents.html?t=demo-famille-mensah">Voir l'espace scolarité complet (code 1234) →</a></div>`;
+  } else if(S.ptab==="incidents"){
+    const L=S.incidentsKid[k.id]||[];
+    body=`<div class="card mt"><h3>Incidents concernant ${esc(k.nom.split(" ")[0])}</h3>${L.length?`<div class="list">${L.map(i=>`<div><div class="ico p-orange">⚠️</div><div style="flex:1"><div class="row between wrap"><b>${i.type} · ${i.date}</b><span class="pill ${i.statut==="Clôturé"?"p-green":"p-orange"}">${i.statut}</span></div><div class="small">${esc(i.d)}</div><div class="small muted mt"><b>Suite donnée :</b> ${esc(i.suite)}</div></div></div>`).join("")}</div>`:`<div class="row mt"><div class="ico p-green">✅</div><div><b>Aucun incident</b><div class="small muted">Rien à signaler pour votre enfant ce trimestre.</div></div></div>`}</div>`;
+  } else if(S.ptab==="signaler"){
+    body=formSignal("parent");
+  } else {
+    body=`<div class="card mt"><h3>Informations de l'école</h3><div class="list">${S.annonces.map(a=>`<div><div class="ico p-gold">${a.e}</div><div><b>${esc(a.t)}</b><div class="small muted">${esc(a.d)}</div></div></div>`).join("")}</div></div>`;
+  }
+  return `<div class="row between wrap">
+    <div><h2>Bonjour Mme Moussavou</h2><div class="muted small">${ECOLE.nom} · protégé par l'Agence Spéciale</div></div>
+    <div class="kid-switch">${S.eleves.slice(0,2).map(e=>`<button class="${e.id===S.kid?"on":""}" onclick="S.kid='${e.id}';render()">${av(e.nom)}${e.nom.split(" ")[0]} · ${e.classe}</button>`).join("")}</div>
+  </div>
+  <div class="status-big mt" style="background:${st.bg}"><span class="dot" style="background:${st.dot}"></span><div><b style="font-size:18px">${st.t}</b><div class="small muted">${st.d}</div></div></div>
+  <div class="subtabs">${tabs.map(([v,l])=>`<button class="${S.ptab===v?"on":""}" onclick="S.ptab='${v}';render()">${l}</button>`).join("")}</div>
+  ${body}`;
+}
+
+function formSignal(who){
+  return `<div class="card mt" style="max-width:620px"><h3>Signaler un problème, sans donner votre nom</h3>
+  <p class="muted small">Votre signalement arrive directement chez la direction et l'Agence Spéciale. Vous recevez un code pour suivre la réponse. Personne ne sait qui l'a envoyé.</p>
+  <label>De quoi s'agit-il ?</label>
+  <select id="sgType"><option>Harcèlement</option><option>Cyberharcèlement</option><option>Drogue ou tabac</option><option>Violence ou bagarre</option><option>Atteinte à la pudeur</option><option>Vol</option><option>Personne suspecte</option><option>Autre</option></select>
+  <label>Où et quand ?</label><input id="sgLieu" placeholder="Ex. : toilettes du bâtiment B, à la récréation">
+  <label>Ce qui se passe</label><textarea id="sgDesc" placeholder="Décrivez la situation. N'écrivez pas votre nom."></textarea>
+  <button class="btn gold block mt" onclick="sendSignal()">Envoyer anonymement</button>
+  <div class="small muted mt">Les élèves peuvent aussi signaler en scannant l'affiche QR placée dans l'école.</div></div>`;
+}
+function sendSignal(){
+  const t=document.getElementById("sgType").value,d=document.getElementById("sgDesc").value.trim(),l=document.getElementById("sgLieu").value.trim();
+  if(!d){toast("Description manquante","Expliquez en quelques mots ce qui se passe.","red");return}
+  const code="SIG-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  S.signalements.unshift({code,date:"À l'instant",type:t,d:(l?l+" : ":"")+d,statut:"Nouveau"});
+  modal(`<div style="text-align:center"><div style="font-size:44px">✅</div><h2 class="mt">Signalement envoyé</h2><p class="muted mt">Votre code de suivi :</p><div class="cond" style="font-size:38px;color:var(--gold-deep)">${code}</div><p class="small muted mt">Notez-le pour voir la réponse de l'école. Votre identité n'est pas enregistrée.</p><button class="btn block mt" onclick="closeModal();render()">Fermer</button></div>`);
+  toast("🛡️ Direction et agence prévenues","Nouveau signalement anonyme : "+t,"gold");
+}
+function addAutorise(){
+  modal(`<h3>Ajouter une personne autorisée</h3><p class="small muted">Pour un oncle, une nounou ou un chauffeur. Vous pouvez limiter l'autorisation à aujourd'hui.</p>
+  <label>Nom et prénom</label><input id="auN" placeholder="Ex. : Patrick Moussavou">
+  <label>Lien avec l'enfant</label><input id="auL" placeholder="Ex. : Oncle">
+  <label>Photo</label><input type="file" accept="image/*">
+  <label class="row" style="color:var(--ink);font-weight:600"><input type="checkbox" id="auT" style="width:auto"> Seulement pour aujourd'hui</label>
+  <div class="row mt"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn gold" style="flex:1" onclick="saveAutorise()">Enregistrer</button></div>`);
+}
+function saveAutorise(){
+  const n=document.getElementById("auN").value.trim(),l=document.getElementById("auL").value.trim()||"Proche";
+  if(!n){toast("Nom manquant","Indiquez le nom de la personne.","red");return}
+  kid(S.kid).autorises.push({n,l,temp:document.getElementById("auT").checked});
+  closeModal();render();toast("✅ Personne ajoutée",`${n} apparaît maintenant sur le téléphone de l'agent au portail.`);
+}
+function delAutorise(i){const k=kid(S.kid);const a=k.autorises.splice(i,1)[0];render();toast("Autorisation retirée",`${a.n} ne peut plus récupérer ${k.nom.split(" ")[0]}.`,"gold")}
+
+/* ============ SIMULATIONS (partagées entre les espaces) ============ */
+function logKid(id,h,t,d,c){(S.journal[id]=S.journal[id]||[]).push({h,t,d,c})}
+function simEntree(id){
+  const k=kid(id),h=now();k.statut="in";k.entree=h;k.sortie=null;
+  logKid(id,h,"Entrée à l'école","Carte scannée au portail principal par l'agent R. Mabika","ok");
+  return k;
+}
+function simSortie(id,i){
+  const k=kid(id),a=k.autorises[i],h=now();k.statut="out";k.sortie=h;k.recup=`récupéré(e) par ${a.n} (${a.l})`;
+  logKid(id,h,"Sortie de l'école",`Récupéré(e) par ${a.n} (${a.l}). Identité vérifiée par l'agent.`,"ok");
+  toast("📱 Notification au parent",`${k.nom.split(" ")[0]} a été récupéré(e) à ${h} par ${a.n} (${a.l}).`);
+  render();
+}
+function simInconnu(id){
+  const k=kid(id),h=now();
+  logKid(id,h,"Tentative de récupération refusée","Une personne absente de la liste a demandé l'enfant. L'agent l'a retenue à l'entrée et a prévenu la direction.","bad");
+  S.alertes.unshift({h,e:"Les Palmiers",t:`Personne non autorisée a demandé ${k.nom}`,s:"Parent appelé"});
+  toast("🚨 Alerte envoyée au parent",`Quelqu'un qui n'est pas sur la liste a demandé ${k.nom.split(" ")[0]} à ${h}. Votre enfant est resté dans l'école.`,"red");
+  render();
+}
+function simRetour(id){const k=kid(id);k.statut="in";k.sortie=null;render();toast("Démonstration remise à zéro",`${k.nom.split(" ")[0]} est de nouveau en classe.`,"gold")}
+function sendSOS(){
+  const h=now();S.alertes.unshift({h,e:"Les Palmiers",t:"SOS déclenché depuis l'école",s:"Équipe d'intervention en route"});
+  toast("🚨 SOS envoyé",`Alerte reçue par l'Agence Spéciale, le superviseur et la direction à ${h}. Une équipe est en route.`,"red");
+  if(S.view==="agence")render();
+}
+
+/* ============ ESPACE DIRECTION ============ */
+function vDirecteur(){
+  const pres=Math.round(ECOLE.effectif*.958),ouverts=S.incidents.filter(i=>i.statut!=="Clôturé").length,
+    nouveaux=S.signalements.filter(s=>s.statut==="Nouveau").length,surSite=S.visiteurs.filter(v=>!v.s).length;
+  const tabs=[["tableau","Tableau de bord"],["visiteurs","Visiteurs"],["incidents","Incidents"],["signalements","Signalements anonymes"+(nouveaux?` (${nouveaux})`:"")],["rapport","Rapport du mois"],["scolarite","Gestion de l'école"]];
+  let body="";
+  if(S.dtab==="tableau"){
+    body=`<div class="grid g4 mt">
+      <div class="card kpi"><div class="v">${pres}<span class="muted" style="font-size:20px">/${ECOLE.effectif}</span></div><div class="l">Élèves entrés ce matin</div></div>
+      <div class="card kpi"><div class="v">${surSite}</div><div class="l">Visiteur(s) dans l'école</div></div>
+      <div class="card kpi"><div class="v" style="color:var(--orange)">${ouverts}</div><div class="l">Incident(s) en cours</div></div>
+      <div class="card kpi"><div class="v" style="color:var(--green)">12/12</div><div class="l">Rondes effectuées aujourd'hui</div></div>
+    </div>
+    <div class="grid g2 mt">
+      <div class="card"><h3>Agents de l'Agence Spéciale sur place</h3><div class="list">${S.agents.slice(0,3).map(a=>`<div>${av(a.n)}<div style="flex:1"><b>${a.n}</b><div class="small muted">${a.p.split(" · ")[0]} · ${a.h}</div></div><span class="pill p-green">${a.s}</span></div>`).join("")}</div></div>
+      <div class="card"><h3>Dernières alertes</h3><div class="list">${S.alertes.slice(0,4).map(a=>`<div><div class="ico p-red">🚨</div><div><b>${esc(a.t)}</b><div class="small muted">${a.h} · ${a.s}</div></div></div>`).join("")}</div></div>
+    </div>`;
+  } else if(S.dtab==="visiteurs"){
+    body=`<div class="sec-title"><h3>Registre des visiteurs · aujourd'hui</h3><button class="btn sm gold" onclick="addVisiteur()">+ Enregistrer un visiteur</button></div>
+    <div class="card tscroll"><table><tr><th>Arrivée</th><th>Visiteur</th><th>Motif</th><th>Où</th><th>Départ</th></tr>
+    ${S.visiteurs.map((v,i)=>`<tr><td>${v.h}</td><td><div class="row">${av(v.n)}<b>${esc(v.n)}</b></div></td><td>${esc(v.m)}</td><td>${esc(v.p)}</td><td>${v.s?v.s:`<button class="btn sm ghost" onclick="S.visiteurs[${i}].s=now();render()">Marquer la sortie</button>`}</td></tr>`).join("")}</table></div>
+    <p class="small muted mt">L'agent au portail enregistre chaque visiteur avec sa photo et sa pièce d'identité. Un visiteur encore présent après la fermeture déclenche une alerte.</p>`;
+  } else if(S.dtab==="incidents"){
+    body=`<div class="sec-title"><h3>Registre des incidents</h3><button class="btn sm gold" onclick="addIncident()">+ Déclarer un incident</button></div>
+    <div class="grid">${S.incidents.map((i,x)=>`<div class="card"><div class="row between wrap"><div class="row"><span class="pill p-grey">${i.id}</span><b>${i.type}</b><span class="small muted">${i.date} · ${esc(i.lieu)}</span></div><span class="pill ${i.statut==="Clôturé"?"p-green":"p-orange"}">${i.statut}</span></div><p class="small mt">${esc(i.d)}</p><p class="small muted"><b>Suite :</b> ${esc(i.suite)}</p>${i.statut!=="Clôturé"?`<div class="row mt wrap"><button class="btn sm ghost" onclick="toast('📱 Parents prévenus','Les parents des élèves concernés ont reçu un message.');">Prévenir les parents</button><button class="btn sm green" onclick="S.incidents[${x}].statut='Clôturé';render()">Clôturer</button></div>`:""}</div>`).join("")}</div>`;
+  } else if(S.dtab==="signalements"){
+    body=`<div class="sec-title"><h3>Signalements anonymes</h3><span class="small muted">Envoyés par les élèves et les parents, sans nom</span></div>
+    <div class="grid">${S.signalements.map((s,x)=>`<div class="card"><div class="row between wrap"><div class="row"><span class="pill p-blue">${s.code}</span><b>${s.type}</b><span class="small muted">${s.date}</span></div><span class="pill ${s.statut==="Nouveau"?"p-red":s.statut==="Traité"?"p-green":"p-orange"}">${s.statut}</span></div><p class="small mt">${esc(s.d)}</p>${s.statut!=="Traité"?`<div class="row mt wrap"><button class="btn sm ghost" onclick="S.signalements[${x}].statut='Pris en charge';render();toast('Réponse visible','La personne qui a signalé voit que c\\'est pris en charge.')">Prendre en charge</button><button class="btn sm green" onclick="S.signalements[${x}].statut='Traité';render()">Marquer traité</button></div>`:""}</div>`).join("")}</div>
+    <div class="card mt row wrap"><div style="flex:none">${qr("signalement-palmiers",96)}</div><div style="flex:1;min-width:200px"><b>Affiche « Signale en toute sécurité »</b><p class="small muted">À coller dans les couloirs et les toilettes. L'élève scanne le code QR avec n'importe quel téléphone et signale sans donner son nom.</p><button class="btn sm ghost mt" onclick="S.view='parent';S.ptab='signaler';render()">Voir le formulaire</button></div></div>`;
+  } else if(S.dtab==="rapport"){
+    const data=[["Bagarres",3],["Harcèlement",2],["Cyberharcèlement",2],["Intrusions",1],["Vols",1],["Drogue / tabac",1],["Atteinte à la pudeur",0]],m=3;
+    body=`<div class="card mt"><div class="row between wrap"><div><h3 style="margin:0">Rapport de sécurité · ${mois}</h3><div class="small muted">${ECOLE.nom} · établi par l'Agence Spéciale</div></div><button class="btn sm ghost noprint" onclick="window.print()">🖨️ Imprimer / PDF</button></div>
+    <div class="grid g4 mt">
+      <div class="card kpi"><div class="v" style="color:var(--green)">98 %</div><div class="l">Rondes effectuées (352/360)</div></div>
+      <div class="card kpi"><div class="v">96 %</div><div class="l">Présence des élèves</div></div>
+      <div class="card kpi"><div class="v">214</div><div class="l">Visiteurs contrôlés</div></div>
+      <div class="card kpi"><div class="v">0</div><div class="l">Enfant remis à une personne non autorisée</div></div>
+    </div>
+    <h3 class="mt2">Incidents par type</h3>${data.map(([l,v])=>`<div class="bar"><span>${l}</span><div class="t"><i style="width:${v/m*100}%"></i></div><b>${v}</b></div>`).join("")}
+    <h3 class="mt2">Actions menées</h3><ul class="small" style="padding-left:18px;line-height:1.9"><li>2 séances de sensibilisation (harcèlement, réseaux sociaux) : 186 élèves et 74 parents présents</li><li>3 tentatives de récupération refusées : les enfants sont restés dans l'école</li><li>Ronde renforcée derrière le bâtiment C après une intrusion</li><li>4 signalements anonymes reçus, tous traités en moins de 48 h</li></ul>
+    <h3 class="mt2">Recommandations de l'agence</h3><ul class="small" style="padding-left:18px;line-height:1.9"><li>Installer un éclairage sur le mur arrière du bâtiment C</li><li>Organiser une réunion parents sur l'usage du téléphone par les élèves</li></ul></div>`;
+  } else {
+    body=`<div class="card mt"><h3>Toute la gestion de l'école au même endroit</h3><p class="muted">En plus de la sécurité, la direction gère classes, enseignants, notes, bulletins avec rang, absences et frais de scolarité. Les parents voient tout sur leur téléphone.</p>
+    <div class="row wrap mt"><a class="btn gold" target="_blank" href="../plateforme/?demo=ecole">Ouvrir la gestion scolaire →</a><a class="btn ghost" target="_blank" href="../plateforme/parents.html?t=demo-famille-mensah">Espace parents (code 1234)</a></div></div>`;
+  }
+  return `<div class="row between wrap"><div><h2>${ECOLE.nom}</h2><div class="muted small">Direction · ${ECOLE.directeur} · <span style="text-transform:capitalize">${today}</span></div></div><span class="pill p-green">🛡️ Protégé par l'Agence Spéciale</span></div>
+  <div class="subtabs">${tabs.map(([v,l])=>`<button class="${S.dtab===v?"on":""}" onclick="S.dtab='${v}';render()">${l}</button>`).join("")}</div>${body}`;
+}
+function addVisiteur(){
+  modal(`<h3>Enregistrer un visiteur</h3><label>Nom et prénom</label><input id="viN"><label>Motif de la visite</label><input id="viM" placeholder="Ex. : rendez-vous avec un enseignant"><label>Où va-t-il ?</label><input id="viP" placeholder="Ex. : salle des professeurs"><label>Photo de la pièce d'identité</label><input type="file" accept="image/*">
+  <div class="row mt"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn gold" style="flex:1" onclick="saveVisiteur()">Enregistrer</button></div>`);
+}
+function saveVisiteur(){
+  const n=document.getElementById("viN").value.trim();if(!n){toast("Nom manquant","Indiquez le nom du visiteur.","red");return}
+  S.visiteurs.push({h:now(),n,m:document.getElementById("viM").value||"Visite",p:document.getElementById("viP").value||"Accueil",s:null});closeModal();render();toast("✅ Visiteur enregistré",n+" est entré à "+now()+".");
+}
+function addIncident(){
+  modal(`<h3>Déclarer un incident</h3><label>Type</label><select id="inT"><option>Bagarre</option><option>Harcèlement</option><option>Cyberharcèlement</option><option>Drogue</option><option>Vol</option><option>Intrusion</option><option>Atteinte à la pudeur</option></select><label>Lieu</label><input id="inL" placeholder="Ex. : cour de récréation"><label>Ce qui s'est passé</label><textarea id="inD"></textarea><label>Élèves concernés</label><input placeholder="Ex. : 2 élèves de 5e B"><label>Photo (facultatif)</label><input type="file" accept="image/*">
+  <label class="row" style="color:var(--ink);font-weight:600"><input type="checkbox" id="inP" checked style="width:auto"> Prévenir les parents des élèves concernés</label>
+  <div class="row mt"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn gold" style="flex:1" onclick="saveIncident()">Enregistrer</button></div>`);
+}
+function saveIncident(){
+  const d=document.getElementById("inD").value.trim();if(!d){toast("Description manquante","Décrivez l'incident.","red");return}
+  S.incidents.unshift({id:"INC-0"+(32+S.incidents.length),date:"Aujourd'hui",type:document.getElementById("inT").value,lieu:document.getElementById("inL").value||"Non précisé",d,suite:"À définir",statut:"En cours"});
+  const p=document.getElementById("inP").checked;closeModal();render();toast("✅ Incident enregistré",p?"Les parents concernés et l'agence ont été prévenus.":"L'agence a été prévenue.");
+}
+
+/* ============ ESPACE AGENCE ============ */
+function vAgence(){
+  const tabs=[["ecoles","Écoles protégées"],["agents","Agents"],["rondes","Rondes QR"],["alertes","Alertes"],["cartes","Cartes élèves"]];
+  let body="";
+  if(S.atab==="ecoles"){
+    body=`<div class="grid g4 mt"><div class="card kpi"><div class="v">3</div><div class="l">Écoles protégées</div></div><div class="card kpi"><div class="v">9</div><div class="l">Agents en poste</div></div><div class="card kpi"><div class="v" style="color:var(--green)">35/36</div><div class="l">Rondes du jour</div></div><div class="card kpi"><div class="v" style="color:var(--red)">${S.alertes.length}</div><div class="l">Alertes aujourd'hui</div></div></div>
+    <div class="grid g3 mt">${S.ecoles.map(e=>`<div class="card"><div class="row between"><b>${e.n}</b><span class="pill ${e.s==="ok"?"p-green":"p-orange"}">${e.s==="ok"?"Normal":"À surveiller"}</span></div><div class="small muted">${e.v}</div><div class="row mt small" style="gap:16px"><span>👮 ${e.agents} agents</span><span>🔁 Rondes ${e.rondes}</span></div><div class="small mt" style="color:${e.s==="ok"?"var(--mute)":"var(--orange)"}">${e.alerte}</div></div>`).join("")}</div>`;
+  } else if(S.atab==="agents"){
+    body=`<div class="card mt tscroll"><table><tr><th>Agent</th><th>Poste</th><th>Quart</th><th>État</th></tr>${S.agents.map(a=>`<tr><td><div class="row">${av(a.n)}<b>${a.n}</b></div></td><td>${a.p}</td><td>${a.h}</td><td><span class="pill ${a.s.includes("retard")?"p-orange":"p-green"}">${a.s}</span></td></tr>`).join("")}</table></div><p class="small muted mt">Chaque agent pointe en début de quart avec son téléphone. Le CEO voit sur la carte où se trouve chacun.</p>`;
+  } else if(S.atab==="rondes"){
+    body=`<div class="grid g2 mt"><div class="card"><h3>Ronde de 10 h · Les Palmiers</h3><div class="small muted">Agent : Serge Nguema</div><div class="list mt">${S.rondes.map(r=>`<div><div class="ico ${r.ok?"p-green":"p-red"}">${r.ok?"✓":"✕"}</div><div style="flex:1"><b>${r.pt}</b><div class="small muted">Code QR scanné à ${r.h}</div></div></div>`).join("")}</div></div>
+    <div class="card"><h3>Points de ronde</h3><p class="small muted">Chaque zone à risque a son code QR plastifié : portail, cour, toilettes, mur arrière, parking. L'agent le scanne à chaque passage. Une ronde oubliée déclenche une alerte.</p><div class="row wrap mt" style="gap:16px">${["Cour","Toilettes","Mur arrière"].map(p=>`<div style="text-align:center">${qr("ronde-"+p,80)}<div class="small"><b>${p}</b></div></div>`).join("")}</div></div></div>`;
+  } else if(S.atab==="alertes"){
+    body=`<div class="sec-title"><h3>Alertes en temps réel</h3><button class="btn sm red" onclick="sendSOS()">Tester une alerte SOS</button></div><div class="card"><div class="list">${S.alertes.map(a=>`<div><div class="ico p-red">🚨</div><div style="flex:1"><div class="row between wrap"><b>${esc(a.t)}</b><span class="small muted">${a.h}</span></div><div class="small muted">${a.e} · ${a.s}</div></div></div>`).join("")}</div></div>
+    <div class="card mt"><h3>Signalements anonymes transmis</h3><div class="list">${S.signalements.map(s=>`<div><div class="ico p-blue">🤫</div><div><b>${s.type} · ${s.code}</b><div class="small muted">${s.date} · ${s.statut}</div></div></div>`).join("")}</div></div>`;
+  } else {
+    body=`<p class="muted mt">L'Agence Spéciale fournit à chaque élève une carte avec code QR. Elle sert à l'entrée, à la sortie et à la cantine.</p>
+    <div class="row wrap mt" style="gap:16px;align-items:flex-start">${S.eleves.slice(0,2).map(e=>`<div class="idcard"><div class="top"><img src="../agence-speciale/logo-as2-96.png" alt=""><div><b class="cond" style="font-size:16px">${ECOLE.nom}</b><div class="small muted">Carte élève 2026-2027</div></div></div><div class="body">${av(e.nom,"lg")}<div style="flex:1"><b>${e.nom}</b><div class="small muted">${e.classe}</div><div class="small muted">${e.mat}</div><span class="pill p-green" style="margin-top:6px">Sécurité École Sûre</span></div>${qr(e.mat,78)}</div><div class="flag"></div></div>`).join("")}</div>`;
+  }
+  return `<div class="row between wrap"><div class="row"><img src="../agence-speciale/logo-as2-96.png" width="44" height="44" alt=""><div><h2>Agence Spéciale · Pôle scolaire</h2><div class="muted small">Sécurité en milieu scolaire · Libreville, Owendo, Akanda</div></div></div></div>
+  <div class="subtabs">${tabs.map(([v,l])=>`<button class="${S.atab===v?"on":""}" onclick="S.atab='${v}';render()">${l}</button>`).join("")}</div>${body}`;
+}
+
+/* ============ AGENT AU PORTAIL ============ */
+let gate={mode:"entree",sel:null,res:""};
+function vPortail(){
+  const k=gate.sel?kid(gate.sel):null;
+  return `<div class="gate">
+  <div class="row between"><div><h2>Portail principal</h2><div class="small muted">Rodrigue Mabika · Les Palmiers · quart 6 h – 14 h</div></div><span class="pill p-green">En poste</span></div>
+  <div class="subtabs"><button class="${gate.mode==="entree"?"on":""}" onclick="gate={mode:'entree',sel:null,res:''};render()">➡️ Entrée</button><button class="${gate.mode==="sortie"?"on":""}" onclick="gate={mode:'sortie',sel:null,res:''};render()">⬅️ Sortie</button><button class="${gate.mode==="visiteur"?"on":""}" onclick="gate={mode:'visiteur',sel:null,res:''};render()">🪪 Visiteur</button></div>
+  ${gate.mode==="visiteur"?`<div class="card mt"><b>Nouveau visiteur</b><p class="small muted">Photo de la pièce d'identité, motif, destination. Il apparaît aussitôt dans le registre de la direction.</p><button class="btn gold block mt" onclick="addVisiteur()">Enregistrer un visiteur</button></div>`:`
+  <div class="card mt" style="text-align:center"><div style="font-size:40px">📷</div><b>Scanner la carte de l'élève</b><p class="small muted">Démonstration : choisissez un élève comme si vous scanniez sa carte.</p>
+  <select class="mt" onchange="scan(this.value)"><option value="">Choisir une carte…</option>${S.eleves.map(e=>`<option value="${e.id}" ${gate.sel===e.id?"selected":""}>${e.nom} · ${e.classe}</option>`).join("")}</select></div>
+  ${k?(gate.mode==="entree"?`<div class="scan-res" style="background:var(--green-soft)"><div class="row">${av(k.nom,"lg")}<div><b style="font-size:18px">${k.nom}</b><div class="small muted">${k.classe} · ${k.mat}</div><div class="small" style="color:var(--green);font-weight:700;margin-top:4px">✅ Entrée enregistrée à ${k.entree}. Parent prévenu.</div></div></div></div>`:
+  `<div class="scan-res card"><div class="row">${av(k.nom,"lg")}<div><b style="font-size:18px">${k.nom}</b><div class="small muted">${k.classe}</div></div></div>
+   <p class="small mt"><b>Qui vient chercher l'enfant ?</b> Comparez avec la personne en face de vous.</p>
+   <div class="grid mt" style="gap:8px">${k.autorises.map((a,i)=>`<button class="card row" style="padding:10px;text-align:left" onclick="gateOK(${i})">${av(a.n)}<div style="flex:1"><b>${a.n}</b><div class="small muted">${a.l}</div></div><span class="pill p-green">Confirmer</span></button>`).join("")}</div>
+   <button class="btn red block mt" onclick="gateKO()">⛔ La personne n'est pas sur la liste</button>
+   ${gate.res}</div>`):""}`}
+  </div>`;
+}
+function scan(id){
+  if(!id){gate.sel=null;render();return}
+  gate.sel=id;gate.res="";
+  if(gate.mode==="entree"){const k=simEntree(id);toast("📱 Notification au parent",`${k.nom.split(" ")[0]} est bien arrivé(e) à l'école à ${k.entree}.`)}
+  render();
+}
+function gateOK(i){simSortie(gate.sel,i);gate.res=`<div class="scan-res" style="background:var(--green-soft)"><b style="color:var(--green)">✅ Sortie autorisée. Le parent a reçu la notification.</b></div>`;render()}
+function gateKO(){simInconnu(gate.sel);gate.res=`<div class="scan-res" style="background:var(--red-soft)"><b style="color:var(--red)">⛔ Sortie refusée.</b><div class="small">L'enfant reste dans l'école. Les parents, la direction et le superviseur sont alertés.</div></div>`;render()}
+
+/* Démarrage */
+S.view=location.hash.slice(1)||"accueil";
+render();
+</script>
+</body>
+</html>
