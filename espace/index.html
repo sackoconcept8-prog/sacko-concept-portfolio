@@ -754,7 +754,7 @@ async function bandeauEcheance(){
   echeanceVue=true;const m=$("#main");if(!m)return;
   const date=new Date(ag.date_expiration).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
   const off=ag.type_offre||"essai";
-  const T={essai:["Votre période d'essai se termine le "+date,"Pour continuer à utiliser le logiciel sans interruption, réglez votre abonnement avant cette date. Toutes vos données (agents, sites, pointages) sont conservées."],
+  const T={essai:["Votre premier mois de test se termine le "+date,"Pour adopter définitivement le logiciel, finalisez le paiement de votre licence avant cette date. Toutes vos données (agents, sites, pointages, réglages) sont conservées et vous continuez sans interruption."],
     mensuel:["Votre abonnement arrive à échéance le "+date,"Renouvelez votre abonnement avant cette date pour que votre équipe garde l'accès sans interruption."],
     annuel:["Votre abonnement annuel arrive à échéance le "+date,"Pensez au renouvellement avant cette date pour garder l'accès, l'hébergement et la maintenance."],
     licence:["Votre licence arrive à échéance le "+date,"Le renouvellement annuel couvre l'hébergement, la maintenance et les mises à jour. Réglez-le avant cette date."]}[off]||["Votre accès arrive à échéance le "+date,"Réglez votre abonnement avant cette date pour garder l'accès."];
