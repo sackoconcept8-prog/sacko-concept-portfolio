@@ -19,7 +19,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="sacko-apps.css">
 <link rel="icon" href="assets/sacko-logo-96.png">
-<style>.f label.plan input,.f label.nologo input{width:auto!important;flex:none;padding:0;margin-top:4px}.f label.plan span{flex:1}.f label.nologo span{flex:1}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:820px){.plans{grid-template-columns:1fr}}.f label.plan{position:relative;display:flex;flex-direction:row;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:#fff}.plan:has(input:checked){border-color:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.15)}.plan input{margin-top:4px;accent-color:#1f9d55}.plan span{display:flex;flex-direction:column;gap:4px}.plan b{font-size:16px}.plan em{font-style:normal;font-weight:600;color:#1f9d55}.plan em s{color:var(--muted);font-weight:400;margin-right:4px}.plan em .usd{color:var(--muted);font-weight:400;font-size:13px}.plan small{color:var(--muted);line-height:1.45}.plan .tag{position:absolute;top:-10px;right:12px;font-style:normal;font-size:11px;font-weight:600;background:#1f9d55;color:#fff;padding:3px 9px;border-radius:99px}.f label.nologo{flex-direction:row;display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}@media(max-width:860px){.plans{grid-template-columns:1fr}}
+.f label.plan{position:relative;display:flex;flex-direction:column;gap:0;font-weight:400;border:1.5px solid #e6e8ee;border-radius:18px;padding:22px 20px 20px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s}
+.f label.plan:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(17,24,39,.07)}
+.plan:has(input:checked){border-color:#1f9d55;box-shadow:0 0 0 3px rgba(31,157,85,.16),0 10px 28px rgba(17,24,39,.07)}
+.plan.reco{background:linear-gradient(180deg,#f3fbf6 0,#fff 120px)}.plan.elite{background:linear-gradient(180deg,#fbf7ec 0,#fff 120px)}
+.f label.plan input{position:absolute;top:22px;right:20px;width:20px!important;height:20px;margin:0;accent-color:#1f9d55}
+.plan .nm{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#64748b}
+.plan .pr{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}.plan .pr b{font-size:32px;font-weight:700;color:#0f172a;letter-spacing:-.02em}.plan .pr s{color:#94a3b8;font-size:15px}
+.plan .cfa{font-size:13px;color:#64748b}.plan .pitch{font-size:14px;color:#334155;margin:12px 0 14px;line-height:1.45;min-height:60px}
+.f label.plan ul{list-style:none;margin:0;font-size:14px;padding:14px 0 0;border-top:1px dashed #e2e8f0;display:flex;flex-direction:column;gap:8px}
+.plan li{position:relative;padding-left:24px;font-size:14px;color:#1e293b;line-height:1.4}
+.f label.plan li::before{border:0;transform:none;content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#e7f6ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.5' fill='none' stroke='%231f9d55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan li.plus{font-weight:600;color:#0f172a}.plan li.inh{color:#64748b;font-style:italic}.f label.plan li.inh::before{background:#f1f5f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4v8M4 8h8' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.f label.plan.elite li:not(.inh)::before{background-color:#faf0d4}
+.plan .tag{position:absolute;top:-11px;left:20px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;background:#1f9d55;color:#fff;padding:4px 10px;border-radius:99px}.plan.elite .tag{background:#b8860b}
+.plan .ideal{margin-top:auto;padding-top:14px;font-size:12.5px;color:#64748b}.plan .ideal b{color:#334155}
+.f label.plan input,.f label.nologo input{width:auto!important;flex:none;padding:0;margin-top:4px}.f label.nologo span{flex:1}.f label.nologo{flex-direction:row;display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <nav>
@@ -34,15 +50,30 @@
     <div class="navcta"><a class="navlink-client hide-sm" href="espace-client.html">Espace client</a><a class="btn btn-ghost hide-sm" href="devis.html">Demander un devis</a><a class="btn btn-gold" href="commencer.html"><span class="lg-label">Commencer gratuitement</span><span class="sm-label">Essai gratuit</span></a></div>
   </div>
 </nav>
-<header class="pagehead"><div class="wrap"><div class="eyebrow">Offre fin d'année · avant le 31 décembre</div><h1>Démarrez 2027 avec votre site web professionnel</h1><p>Remplissez ce formulaire : <b>votre site vous est envoyé prêt sous 48 heures</b>. S'il vous plaît, vous payez ; sinon, vous passez à autre chose sans rien devoir. Site vitrine à partir de <b class="px1">55 $</b>, site complet avec paiement en ligne et contenus publicitaires à <b class="px2">109 $</b>, en profitant de l'offre avant le 31 décembre.</p></div></header>
+<header class="pagehead"><div class="wrap"><div class="eyebrow">Offre fin d'année · avant le 31 décembre</div><h1>Démarrez 2027 avec votre site web professionnel</h1><p>Remplissez ce formulaire : <b>votre site vous est envoyé prêt sous 48 heures</b>. S'il vous plaît, vous payez ; sinon, vous passez à autre chose sans rien devoir. Site vitrine à partir de <b class="px1">55 $</b>, site complet avec paiement en ligne à <b class="px2">365 $</b>, site élite avec application de gestion à <b class="px3">729 $</b>, en profitant de l'offre avant le 31 décembre.</p></div></header>
 <section style="padding-top:24px"><div class="wrap"><div class="form-wrap">
 <form class="qform" id="siteform" novalidate>
   <fieldset>
     <legend>Votre formule</legend>
     <div class="f full"><div class="plans">
-      <label class="plan"><input type="radio" name="formule" value="Site simple" required checked><span><b>Site simple</b><em class="px1"><s>110 $</s> 55 $</em><small>Une belle page pour présenter vos services et vos photos, avec votre bouton WhatsApp et votre emplacement sur Google Maps.</small></span></label>
-      <label class="plan"><input type="radio" name="formule" value="Site complet"><span><b>Site complet</b><em class="px2">365 $</em><small>Tout le site simple, plus des liens de paiement (Mobile Money et carte) pour que vos clients paient en ligne, et des contenus publicitaires pour vos réseaux sociaux.</small></span><i class="tag">Recommandé</i></label>
-      <label class="plan"><input type="radio" name="formule" value="Site élite"><span><b>Site élite</b><em class="px3"><s>1 090 $</s> 729 $</em><small>Tout le site complet, sur plusieurs pages avec un design haut de gamme, <b>plus une application de gestion simple</b> pour suivre vos clients, vos ventes et vos dépenses, un formulaire de devis ou de réservation, votre nom de domaine (.com) pendant 1 an, votre fiche Google pour être trouvé sur Google Maps, et 1 an de mises à jour.</small></span><i class="tag">Premium</i></label>
+      <label class="plan"><input type="radio" name="formule" value="Site simple" required checked>
+        <span class="nm">Site simple</span>
+        <span class="pr"><b class="px1">55 $</b><s>110 $</s></span><span class="cfa">30&nbsp;000&nbsp;F&nbsp;CFA au lieu de 60&nbsp;000</span>
+        <span class="pitch">Votre vitrine en ligne pour être trouvé et contacté.</span>
+        <ul><li>Une page professionnelle</li><li>Présentation, services et photos</li><li>Bouton WhatsApp direct</li><li>Votre emplacement sur Google Maps</li><li>Adapté au téléphone</li></ul>
+        <span class="ideal"><b>Idéal pour :</b> se lancer sur internet</span></label>
+      <label class="plan reco"><input type="radio" name="formule" value="Site complet"><i class="tag">Recommandé</i>
+        <span class="nm">Site complet</span>
+        <span class="pr"><b class="px2">365 $</b></span><span class="cfa">200&nbsp;000&nbsp;F&nbsp;CFA</span>
+        <span class="pitch">Votre site qui vend : vos clients paient en ligne.</span>
+        <ul><li class="inh">Tout le site simple</li><li class="plus">Paiement en ligne : Mobile Money et carte</li><li class="plus">Contenus publicitaires prêts pour vos réseaux sociaux</li></ul>
+        <span class="ideal"><b>Idéal pour :</b> vendre et encaisser en ligne</span></label>
+      <label class="plan elite"><input type="radio" name="formule" value="Site élite"><i class="tag">Premium</i>
+        <span class="nm">Site élite</span>
+        <span class="pr"><b class="px3">729 $</b><s>1&nbsp;090&nbsp;$</s></span><span class="cfa">400&nbsp;000&nbsp;F&nbsp;CFA au lieu de 600&nbsp;000</span>
+        <span class="pitch">L'image d'une grande entreprise, et l'outil pour la gérer.</span>
+        <ul><li class="inh">Tout le site complet</li><li class="plus">Plusieurs pages, design haut de gamme</li><li class="plus">Application de gestion : clients, ventes, dépenses</li><li class="plus">Formulaire de devis ou de réservation</li><li class="plus">Nom de domaine .com pendant 1 an</li><li class="plus">Fiche Google pour être trouvé sur Google Maps</li><li class="plus">1 an de mises à jour</li></ul>
+        <span class="ideal"><b>Idéal pour :</b> rassurer les grands clients et gérer son activité</span></label>
     </div></div>
   </fieldset>
   <fieldset>
