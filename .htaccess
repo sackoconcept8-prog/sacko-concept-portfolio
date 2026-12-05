@@ -1,0 +1,36 @@
+# ilanoapp.com — hébergé chez o2switch (déployé depuis GitHub via .cpanel.yml)
+# Ce fichier est ignoré par GitHub Pages (sackoconcept.com).
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+
+# HTTPS obligatoire, sans www
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.ilanoapp\.com$ [NC]
+RewriteRule ^ https://ilanoapp.com%{REQUEST_URI} [L,R=301]
+
+# Accueil : la page de présentation d'Ilano, à la racine du domaine
+RewriteRule ^$ ilano/index.html [END]
+RewriteRule ^(images/.+|conditions\.html|confidentialite\.html|legal\.css)$ ilano/$1 [END]
+
+# Seules les pages Ilano sont servies ici ; le reste renvoie vers sackoconcept.com
+RewriteCond %{REQUEST_URI} !^/(ilano|plateforme|en|assets|\.well-known)(/|$)
+RewriteCond %{REQUEST_URI} !^/(favicon\.ico|robots\.txt)$
+RewriteRule ^ https://sackoconcept.com%{REQUEST_URI} [L,R=301]
+
+# Cache des images et polices (chargement rapide sur mobile)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
