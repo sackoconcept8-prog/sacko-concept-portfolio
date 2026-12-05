@@ -224,6 +224,22 @@ tr:last-child td{border-bottom:0}
       <div class="err" id="r-err"></div>
       <button class="btn" style="width:100%">Enregistrer</button>
     </form>
+
+    <!-- Code à 6 chiffres reçu par e-mail (inscription / mot de passe oublié) -->
+    <form id="f-code" class="cache" novalidate>
+      <h2 id="k-titre">Vérifiez votre e-mail</h2>
+      <p class="sous" id="k-txt">Nous vous avons envoyé un code à 6 chiffres.</p>
+      <label for="k-code">Code à 6 chiffres</label>
+      <input id="k-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="font-size:28px;letter-spacing:.5em;text-align:center;font-weight:700">
+      <div id="k-mdp" class="cache">
+        <label>Nouveau mot de passe</label><div class="mdp"><input id="k-pass" type="password" minlength="8" autocomplete="new-password"><button type="button" class="voir" data-cible="k-pass" aria-label="Afficher le mot de passe">Afficher</button></div>
+        <label>Confirmer le mot de passe</label><div class="mdp"><input id="k-pass2" type="password" minlength="8" autocomplete="new-password"><button type="button" class="voir" data-cible="k-pass2" aria-label="Afficher le mot de passe">Afficher</button></div>
+      </div>
+      <div class="err" id="k-err"></div>
+      <button class="btn" style="width:100%" id="k-btn">Valider</button>
+      <button type="button" class="btn lien" id="k-renvoi" style="width:100%;margin-top:6px">Renvoyer le code</button>
+      <button type="button" class="btn lien" id="k-retour" style="width:100%">← Retour à la connexion</button>
+    </form>
   </div></div>
   </div>
 </section>
@@ -276,7 +292,7 @@ const I18N={
 "Se connecter":"Sign in","Créer mon espace":"Create my workspace","Bon retour 👋":"Welcome back 👋",
 "Connectez-vous à votre espace.":"Sign in to your workspace.","E-mail ou identifiant":"Email or username",
 "Code de votre entreprise":"Your company code","ex. boutique-awa":"e.g. awa-shop","Mot de passe ou code PIN":"Password or PIN",
-"Mot de passe oublié ?":"Forgot password?","Votre entreprise":"Your business","Votre logiciel se crée à votre image.":"Your workspace is built around your brand.",
+"Mot de passe oublié ?":"Forgot password?","Vérifiez votre e-mail":"Check your email","Nous vous avons envoyé un code à 6 chiffres.":"We sent you a 6-digit code.","Code à 6 chiffres":"6-digit code","Valider":"Confirm","Renvoyer le code":"Resend the code","← Retour à la connexion":"← Back to sign in","Nouveau mot de passe":"New password","Changez votre mot de passe":"Reset your password","Un nouveau code vous a été envoyé.":"A new code has been sent.","Saisissez les 6 chiffres du code.":"Enter the 6 digits of the code.","Vérification…":"Checking…","Votre entreprise":"Your business","Votre logiciel se crée à votre image.":"Your workspace is built around your brand.",
 "Logo de l'entreprise":"Company logo","Touchez pour ajouter votre logo (PNG, JPG)":"Tap to add your logo (PNG, JPG)",
 "Couleurs détectées dans votre logo":"Colors detected in your logo","Changer la couleur":"Change color","Nom de l'entreprise":"Company name",
 "Secteur":"Industry","Commerce / boutique":"Retail / shop","Supermarché / alimentation":"Supermarket / grocery","Téléphones / électronique":"Phones / electronics",
@@ -454,15 +470,66 @@ $('#f-cnx').onsubmit=async ev=>{
     if(!code){$('#c-code-zone').classList.remove('cache');$('#c-err').textContent='Indiquez le code de votre entreprise (donné par votre responsable).';btn.disabled=false;return}
     id=`${id}@${code}.membres.sackoconcept.com`}
   const{error}=await sb.auth.signInWithPassword({email:id,password:$('#c-pass').value});
-  btn.disabled=false;if(error){$('#c-err').textContent=erreurMsg(error);return}
+  btn.disabled=false;
+  if(error&&/banned|not confirmed/i.test(error.message||'')&&id.includes('@')){
+    const r=await appelCode('inscription',{action:'renvoyer',email:id});ecranCode('inscription',id,$('#c-pass').value);
+    if(r.erreur)$('#k-err').textContent=r.erreur;return}
+  if(error){$('#c-err').textContent=erreurMsg(error);return}
   demarrer();
 };
 $('#c-oubli').onclick=async()=>{
   const id=$('#c-id').value.trim();
   if(!id.includes('@')){$('#c-err').textContent=id?'Pour un identifiant avec code PIN, demandez un nouveau code à votre responsable.':'Saisissez d\'abord votre e-mail ci-dessus.';return}
-  let error=null;try{const r=await fetch(SB_URL+'/functions/v1/notifier',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({action:'reset',email:id,langue:LANG,retour:location.origin+location.pathname})});if(!r.ok)throw new Error()}
-  catch{({error}=await sb.auth.resetPasswordForEmail(id,{redirectTo:location.origin+location.pathname}))}
-  $('#c-err').innerHTML=error?esc(erreurMsg(error)):'<span class="ok">'+esc(tr('Si un compte existe, un lien vous a été envoyé par e-mail.'))+'</span>';
+  $('#c-err').textContent='';
+  const r=await appelCode('notifier',{action:'reset',email:id.toLowerCase(),retour:location.origin+location.pathname});
+  if(r.erreur&&!/minute/i.test(r.erreur)){$('#c-err').textContent=r.erreur;return}
+  ecranCode('reset',id.toLowerCase());
+};
+
+/* ============ Codes à 6 chiffres (inscription, mot de passe oublié) ============ */
+let KMODE=null,KEMAIL='',KPASS='';
+async function appelCode(fn,corps){
+  try{const r=await fetch(SB_URL+'/functions/v1/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({...corps,langue:LANG})});
+    const j=await r.json().catch(()=>({}));return r.ok&&!j.erreur?j:{erreur:j.erreur||tr('Une erreur est survenue. Réessayez.')}}
+  catch{return{erreur:tr('Connexion impossible. Vérifiez votre réseau.')}}
+}
+function ecranCode(mode,email,pass){
+  KMODE=mode;KEMAIL=email;KPASS=pass||'';
+  ['#f-cnx','#f-ins','#f-reset'].forEach(x=>$(x).classList.add('cache'));document.querySelector('.onglets')?.classList.add('cache');
+  $('#f-code').classList.remove('cache');$('#k-err').textContent='';$('#k-code').value='';$('#k-pass').value='';$('#k-pass2').value='';
+  $('#k-mdp').classList.toggle('cache',mode!=='reset');
+  $('#k-titre').textContent=tr(mode==='reset'?'Changez votre mot de passe':'Vérifiez votre e-mail');
+  $('#k-txt').textContent=LANG==='en'?`We sent a 6-digit code to ${email}. It is valid for 15 minutes.`:`Nous avons envoyé un code à 6 chiffres à ${email}. Il est valable 15 minutes.`;
+  setTimeout(()=>$('#k-code').focus(),50);
+}
+function quitterCode(){$('#f-code').classList.add('cache');document.querySelector('.onglets')?.classList.remove('cache');ongletCnx();if(KEMAIL)$('#c-id').value=KEMAIL}
+$('#k-retour').onclick=quitterCode;
+$('#k-code').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6&&KMODE==='inscription')$('#f-code').requestSubmit()});
+$('#k-renvoi').onclick=async()=>{
+  $('#k-err').textContent='';const b=$('#k-renvoi');b.disabled=true;
+  const r=KMODE==='reset'?await appelCode('notifier',{action:'reset',email:KEMAIL,retour:location.origin+location.pathname}):await appelCode('inscription',{action:'renvoyer',email:KEMAIL});
+  $('#k-err').innerHTML=r.erreur?esc(r.erreur):'<span class="ok">'+esc(tr('Un nouveau code vous a été envoyé.'))+'</span>';
+  setTimeout(()=>b.disabled=false,30000);
+};
+$('#f-code').onsubmit=async ev=>{
+  ev.preventDefault();$('#k-err').textContent='';const code=$('#k-code').value.trim();
+  if(code.length!==6){$('#k-err').textContent=tr('Saisissez les 6 chiffres du code.');$('#k-code').focus();return}
+  if(KMODE==='reset'){
+    if($('#k-pass').value.length<8){$('#k-err').textContent=tr('Le mot de passe doit contenir au moins 8 caractères');return}
+    if($('#k-pass').value!==$('#k-pass2').value){$('#k-err').textContent=tr('Les deux mots de passe ne sont pas identiques.');return}
+  }
+  const btn=$('#k-btn');btn.disabled=true;btn.textContent=tr('Vérification…');
+  const r=KMODE==='reset'?await appelCode('notifier',{action:'reset_verifier',email:KEMAIL,code,password:$('#k-pass').value})
+    :await appelCode('inscription',{action:'verifier',email:KEMAIL,code});
+  btn.disabled=false;btn.textContent=tr('Valider');
+  if(r.erreur){$('#k-err').textContent=r.erreur;return}
+  const pass=KMODE==='reset'?$('#k-pass').value:KPASS;
+  if(!pass){quitterCode();$('#c-err').innerHTML='<span class="ok">'+esc(tr('E-mail confirmé. Connectez-vous.'))+'</span>';return}
+  const{error}=await sb.auth.signInWithPassword({email:KEMAIL,password:pass});
+  if(error){quitterCode();$('#c-err').textContent=erreurMsg(error);return}
+  $('#f-code').classList.add('cache');document.querySelector('.onglets')?.classList.remove('cache');
+  if(KMODE==='reset')toast(tr('Mot de passe modifié'));
+  demarrer(KMODE==='inscription');
 };
 
 // Inscription — logo et couleurs
@@ -504,6 +571,7 @@ $('#f-ins').onsubmit=async ev=>{
   try{
     const r=await fetch(SB_URL+'/functions/v1/inscription',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(corps)});
     const j=await r.json();if(!r.ok||j.erreur)throw new Error(j.erreur||'Erreur');
+    if(j.verifier){btn.disabled=false;btn.textContent='Créer mon espace gratuit';ecranCode('inscription',corps.email.trim().toLowerCase(),corps.password);return}
     const{error}=await sb.auth.signInWithPassword({email:corps.email.trim().toLowerCase(),password:corps.password});
     if(error)throw error;demarrer(true);
   }catch(e){$('#i-err').textContent=erreurMsg(e)}
