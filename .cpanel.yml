@@ -3,4 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/saha4498/public_html/
     - /bin/rsync -rlt --delete --chmod=D755,F644 --exclude='.git' --exclude='.github' --exclude='.well-known' --exclude='cgi-bin' --exclude='.cpanel.yml' ./ $DEPLOYPATH
-    - /bin/chmod 750 $DEPLOYPATH
+    - /bin/chmod 755 $DEPLOYPATH
