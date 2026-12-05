@@ -567,7 +567,7 @@ $('#f-ins').onsubmit=async ev=>{
   ev.preventDefault();$('#i-err').textContent='';if($('#i-pass').value!==$('#i-pass2').value){$('#i-err').textContent=tr('Les deux mots de passe ne sont pas identiques.');$('#i-pass2').focus();return}const btn=$('#i-btn');btn.disabled=true;btn.textContent='Création de votre espace…';
   const corps={entreprise:$('#i-ent').value,nom:$('#i-nom').value,email:$('#i-email').value,password:$('#i-pass').value,
     telephone:$('#i-tel').value,secteur:$('#i-sect').value,pays:$('#i-pays').value,devise:$('#i-dev').value,langue:$('#i-lang').value,
-    couleur_principale:COUL1,couleur_secondaire:melange(COUL1,.9),logo:LOGO_DATA,logiciel:rhLogicielInscription(),modele:coModeleInscription(),effectif:$('#i-taille').value,site_web:$('#i-piege').value};
+    couleur_principale:COUL1,couleur_secondaire:melange(COUL1,.9),logo:LOGO_DATA,logiciel:rhLogicielInscription(),modele:coModeleInscription(),effectif:$('#i-taille').value,site_web:$('#i-piege').value,avec_code:true};
   try{
     const r=await fetch(SB_URL+'/functions/v1/inscription',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(corps)});
     const j=await r.json();if(!r.ok||j.erreur)throw new Error(j.erreur||'Erreur');
