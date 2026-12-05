@@ -1,0 +1,22 @@
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+RewriteEngine On
+
+# Adresses sans .html (comme sur GitHub Pages) : /contact -> /contact.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Ne pas exposer les fichiers techniques
+RedirectMatch 404 /\.git
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

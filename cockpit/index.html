@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cockpit · SACKO CONCEPT</title>
+<link rel="icon" href="../assets/sacko-logo-vert-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f5;--card:#fff;--ink:#1c2a22;--muted:#66756c;--line:#dce7e0;--gold:#217346;--gold-d:#185c37;--gold-l:#e5f2ea;--green:#2e7d55;--green-l:#e4f3ea;--red:#b83a3a;--red-l:#fbe9e9;--amber:#a86a12;--amber-l:#fbf0d9;--blue:#2c5fa8;--blue-l:#e6eefa;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+.muted{color:var(--muted)}.sm{font-size:13px}.xs{font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--gold)}
+a.btn{text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#fff}.btn.pri:hover{background:var(--gold-d)}
+.btn.danger{color:var(--red)}.btn.danger:hover{border-color:var(--red)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:wait}
+.input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;outline:none}
+.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-l)}
+textarea.input{min-height:84px;resize:vertical}
+label.f{display:block;font-size:13px;font-weight:600;margin:0 0 5px}
+.field{margin-bottom:12px;min-width:0}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>.field{flex:1 1 160px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.p-green{background:var(--green-l);color:var(--green)}.p-red{background:var(--red-l);color:var(--red)}.p-amber{background:var(--amber-l);color:var(--amber)}.p-blue{background:var(--blue-l);color:var(--blue)}.p-grey{background:#e9efeb;color:var(--muted)}
+/* connexion */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 18px 50px -30px rgba(20,70,40,.35)}
+.mono{width:54px;height:54px;border-radius:14px;background:var(--gold);color:#fff;display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:700;font-size:22px;margin-bottom:16px}
+.err{background:var(--red-l);color:var(--red);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+/* application */
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:auto}
+.brand .mono{width:40px;height:40px;margin:0}
+.av{width:38px;height:38px;border-radius:50%;background:var(--gold-l);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;object-fit:cover}
+.avbtn{border:0;background:none;padding:0;cursor:pointer;border-radius:50%;line-height:0}.avbtn:hover .av,.avbtn:focus-visible .av{box-shadow:0 0 0 3px var(--gold-l)}
+.bigav{width:120px;height:120px;font-size:38px;margin:0 auto 14px}
+img.mono{background:none;border-radius:50%;object-fit:cover;display:block}
+.login-card img.mono{width:84px;height:84px;margin:0 auto 14px}
+.login-card{text-align:center}.login-card .field{text-align:left}
+nav.tabs{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:4px;overflow-x:auto;max-width:100%}
+nav.tabs button{white-space:nowrap}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools .input{flex:1 1 150px;width:auto}.tools .q{flex:3 1 220px}
+.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}.line:last-child{border-bottom:0}.line .grow{flex:1 1 160px;min-width:0}
+.tile.warn b{color:var(--amber)}
+nav.tabs button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+nav.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 70px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font-size:28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin-bottom:22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.tile b{display:block;font-size:24px;white-space:nowrap;font-family:"Playfair Display",serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.ag-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--gold-l);display:grid;place-items:center;font-weight:700;color:var(--gold-d);overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain}
+.ag-name{font-weight:700;font-size:16px;line-height:1.25}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:10px 0 14px}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv span:nth-child(even){text-align:right;font-weight:500}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:40px 20px;text-align:center;color:var(--muted)}
+/* fenêtre */
+#modal{position:fixed;inset:0;background:rgba(20,40,30,.42);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow-y:auto;z-index:20}
+#modal.on{display:flex}
+.box{background:#fff;border-radius:18px;width:100%;max-width:640px;box-shadow:0 30px 80px -30px rgba(0,0,0,.4)}
+.box.wide{max-width:820px}
+.box-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.box-h h2{font-size:20px}
+.box-b{padding:18px 20px}
+.box-f{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.x{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:18px;line-height:1}
+.sec{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-d);margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.sec:first-child{margin-top:0;padding-top:0;border-top:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.checks input{accent-color:var(--gold);width:16px;height:16px}
+.acc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+.acc .grow{flex:1 1 160px;min-width:0}
+.ticket{border-left:4px solid var(--gold)}
+.ticket p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.log{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw}
+#toast.on{opacity:1}#toast.bad{background:var(--red)}
+@media(max-width:560px){.head h1{font-size:23px}.grid{grid-template-columns:1fr}.brand span{display:none}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="login-card" id="login-form">
+    <img class="mono" src="../assets/sacko-logo-vert-512.png" alt="SACKO CONCEPT">
+    <h1 style="font-size:26px">Cockpit SACKO CONCEPT</h1>
+    <p class="muted sm" style="margin:4px 0 20px">Espace réservé à l'administration SACKO CONCEPT.</p>
+    <div class="err hide" id="login-err"></div>
+    <div class="field"><label class="f" for="l-email">Adresse e-mail</label><input class="input" id="l-email" type="text" inputmode="email" autocomplete="username" autocapitalize="none" required></div>
+    <div class="field"><label class="f" for="l-pass">Mot de passe</label><div style="display:flex;gap:8px"><input class="input" id="l-pass" type="password" autocomplete="current-password" required><button type="button" class="btn" id="l-voir" style="flex:none">Afficher</button></div></div>
+    <button class="btn pri" id="l-btn" style="width:100%;padding:12px">Se connecter</button>
+  </form>
+</section>
+
+<div id="app" class="hide">
+  <header class="top"><div class="top-in">
+    <div class="brand"><img class="mono" src="../assets/sacko-logo-vert-96.png" alt=""><span>Cockpit SACKO CONCEPT</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="agences" class="on">Agences</button>
+      <button data-tab="paiements">Paiements</button>
+      <button data-tab="support">Support <span id="nb-tickets"></span></button>
+      <button data-tab="erreurs">Erreurs</button>
+      <button data-tab="techniciens">Techniciens</button>
+      <button data-tab="reglages">Réglages</button>
+    </nav>
+    <button class="btn sm" id="logout">Déconnexion</button>
+  </div></header>
+  <main id="main"></main>
+</div>
+
+<div id="modal"><div class="box" id="box"></div></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL="https://bwiihwrdgnaqfbizudpx.supabase.co";
+const SB_KEY="sb_publishable_8u8N-9EmQBMgvftQDSPpKA_97yA5AT6";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd=d=>d?new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"—";
+const fdt=d=>d?new Date(d).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"—";
+const isoDay=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const slugify=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40);
+let tT;function toast(m,bad){const t=$("#toast");t.textContent=m;t.className="on"+(bad?" bad":"");clearTimeout(tT);tT=setTimeout(()=>t.className="",3200)}
+function modal(title,body,foot,wide){$("#box").className="box"+(wide?" wide":"");$("#box").innerHTML=`<div class="box-h"><h2>${title}</h2><button class="x" id="m-x" aria-label="Fermer">×</button></div><div class="box-b">${body}</div>${foot?`<div class="box-f">${foot}</div>`:""}`;$("#modal").classList.add("on");$("#m-x").onclick=closeModal;$("#modal").scrollTop=0}
+function closeModal(){$("#modal").classList.remove("on");$("#box").innerHTML=""}
+async function busy(btn,fn){if(btn)btn.disabled=true;try{await fn()}catch(e){toast(e.message||"Une erreur est survenue",true)}finally{if(btn)btn.disabled=false}}
+const must=r=>{if(r.error)throw new Error(r.error.message);return r.data};
+
+const OFFRES={essai:"Essai gratuit",mensuel:"Mensuel",annuel:"Annuel",licence:"Licence"};
+const ROLES={dg:"Direction (accès complet)",rh:"Ressources humaines / Superviseur général",superviseur:"Superviseur",commercial:"Directeur commercial (clients)",conseiller:"Conseiller (consultation)",comptable:"Comptabilité",agent:"Agent",client:"Client"};
+const titre=c=>c.fonction?esc(c.fonction)+" · "+ROLES[c.role]:(ROLES[c.role]||esc(c.role));
+const MODULES={planning:"Planning",pointage:"Pointage",conges:"Congés et absences",documents:"Documents RH",messagerie:"Messagerie",paie:"Paie",materiel:"Matériel et stock",facturation:"Facturation",rapports:"Rapports",main_courante:"Main courante",rondes:"Rondes",supervision:"Supervision",espace_client:"Espace client",sos:"Alerte SOS",
+  conseiller:"Espace Conseiller (avis au CEO)",commercial:"Espace Directeur commercial",client_agents:"Client : onglet « Mes agents »",client_multisites:"Client : plusieurs sites par compte",hors_ligne_plus:"Rondes, incidents et SOS sans réseau",comptabilite:"Portail Comptabilité",borne:"Mode borne (poste de garde)",rapports_clients:"Rapports mensuels aux clients",alertes_sms:"Alertes SMS",selfie_pointage:"Selfie au pointage",salle_controle:"Salle de contrôle",passations:"Relèves et consignes",heures_sup:"Heures supplémentaires",vue_groupe:"Vue groupe (plusieurs départements)",suivi_position:"Suivi de position pendant le service",controle_surprise:"Contrôles de présence surprise"};
+
+const photoUrl=p=>p?sb.storage.from("photos_profils").getPublicUrl(p).data.publicUrl:"";
+const initiales=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+const avatar=c=>c.photo_url?`<img class="av" src="${esc(photoUrl(c.photo_url))}" alt="">`:`<span class="av">${esc(initiales(c.nom_complet))}</span>`;
+function reduire(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{const c=Math.min(im.width,im.height),cv=document.createElement("canvas");cv.width=cv.height=400;
+    cv.getContext("2d").drawImage(im,(im.width-c)/2,(im.height-c)/2,c,c,0,0,400,400);URL.revokeObjectURL(u);
+    cv.toBlob(b=>b?ok(b):ko(new Error("Photo illisible.")),"image/jpeg",.85)};
+  im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error("Ce fichier n'est pas une photo lisible."))};im.src=u})}
+let agences=[],tab="agences",filtre={q:"",etat:"",offre:""};
+let reglages={tarif_mensuel:100000,tarif_annuel:null,devise:"F CFA",whatsapp_support:"",message_relance:""};
+const MODES=["Espèces","Mobile Money","Virement bancaire","Carte / Stripe","PayPal","Autre"];
+const fm=n=>Math.round(+n||0).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+" "+(reglages.devise||"F CFA");
+const waLien=(tel,msg)=>"https://wa.me/"+String(tel||"").replace(/\D/g,"")+"?text="+encodeURIComponent(msg);
+const relance=a=>(reglages.message_relance||"Bonjour, l'accès de {agence} arrive à échéance le {date}.").replace(/\{agence\}/g,a.nom_agence).replace(/\{date\}/g,fd(a.date_expiration));
+const tarifDe=a=>+a.prix_convenu||(a.type_offre==="annuel"?+reglages.tarif_annuel:+reglages.tarif_mensuel)||0;
+function etat(a){
+  if(a.statut_abonnement!=="actif")return{k:"suspendu",l:"Suspendu",c:"p-red"};
+  const j=Math.ceil((new Date(a.date_expiration)-Date.now())/864e5);
+  if(j<=0)return{k:"expire",l:"Expiré",c:"p-red"};
+  if(j<=7)return{k:"bientot",l:"Expire dans "+j+" j",c:"p-amber"};
+  return{k:"actif",l:"Actif",c:"p-green"};
+}
+
+/* ---------- connexion ---------- */
+function showLogin(msg){$("#app").classList.add("hide");$("#login").classList.remove("hide");const e=$("#login-err");e.textContent=msg||"";e.classList.toggle("hide",!msg)}
+$("#l-voir").onclick=()=>{const i=$("#l-pass"),v=i.type==="password";i.type=v?"text":"password";$("#l-voir").textContent=v?"Masquer":"Afficher"};
+$("#login-form").onsubmit=ev=>{ev.preventDefault();busy($("#l-btn"),async()=>{
+  if(!$("#l-email").value.includes("@"))return showLogin("Ce cockpit est réservé à SACKO CONCEPT. Les agents et superviseurs se connectent avec leur matricule sur le lien de leur agence (sackoconcept.com/espace/?a=…).");
+  const {error}=await sb.auth.signInWithPassword({email:$("#l-email").value.trim(),password:$("#l-pass").value});
+  if(error)return showLogin("E-mail ou mot de passe incorrect.");
+  $("#l-pass").value="";await entrer();
+})};
+let moiId=null;
+async function entrer(){
+  const r=await sb.rpc("contexte");
+  /* une session technicien est ouverte : le cockpit attend qu'elle soit fermée */
+  if(!r.error&&r.data&&r.data.connecte&&r.data.role_reel==="super_admin"&&r.data.technicien){
+    $("#app").classList.add("hide");$("#login").classList.remove("hide");
+    $("#login-form").innerHTML=`<img class="mono" src="../assets/sacko-logo-vert-512.png" alt=""><h1 style="font-size:23px">Session technicien en cours</h1><p class="muted" style="margin:6px 0 18px">Vous êtes dans l'espace de <b>${esc(r.data.agence?r.data.agence.nom_agence:"une agence")}</b>. Fermez cette session pour revenir au cockpit.</p><div class="actions" style="justify-content:center"><a class="btn" href="../espace/?a=${esc(r.data.agence?r.data.agence.slug:"")}">Retourner dans l'espace</a><button type="button" class="btn pri" id="ts-fin">Fermer la session et ouvrir le cockpit</button></div>`;
+    $("#ts-fin").onclick=()=>busy($("#ts-fin"),async()=>{must(await sb.rpc("fermer_session_technicien"));location.reload()});return}
+  if(r.error||!r.data||!r.data.connecte||r.data.profil.role!=="super_admin"||!r.data.acces_ouvert){await sb.auth.signOut();return showLogin("Cet espace est réservé à l'administration SACKO CONCEPT.")}
+  moiId=r.data.profil.id;
+  const rg=await sb.from("reglages_plateforme").select("*").maybeSingle();if(rg.data)reglages=rg.data;
+  $("#login").classList.add("hide");$("#app").classList.remove("hide");await ouvrir("agences");
+}
+$("#logout").onclick=async()=>{await sb.auth.signOut();showLogin()};
+$("#tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(b)ouvrir(b.dataset.tab)};
+async function ouvrir(t){tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  $("#main").innerHTML='<p class="muted">Chargement…</p>';
+  try{await({agences:vAgences,paiements:vPaiements,support:vSupport,erreurs:vErreurs,reglages:vReglages,techniciens:vTechniciens}[t])()}catch(e){$("#main").innerHTML=`<div class="empty">Chargement impossible : ${esc(e.message)}</div>`}}
+
+/* ---------- agences ---------- */
+async function vAgences(){
+  agences=must(await sb.rpc("cockpit_resume"))||[];
+  const d=new Date(),debut=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-01";
+  const mois=(must(await sb.from("paiements_abonnement").select("montant").gte("paye_le",debut))||[]).reduce((t,x)=>t+(+x.montant||0),0);
+  const n=k=>agences.filter(a=>k.includes(etat(a).k)).length;
+  const tk=agences.reduce((t,a)=>t+(+a.tickets_ouverts||0),0);$("#nb-tickets").textContent=tk?"("+tk+")":"";
+  $("#main").innerHTML=`<div class="head"><div><h1>Agences clientes</h1><p class="muted sm" style="margin:2px 0 0">Créez une agence, gérez son abonnement et coupez l'accès en un clic.</p></div><div class="actions"><button class="btn" id="csv">Exporter (Excel)</button><button class="btn pri" id="new-ag">+ Nouvelle agence</button></div></div>
+  <div class="tiles"><div class="tile"><b>${agences.length}</b><span class="muted sm">Agences</span></div><div class="tile"><b>${n(["actif","bientot"])}</b><span class="muted sm">Accès ouvert</span></div><div class="tile"><b>${agences.filter(a=>a.type_offre==="essai").length}</b><span class="muted sm">En essai</span></div><div class="tile ${n(["bientot","expire"])?"warn":""}"><b>${n(["bientot","expire"])}</b><span class="muted sm">À relancer</span></div><div class="tile"><b>${n(["suspendu"])}</b><span class="muted sm">Suspendues</span></div><div class="tile"><b>${agences.reduce((t,a)=>t+(+a.nb_agents||0),0)}</b><span class="muted sm">Agents gérés</span></div><div class="tile" style="grid-column:span 2"><b>${fm(mois)}</b><span class="muted sm">Encaissé ce mois</span></div></div>
+  <div class="tools"><input class="input q" id="fq" type="search" placeholder="Rechercher une agence, une ville…" value="${esc(filtre.q)}"><select class="input" id="fe"><option value="">Tous les états</option><option value="actif">Accès ouvert</option><option value="relance">À relancer</option><option value="suspendu">Suspendues</option></select><select class="input" id="fo"><option value="">Toutes les offres</option>${Object.entries(OFFRES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+  <div id="liste"></div>`;
+  $("#fe").value=filtre.etat;$("#fo").value=filtre.offre;
+  $("#fq").oninput=e=>{filtre.q=e.target.value;listeAgences()};$("#fe").onchange=e=>{filtre.etat=e.target.value;listeAgences()};$("#fo").onchange=e=>{filtre.offre=e.target.value;listeAgences()};
+  $("#new-ag").onclick=nouvelleAgence;$("#csv").onclick=exporter;listeAgences();
+}
+function listeAgences(){
+  const q=slugify(filtre.q);
+  const l=agences.filter(a=>{const k=etat(a).k;
+    if(q&&!slugify([a.nom_agence,a.ville,a.pays,a.email_dg].join(" ")).includes(q))return false;
+    if(filtre.offre&&a.type_offre!==filtre.offre)return false;
+    if(filtre.etat==="actif"&&!["actif","bientot"].includes(k))return false;
+    if(filtre.etat==="relance"&&!["bientot","expire"].includes(k))return false;
+    if(filtre.etat==="suspendu"&&k!=="suspendu")return false;return true});
+  const z=$("#liste");
+  z.innerHTML=l.length?`<div class="grid">${l.map(carte).join("")}</div>`:`<div class="empty">${agences.length?"Aucune agence ne correspond à votre recherche.":"Aucune agence pour le moment.<br>Cliquez sur « Nouvelle agence » pour créer la première."}</div>`;
+  z.querySelectorAll("[data-fiche]").forEach(b=>b.onclick=()=>fiche(b.dataset.fiche));
+  z.querySelectorAll("[data-bascule]").forEach(b=>b.onclick=()=>bascule(b.dataset.bascule,b));
+  z.querySelectorAll("[data-payer]").forEach(b=>b.onclick=()=>paiement(agences.find(x=>x.id===b.dataset.payer),closeModal));
+}
+function carte(a){const e=etat(a);
+  return `<div class="card"><div class="ag-top"><div class="logo">${a.logo_url?`<img src="${esc(a.logo_url)}" alt="">`:esc((a.nom_agence||"?").slice(0,2).toUpperCase())}</div><div style="min-width:0"><div class="ag-name">${esc(a.nom_agence)}</div><div class="muted xs">${esc([a.ville,a.pays].filter(Boolean).join(", ")||"—")}</div></div></div>
+  <span class="pill ${e.c}">${e.l}</span> <span class="pill p-blue">${OFFRES[a.type_offre]||esc(a.type_offre)}</span>${+a.tickets_ouverts?` <span class="pill p-amber">${+a.tickets_ouverts} demande(s)</span>`:""}
+  <div class="kv"><span>Fin de l'accès</span><span>${fd(a.date_expiration)}</span><span>Agents</span><span>${+a.nb_agents} / ${+a.nb_agents_max}</span><span>Sites · comptes</span><span>${+a.nb_sites} · ${+a.nb_comptes}</span><span>Dernière activité</span><span>${fdt(a.derniere_activite)}</span><span>Total payé</span><span>${fm(a.total_paye)}</span><span>Dernier paiement</span><span>${fd(a.dernier_paiement)}</span></div>
+  <div class="actions"><button class="btn sm pri" data-fiche="${a.id}">Ouvrir la fiche</button><button class="btn sm" data-payer="${a.id}">+ Paiement</button>${a.telephone?`<a class="btn sm" href="${esc(waLien(a.telephone,relance(a)))}" target="_blank" rel="noopener">Relancer (WhatsApp)</a>`:""}${a.statut_abonnement==="actif"?`<button class="btn sm danger" data-bascule="${a.id}">Suspendre</button>`:`<button class="btn sm" data-bascule="${a.id}">Réactiver</button>`}</div></div>`}
+function exporter(){
+  const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const L=[["Agence","Ville","Pays","Téléphone","E-mail","Offre","État","Fin de l'accès","Agents","Agents max","Sites","Total payé","Dernier paiement"]].concat(agences.map(a=>[a.nom_agence,a.ville,a.pays,a.telephone,a.email_dg,OFFRES[a.type_offre],etat(a).l,isoDay(a.date_expiration),a.nb_agents,a.nb_agents_max,a.nb_sites,a.total_paye,a.dernier_paiement||""]));
+  const u=URL.createObjectURL(new Blob(["﻿"+L.map(r=>r.map(c).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const l=document.createElement("a");l.href=u;l.download="agences-sacko-concept-"+isoDay(Date.now())+".csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast("Fichier téléchargé");
+}
+function paiement(a,retour){
+  const def=a.type_offre==="annuel"?"365":"30";
+  sousFenetre("Enregistrer un paiement · "+esc(a.nom_agence),`<div class="row"><div class="field"><label class="f">Montant reçu (${esc(reglages.devise)})</label><input class="input" id="p-m" type="number" min="1" value="${tarifDe(a)||""}"></div><div class="field"><label class="f">Date du paiement</label><input class="input" id="p-d" type="date" value="${isoDay(Date.now())}"></div></div>
+  <div class="row"><div class="field"><label class="f">Moyen de paiement</label><select class="input" id="p-mode">${MODES.map(x=>`<option>${x}</option>`).join("")}</select></div><div class="field"><label class="f">Prolonger l'accès</label><select class="input" id="p-pro"><option value="0">Ne pas prolonger</option><option value="30">+ 30 jours (mensuel)</option><option value="365">+ 1 an (annuel)</option></select></div></div>
+  <div class="field"><label class="f">Note <span class="muted" style="font-weight:400">(facultatif)</span></label><input class="input" id="p-n" placeholder="Ex. reçu par notre représentant à Lomé"></div>
+  <p class="muted sm" style="margin:0">Si vous prolongez, l'accès est rouvert automatiquement et une agence en essai passe en offre payante. Accès actuel jusqu'au ${fd(a.date_expiration)}.</p>`,"Enregistrer le paiement",async()=>{
+    const m=+$("#p-m").value,j=+$("#p-pro").value;if(!(m>0)){$("#p-m").focus();throw new Error("Indiquez le montant reçu.")}
+    if(!$("#p-d").value)throw new Error("Indiquez la date du paiement.");
+    let fin=null;if(j){fin=new Date(Math.max(Date.now(),new Date(a.date_expiration).getTime())+j*864e5)}
+    must(await sb.from("paiements_abonnement").insert({agence_id:a.id,montant:m,devise:reglages.devise||"F CFA",mode:$("#p-mode").value,paye_le:$("#p-d").value,periode:fin?"jusqu'au "+fd(fin):null,note:$("#p-n").value.trim()||null}));
+    if(fin){const maj={date_expiration:fin.toISOString(),statut_abonnement:"actif"};if(a.type_offre==="essai"||a.type_offre==="mensuel"||a.type_offre==="annuel")maj.type_offre=j===365?"annuel":"mensuel";must(await sb.from("agences").update(maj).eq("id",a.id))}
+    closeModal();toast(fin?"Paiement enregistré, accès prolongé jusqu'au "+fd(fin):"Paiement enregistré");await ouvrir(tab);
+  },retour);
+  $("#p-pro").value=def;
+}
+function bascule(id,btn){const a=agences.find(x=>x.id===id);const couper=a.statut_abonnement==="actif";
+  if(couper){modal("Suspendre "+esc(a.nom_agence),`<p>Tous les utilisateurs de cette agence (direction, superviseurs, agents) seront bloqués <b>immédiatement</b>, sur ordinateur comme sur téléphone.</p><p class="muted sm">Leurs données sont conservées. Vous pourrez réactiver l'accès à tout moment.</p>`,`<button class="btn" id="c-no">Annuler</button><button class="btn pri" id="c-ok" style="background:var(--red);border-color:var(--red)">Suspendre</button>`);
+    $("#c-no").onclick=closeModal;$("#c-ok").onclick=()=>busy($("#c-ok"),async()=>{must(await sb.from("agences").update({statut_abonnement:"suspendu"}).eq("id",id));closeModal();toast("Accès suspendu");await vAgences()})}
+  else busy(btn,async()=>{must(await sb.from("agences").update({statut_abonnement:"actif"}).eq("id",id));toast("Accès réactivé");await vAgences()})}
+
+function nouvelleAgence(){
+  modal("Nouvelle agence",`<div class="field"><label class="f">Nom de l'agence</label><input class="input" id="n-nom" placeholder="Ex. Agence Spéciale"></div>
+  <div class="field"><label class="f">Identifiant du lien <span class="muted" style="font-weight:400">(lettres, chiffres, tirets)</span></label><input class="input" id="n-slug" placeholder="agence-speciale"></div>
+  <div class="row"><div class="field"><label class="f">Ville</label><input class="input" id="n-ville"></div><div class="field"><label class="f">Pays</label><input class="input" id="n-pays"></div></div>
+  <div class="row"><div class="field"><label class="f">Offre</label><select class="input" id="n-offre">${Object.entries(OFFRES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="field"><label class="f">Fin de l'accès</label><input class="input" id="n-exp" type="date" value="${isoDay(Date.now()+30*864e5)}"></div><div class="field"><label class="f">Agents maximum</label><input class="input" id="n-max" type="number" min="1" value="50"></div></div>
+  <p class="muted sm" style="margin:0">Vous compléterez le logo, les couleurs, les modules et le compte du directeur dans la fiche.</p>`,
+  `<button class="btn" id="n-no">Annuler</button><button class="btn pri" id="n-ok">Créer l'agence</button>`);
+  let touche=false;$("#n-slug").oninput=()=>touche=true;$("#n-nom").oninput=()=>{if(!touche)$("#n-slug").value=slugify($("#n-nom").value)};
+  $("#n-no").onclick=closeModal;
+  $("#n-ok").onclick=()=>busy($("#n-ok"),async()=>{
+    const nom=$("#n-nom").value.trim(),slug=slugify($("#n-slug").value);
+    if(nom.length<2){$("#n-nom").focus();throw new Error("Indiquez le nom de l'agence.")}
+    if(slug.length<2){$("#n-slug").focus();throw new Error("Indiquez l'identifiant du lien.")}
+    if(!$("#n-exp").value)throw new Error("Indiquez la date de fin de l'accès.");
+    const r=await sb.from("agences").insert({nom_agence:nom,slug,ville:$("#n-ville").value.trim()||null,pays:$("#n-pays").value.trim()||null,type_offre:$("#n-offre").value,date_expiration:new Date($("#n-exp").value+"T23:59:59").toISOString(),nb_agents_max:Math.max(1,+$("#n-max").value||50)}).select("id").single();
+    if(r.error)throw new Error(/duplicate|unique/i.test(r.error.message)?"Cet identifiant de lien est déjà utilisé par une autre agence.":r.error.message);
+    toast("Agence créée");await vAgences();fiche(r.data.id);
+  })}
+
+/* ---------- fiche d'une agence ---------- */
+async function fiche(id){
+  const a=agences.find(x=>x.id===id);if(!a)return;const p=a.parametres||{},m=a.modules||{};
+  const poste=c=>(p.postes||[]).find(x=>x.code===c)||{};
+  modal(esc(a.nom_agence),`
+  <div class="sec">Accès du client</div>
+  <div class="field" style="margin:0 0 14px"><label class="f">Lien de connexion à envoyer au client</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="input" id="f-lien" readonly value="https://www.sackoconcept.com/espace/?a=${esc(a.slug)}"><button class="btn" id="f-copie" type="button">Copier</button></div></div>
+  <label class="f">Comptes utilisateurs</label>
+  <div id="f-comptes"><p class="muted sm">Chargement…</p></div>
+  <div class="actions"><button class="btn pri" id="f-add-acc">+ Créer un compte</button><button class="btn" id="f-tech" type="button">🛠 Ouvrir l'espace technicien</button></div>
+  <div class="field" style="margin:16px 0 0"><label class="f">Importer les données du client</label><p class="muted sm" style="margin:0 0 8px">Sites, agents et matériel, à partir du fichier Excel rempli par le client. Les lignes déjà présentes sont mises à jour, rien n'est supprimé.</p>
+  <div class="actions"><label class="btn" style="cursor:pointer">Choisir le fichier Excel<input type="file" id="f-xls" accept=".xlsx,.xls" hidden></label><a class="btn" href="../assets/SecuriPro-Donnees-a-remplir.xlsx" download>Télécharger le modèle vierge</a></div></div>
+
+  <div class="sec">Abonnement</div>
+  <div class="row"><div class="field"><label class="f">Offre</label><select class="input" id="f-offre">${Object.entries(OFFRES).map(([k,v])=>`<option value="${k}" ${a.type_offre===k?"selected":""}>${v}</option>`).join("")}</select></div>
+  <div class="field"><label class="f">Fin de l'accès</label><input class="input" id="f-exp" type="date" value="${isoDay(a.date_expiration)}"></div>
+  <div class="field"><label class="f">Agents maximum</label><input class="input" id="f-max" type="number" min="1" value="${+a.nb_agents_max}"></div></div>
+  <div class="actions" style="margin-bottom:4px"><button class="btn sm" data-plus="30">+ 30 jours</button><button class="btn sm" data-plus="365">+ 1 an</button><span class="pill ${etat(a).c}" style="align-self:center">${etat(a).l}</span></div>
+
+  <div class="sec">Identité</div>
+  <div class="row"><div class="field"><label class="f">Nom de l'agence</label><input class="input" id="f-nom" value="${esc(a.nom_agence)}"></div><div class="field"><label class="f">Raison sociale / activité</label><input class="input" id="f-rs" value="${esc(a.raison_sociale)}"></div></div>
+  <div class="row"><div class="field"><label class="f">E-mail du directeur</label><input class="input" id="f-mail" type="email" value="${esc(a.email_dg)}"></div><div class="field"><label class="f">Téléphone</label><input class="input" id="f-tel" value="${esc(a.telephone)}"></div></div>
+  <div class="row"><div class="field"><label class="f">Adresse</label><input class="input" id="f-adr" value="${esc(a.adresse)}"></div><div class="field"><label class="f">Ville</label><input class="input" id="f-ville" value="${esc(a.ville)}"></div><div class="field"><label class="f">Pays</label><input class="input" id="f-pays" value="${esc(a.pays)}"></div></div>
+  <div class="field"><label class="f">Identifiant fiscal (NIF, RCCM…)</label><input class="input" id="f-nif" value="${esc(a.identifiant_fiscal)}"></div>
+  <div class="row" style="align-items:flex-end"><div class="field" style="flex:0 0 auto"><label class="f">Logo</label><div class="logo" id="f-logo-pv" style="width:64px;height:64px">${a.logo_url?`<img src="${esc(a.logo_url)}" alt="">`:"—"}</div></div>
+  <div class="field" style="flex:0 0 auto"><label class="btn sm" style="cursor:pointer">Changer le logo<input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp" hidden></label></div>
+  <div class="field" style="flex:0 0 110px"><label class="f">Couleur 1</label><input class="input" id="f-c1" type="color" value="${esc(a.couleur_principale)}" style="height:42px;padding:4px"></div>
+  <div class="field" style="flex:0 0 110px"><label class="f">Couleur 2</label><input class="input" id="f-c2" type="color" value="${esc(a.couleur_secondaire)}" style="height:42px;padding:4px"></div></div>
+  
+
+  <div class="sec">Modules activés</div>
+  <div class="checks">${Object.entries(MODULES).map(([k,v])=>`<label><input type="checkbox" data-mod="${k}" ${m[k]!==false?"checked":""}>${v}</label>`).join("")}</div>
+
+  <div class="sec">Réglages</div>
+  <div class="row"><div class="field"><label class="f">Poste de jour — début</label><input class="input" id="f-jd" type="time" value="${esc(poste("J").debut||"07:00")}"></div><div class="field"><label class="f">Fin</label><input class="input" id="f-jf" type="time" value="${esc(poste("J").fin||"19:00")}"></div><div class="field"><label class="f">Poste de nuit — début</label><input class="input" id="f-nd" type="time" value="${esc(poste("N").debut||"19:00")}"></div><div class="field"><label class="f">Fin</label><input class="input" id="f-nf" type="time" value="${esc(poste("N").fin||"07:00")}"></div></div>
+  <div class="row"><div class="field"><label class="f">Cotisations sociales (%)</label><input class="input" id="f-cot" type="number" min="0" max="100" step="0.1" value="${+p.taux_cotisations||0}"></div><div class="field"><label class="f">Prime de nuit</label><input class="input" id="f-pn" type="number" min="0" value="${+p.prime_nuit||0}"></div><div class="field"><label class="f">Prime de panier</label><input class="input" id="f-pp" type="number" min="0" value="${+p.prime_panier||0}"></div><div class="field"><label class="f">Devise</label><input class="input" id="f-dev" value="${esc(p.devise||"F CFA")}"></div></div>
+  <div class="field"><label class="f">Grades <span class="muted" style="font-weight:400">(un par ligne)</span></label><textarea class="input" id="f-grades">${esc((p.grades||[]).join("\n"))}</textarea></div>
+
+  <div class="sec">Suivi interne <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">· invisible pour le client</span></div>
+  <div class="row"><div class="field" style="flex:0 1 220px"><label class="f">Prix convenu (${esc(reglages.devise)})</label><input class="input" id="f-prix" type="number" min="0" value="${a.prix_convenu??""}" placeholder="${tarifDe({type_offre:a.type_offre})||""}"></div><div class="field" style="flex:3 1 260px"><label class="f">Notes privées</label><textarea class="input" id="f-notes" placeholder="Ex. négociation en cours, personne à rappeler, promesses faites…">${esc(a.notes)}</textarea></div></div>
+
+  <div class="sec">Paiements reçus</div>
+  <div id="f-paie"><p class="muted sm">Chargement…</p></div>
+  <button class="btn sm" id="f-add-pay">+ Enregistrer un paiement</button>
+
+  <div class="sec">Activité récente</div>
+  <div id="f-journal"><p class="muted sm">Chargement…</p></div>
+
+  <div class="sec">Zone sensible</div>
+  <button class="btn sm danger" id="f-del">Supprimer cette agence</button>`,
+  `<button class="btn" id="f-no">Fermer</button><button class="btn pri" id="f-ok">Enregistrer</button>`,true);
+
+  let logoUrl=a.logo_url||null;
+  $("#box").querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{const base=Math.max(Date.now(),new Date($("#f-exp").value+"T12:00:00").getTime()||0);$("#f-exp").value=isoDay(base+(+b.dataset.plus)*864e5)});
+  $("#f-logo").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1048576)return toast("Logo trop lourd (1 Mo maximum).",true);
+    busy(null,async()=>{const ext=(f.name.split(".").pop()||"png").toLowerCase();const path=id+"/logo-"+Date.now()+"."+ext;
+      must(await sb.storage.from("logos_agences").upload(path,f,{upsert:true,contentType:f.type}));
+      logoUrl=sb.storage.from("logos_agences").getPublicUrl(path).data.publicUrl;$("#f-logo-pv").innerHTML=`<img src="${esc(logoUrl)}" alt="">`;toast("Logo chargé. Cliquez sur Enregistrer.")})};
+  $("#f-copie").onclick=async()=>{const i=$("#f-lien");try{await navigator.clipboard.writeText(i.value)}catch(_){i.select();document.execCommand("copy")}toast("Lien copié")};
+  $("#f-no").onclick=closeModal;
+  $("#f-ok").onclick=()=>busy($("#f-ok"),async()=>{
+    const nom=$("#f-nom").value.trim();if(nom.length<2)throw new Error("Le nom de l'agence est obligatoire.");
+    if(!$("#f-exp").value)throw new Error("Indiquez la date de fin de l'accès.");
+    const modules={...m};$("#box").querySelectorAll("[data-mod]").forEach(c=>modules[c.dataset.mod]=c.checked);
+    const autres=(p.postes||[]).filter(x=>x.code!=="J"&&x.code!=="N");
+    const parametres={...p,postes:[{code:"J",libelle:"Jour",debut:$("#f-jd").value,fin:$("#f-jf").value},{code:"N",libelle:"Nuit",debut:$("#f-nd").value,fin:$("#f-nf").value},...autres],
+      grades:$("#f-grades").value.split("\n").map(x=>x.trim()).filter(Boolean),taux_cotisations:+$("#f-cot").value||0,prime_nuit:+$("#f-pn").value||0,prime_panier:+$("#f-pp").value||0,devise:$("#f-dev").value.trim()||"F CFA"};
+    const v=s=>$(s).value.trim()||null;
+    must(await sb.from("agences").update({nom_agence:nom,raison_sociale:v("#f-rs"),email_dg:v("#f-mail"),telephone:v("#f-tel"),adresse:v("#f-adr"),ville:v("#f-ville"),pays:v("#f-pays"),identifiant_fiscal:v("#f-nif"),logo_url:logoUrl,couleur_principale:$("#f-c1").value,couleur_secondaire:$("#f-c2").value,type_offre:$("#f-offre").value,date_expiration:new Date($("#f-exp").value+"T23:59:59").toISOString(),nb_agents_max:Math.max(1,+$("#f-max").value||1),modules,parametres}).eq("id",id));
+    must(await sb.from("agences_admin").upsert({agence_id:id,prix_convenu:$("#f-prix").value===""?null:+$("#f-prix").value,notes:$("#f-notes").value.trim()||null,updated_at:new Date().toISOString()}));
+    closeModal();toast("Fiche enregistrée");await vAgences();
+  });
+  $("#f-add-acc").onclick=()=>creerCompte(a);
+  $("#f-tech").onclick=()=>busy($("#f-tech"),async()=>{must(await sb.rpc("ouvrir_session_technicien",{p_agence:a.id,p_motif:"Depuis le cockpit"}));location.href="../espace/?a="+encodeURIComponent(a.slug)});
+  $("#f-xls").onchange=e=>{const f=e.target.files[0];if(f)importerExcel(a,f)};
+  $("#f-del").onclick=()=>supprimerAgence(a);
+  $("#f-add-pay").onclick=()=>paiement(a,()=>fiche(id));
+  chargerComptes(id);chargerPaiements(id);chargerJournal(id);
+}
+async function chargerPaiements(id){
+  const r=await sb.from("paiements_abonnement").select("id,montant,devise,mode,paye_le,periode,note").eq("agence_id",id).order("paye_le",{ascending:false}).limit(24);
+  const z=$("#f-paie");if(!z)return;if(r.error){z.innerHTML=`<p class="err">${esc(r.error.message)}</p>`;return}
+  z.innerHTML=r.data.length?r.data.map(x=>`<div class="line"><div class="grow"><b>${Math.round(x.montant).toLocaleString("fr-FR")} ${esc(x.devise)}</b> <span class="muted">· ${esc(x.mode)}</span>${x.periode||x.note?`<div class="muted xs">${esc([x.periode,x.note].filter(Boolean).join(" · "))}</div>`:""}</div><span class="muted sm">${fd(x.paye_le)}</span></div>`).join(""):`<p class="muted sm">Aucun paiement enregistré.</p>`;
+}
+async function chargerJournal(id){
+  const r=await sb.from("journal_activite").select("action,created_at").eq("agence_id",id).order("created_at",{ascending:false}).limit(12);
+  const z=$("#f-journal");if(!z)return;
+  z.innerHTML=!r.error&&r.data.length?r.data.map(x=>`<div class="line"><div class="grow">${esc(x.action)}</div><span class="muted sm">${fdt(x.created_at)}</span></div>`).join(""):`<p class="muted sm">Aucune activité enregistrée pour le moment.</p>`;
+}
+async function chargerComptes(id){
+  const z=$("#f-comptes");if(!z)return;
+  const r=await sb.from("profiles").select("id,nom_complet,role,fonction,photo_url,est_actif,derniere_connexion").eq("agence_id",id).order("created_at");
+  if(!$("#f-comptes"))return;
+  if(r.error){z.innerHTML=`<p class="err">${esc(r.error.message)}</p>`;return}
+  z.innerHTML=r.data.length?r.data.map(c=>`<div class="acc"><label class="avbtn" title="Changer la photo" style="cursor:pointer">${avatar(c)}<input type="file" accept="image/*" hidden data-photo="${c.id}" data-old="${esc(c.photo_url||"")}"></label><div class="grow"><b>${esc(c.nom_complet)}</b><div class="muted xs">${titre(c)} · dernière connexion : ${fdt(c.derniere_connexion)}</div></div><span class="pill ${c.est_actif?"p-green":"p-grey"}">${c.est_actif?"Actif":"Désactivé"}</span><button class="btn sm" data-mdp="${c.id}" data-nom="${esc(c.nom_complet)}">Nouveau mot de passe</button><button class="btn sm ${c.est_actif?"danger":""}" data-act="${c.id}" data-val="${c.est_actif?0:1}">${c.est_actif?"Désactiver":"Réactiver"}</button></div>`).join(""):`<p class="muted sm">Aucun compte. Créez d'abord celui du dirigeant (niveau Direction).</p>`;
+  z.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>busy(b,async()=>{await appel({action:"activer",user_id:b.dataset.act,est_actif:b.dataset.val==="1"});toast(b.dataset.val==="1"?"Compte réactivé":"Compte désactivé");await chargerComptes(id)}));
+  z.querySelectorAll("[data-mdp]").forEach(b=>b.onclick=()=>nouveauMdp(b.dataset.mdp,b.dataset.nom,id));
+  z.querySelectorAll("[data-photo]").forEach(i=>i.onchange=()=>{const f=i.files[0];if(!f)return;busy(null,async()=>{const b=await reduire(f),chemin=i.dataset.photo+"/photo-"+Date.now()+".jpg";
+    must(await sb.storage.from("photos_profils").upload(chemin,b,{contentType:"image/jpeg",upsert:true}));must(await sb.from("profiles").update({photo_url:chemin}).eq("id",i.dataset.photo));
+    if(i.dataset.old)sb.storage.from("photos_profils").remove([i.dataset.old]).then(()=>{},()=>{});toast("Photo enregistrée");await chargerComptes(id)})});
+}
+async function appel(body){
+  const r=await sb.functions.invoke("comptes",{body});
+  if(r.error){let msg=r.error.message;try{const j=await r.error.context.json();if(j&&j.erreur)msg=j.erreur}catch(_){}throw new Error(msg)}
+  if(r.data&&r.data.ok===false)throw new Error(r.data.erreur||"Action refusée.");
+  return r.data;
+}
+function sousFenetre(title,body,okLabel,onOk,retour){
+  modal(title,body,`<button class="btn" id="s-no">Retour</button><button class="btn pri" id="s-ok">${okLabel}</button>`);
+  $("#s-no").onclick=retour;$("#m-x").onclick=retour;$("#s-ok").onclick=()=>busy($("#s-ok"),onOk);
+}
+function creerCompte(a){
+  sousFenetre("Créer un compte · "+esc(a.nom_agence),`<div class="row"><div class="field"><label class="f">Niveau d'accès</label><select class="input" id="k-role">${Object.entries(ROLES).filter(([k])=>k!=="agent"&&k!=="client").map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div class="field"><label class="f">Nom complet</label><input class="input" id="k-nom"></div></div>
+<div class="field"><label class="f">Fonction affichée <span class="muted" style="font-weight:400">(ex. CEO, Directeur général, DRH)</span></label><input class="input" id="k-fonc" maxlength="60"></div>
+  <div class="field"><label class="f">Adresse e-mail (sert d'identifiant)</label><input class="input" id="k-mail" type="email" value="${esc(a.email_dg)}" autocomplete="off"></div>
+  <div class="field"><label class="f">Mot de passe provisoire (8 caractères minimum)</label><input class="input" id="k-mdp" type="text" autocomplete="off"></div>
+  <p class="muted sm" style="margin:0">Transmettez l'e-mail et ce mot de passe à la personne. Les accès des agents se créent depuis l'espace de l'agence, par le directeur ou le RH.</p>`,"Créer le compte",async()=>{
+    await appel({action:"creer",agence_id:a.id,role:$("#k-role").value,fonction:$("#k-fonc").value,nom_complet:$("#k-nom").value,email:$("#k-mail").value,mot_de_passe:$("#k-mdp").value});
+    toast("Compte créé");await vAgences();fiche(a.id);
+  },()=>fiche(a.id));
+}
+function nouveauMdp(userId,nom,agenceId){
+  sousFenetre("Nouveau mot de passe · "+esc(nom),`<div class="field"><label class="f">Nouveau mot de passe (8 caractères minimum)</label><input class="input" id="k-mdp" type="text" autocomplete="off"></div><p class="muted sm" style="margin:0">L'ancien mot de passe ne fonctionnera plus.</p>`,"Changer le mot de passe",async()=>{
+    await appel({action:"mot_de_passe",user_id:userId,mot_de_passe:$("#k-mdp").value});toast("Mot de passe changé");fiche(agenceId);
+  },()=>fiche(agenceId));
+}
+function supprimerAgence(a){
+  sousFenetre("Supprimer "+esc(a.nom_agence),`<p><b>Attention :</b> l'agence et <b>toutes ses données</b> (agents, sites, pointages, paies, documents) seront effacées. Cette action est irréversible.</p><p class="muted sm">Pour couper l'accès sans rien perdre, utilisez plutôt « Suspendre l'accès ».</p><div class="field"><label class="f">Pour confirmer, tapez SUPPRIMER</label><input class="input" id="k-conf" autocomplete="off"></div>`,"Supprimer définitivement",async()=>{
+    if($("#k-conf").value.trim().toUpperCase()!=="SUPPRIMER"){$("#k-conf").focus();throw new Error("Tapez SUPPRIMER pour confirmer.")}
+    must(await sb.from("agences").delete().eq("id",a.id));closeModal();toast("Agence supprimée");await vAgences();
+  },()=>fiche(a.id));
+}
+
+/* ---------- import Excel ---------- */
+const nrm=x=>String(x??"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
+const pad2=n=>String(n).padStart(2,"0");
+function xDate(v){if(v instanceof Date&&!isNaN(v)){const d=new Date(v.getTime()+6*3600e3);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
+  if(typeof v==="number"&&v>10000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return d.getUTCFullYear()+"-"+pad2(d.getUTCMonth()+1)+"-"+pad2(d.getUTCDate())}
+  const t=String(v??"").trim();let m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+  if(m){const y=+m[3]<100?(+m[3]>40?1900:2000)+ +m[3]:+m[3];if(+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31)return y+"-"+pad2(+m[2])+"-"+pad2(+m[1])}
+  m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?m[1]+"-"+pad2(+m[2])+"-"+pad2(+m[3]):null}
+const xNum=v=>{if(typeof v==="number")return v;const n=parseFloat(String(v??"").replace(/[^\d,.\-]/g,"").replace(",","."));return isNaN(n)?0:n};
+const xTxt=v=>{const t=String(v??"").trim();return t||null};
+function xSheet(wb,key,first,cols){const name=wb.SheetNames.find(n=>nrm(n).includes(key));if(!name)return [];
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:"",raw:true}),hi=rows.findIndex(r=>r.some(c=>nrm(c).startsWith(first)));if(hi<0)return [];
+  const H=rows[hi].map(nrm),ix={};Object.entries(cols).forEach(([k,t])=>{ix[k]=H.findIndex(t)});
+  return rows.slice(hi+1).filter(r=>r.some(c=>String(c??"").trim()!=="")).map(r=>{const o={};Object.keys(cols).forEach(k=>{const v=ix[k]<0?"":r[ix[k]];o[k]=typeof v==="string"?v.trim():v});return o})}
+function chargerXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=ok;sc.onerror=()=>ko(new Error("Lecteur Excel indisponible. Vérifiez votre connexion Internet."));document.head.appendChild(sc)})}
+const JOURS_X=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+async function importerExcel(a,file){
+  modal("Import · "+esc(a.nom_agence),`<p class="muted">Lecture du fichier…</p>`,"");
+  try{await chargerXLSX();const wb=XLSX.read(new Uint8Array(await file.arrayBuffer()),{type:"array",cellDates:true}),grades=(a.parametres&&a.parametres.grades)||[];
+    const S=xSheet(wb,"site","nom du site",{nom:h=>h.startsWith("nom du site"),type:h=>h.startsWith("type"),adr:h=>h.startsWith("adresse"),ville:h=>h==="ville",j:h=>h.includes("de jour"),n:h=>h.includes("de nuit"),mt:h=>h.includes("contrat"),cn:h=>h.startsWith("responsable"),ct:h=>h.startsWith("telephone"),ce:h=>h.startsWith("email")||h.startsWith("e-mail"),pts:h=>h.includes("ronde"),cons:h=>h.startsWith("consignes")})
+      .filter(r=>xTxt(r.nom)&&!nrm(r.nom).startsWith("banque x "));
+    const A=xSheet(wb,"agent","matricule",{mat:h=>h.startsWith("matricule"),nom:h=>h==="nom",pre:h=>h.startsWith("prenom"),gr:h=>h.startsWith("grade"),tel:h=>h.startsWith("telephone"),emb:h=>h.includes("embauche"),nais:h=>h.includes("naissance"),site:h=>h.startsWith("site"),poste:h=>h.startsWith("poste"),rep:h=>h.includes("repos"),sal:h=>h.includes("salaire"),ss:h=>h.includes("securite sociale")||h.includes("cnss"),carte:h=>h.includes("carte"),urg:h=>h.includes("urgence"),sang:h=>h.includes("sanguin")})
+      .filter(r=>(xTxt(r.nom)||xTxt(r.pre))&&!(nrm(r.mat)==="ag-0001"&&nrm(r.nom)==="kouassi"));
+    const M=xSheet(wb,"materiel","article",{nom:h=>h.startsWith("article"),cat:h=>h.startsWith("categorie"),q:h=>h.includes("quantite"),s:h=>h.includes("seuil"),p:h=>h.includes("prix")})
+      .filter(r=>xTxt(r.nom)&&!(nrm(r.nom)==="talkie-walkie"&&xNum(r.q)===18&&xNum(r.s)===10&&xNum(r.p)===35000));
+    if(!S.length&&!A.length&&!M.length){modal("Import impossible","<p>Aucune ligne trouvée. Vérifiez qu'il s'agit bien du modèle rempli (feuilles Sites, Agents, Matériel) et que les exemples ont été remplacés.</p>",`<button class="btn" id="im-f">Retour</button>`);$("#im-f").onclick=()=>fiche(a.id);return}
+    modal("Import · "+esc(a.nom_agence),`<p>Le fichier contient :</p><ul><li><b>${S.length}</b> site(s)</li><li><b>${A.length}</b> agent(s)${A.length>a.nb_agents_max?` <span class="pill p-red">au-delà de la limite de ${a.nb_agents_max}</span>`:""}</li><li><b>${M.length}</b> article(s) de matériel</li></ul><p class="muted sm">Les sites, agents (par matricule) et articles déjà présents seront mis à jour. Rien ne sera supprimé.</p>`,
+      `<button class="btn" id="im-no">Annuler</button><button class="btn pri" id="im-ok">Importer</button>`);
+    $("#im-no").onclick=()=>fiche(a.id);
+    $("#im-ok").onclick=()=>busy($("#im-ok"),async()=>{$("#im-ok").textContent="Import en cours…";const warn=[],res={s:0,a:0,m:0};
+      const [es,ea,em]=await Promise.all([sb.from("sites").select("id,nom").eq("agence_id",a.id).then(must),sb.from("agents").select("id,matricule,nom,prenom").eq("agence_id",a.id).then(must),sb.from("stock_articles").select("id,nom").eq("agence_id",a.id).then(must)]);
+      for(const r of S){const d={nom:xTxt(r.nom),type:xTxt(r.type),adresse:xTxt(r.adr),ville:xTxt(r.ville),besoins:{J:Math.max(0,Math.round(xNum(r.j))),N:Math.max(0,Math.round(xNum(r.n)))},montant_contrat:Math.max(0,Math.round(xNum(r.mt))),contact_nom:xTxt(r.cn),contact_telephone:xTxt(r.ct),contact_email:xTxt(r.ce),points_ronde:String(r.pts||"").split(/[,;\n]/).map(x=>x.trim()).filter(Boolean),consignes:xTxt(r.cons)};
+        const ex=es.find(x=>nrm(x.nom)===nrm(d.nom));const q=ex?await sb.from("sites").update(d).eq("id",ex.id):await sb.from("sites").insert({...d,agence_id:a.id}).select("id,nom").single();
+        if(q.error)warn.push("Site « "+d.nom+" » : "+q.error.message);else{res.s++;if(!ex)es.push(q.data)}}
+      let num=[...ea.map(x=>x.matricule),...A.map(r=>xTxt(r.mat))].reduce((m,x)=>{const k=/(\d+)\s*$/.exec(x||"");return k?Math.max(m,+k[1]):m},0);
+      for(const r of A){const nom=xTxt(r.nom)||xTxt(r.pre),pre=xTxt(r.nom)?xTxt(r.pre):null,po=nrm(r.poste);let grade=grades.find(g=>nrm(g)===nrm(r.gr))||xTxt(r.gr)||"Agent de sécurité",site=null,poste=null;
+        const sn=xTxt(r.site);if(sn){const st=es.find(x=>nrm(x.nom)===nrm(sn));if(st){site=st.id;poste=po.startsWith("n")?"N":"J"}else warn.push(nom+" "+(pre||"")+" : site « "+sn+" » introuvable, agent laissé sans affectation")}
+        if(po.startsWith("v")){site=null;poste=null}
+        const parNom=!xTxt(r.mat)&&ea.find(x=>nrm(x.nom)===nrm(nom)&&nrm(x.prenom)===nrm(pre));
+        const ri=JOURS_X.indexOf(nrm(r.rep)),mat=xTxt(r.mat)||(parNom?parNom.matricule:"AS-"+String(++num).padStart(4,"0"));
+        const d={matricule:mat,nom,prenom:pre,grade,telephone:xTxt(r.tel),date_embauche:xDate(r.emb),date_naissance:xDate(r.nais),site_id:site,poste,jour_repos:ri<0?null:ri,salaire_base:Math.max(0,Math.round(xNum(r.sal))),num_securite_sociale:xTxt(r.ss),carte_pro_expiration:xDate(r.carte),contact_urgence:xTxt(r.urg),groupe_sanguin:xTxt(r.sang)};
+        const ex=parNom||ea.find(x=>nrm(x.matricule)===nrm(mat));
+        const q=ex?await sb.from("agents").update(d).eq("id",ex.id):await sb.from("agents").insert({...d,agence_id:a.id}).select("id,matricule,nom,prenom").single();
+        if(q.error)warn.push((nom+" "+(pre||"")).trim()+" : "+(/Nombre maximum/.test(q.error.message)?"limite d'agents de l'offre atteinte":q.error.message));else{res.a++;if(!ex)ea.push(q.data)}}
+      for(const r of M){const d={nom:xTxt(r.nom),categorie:xTxt(r.cat),quantite:Math.max(0,Math.round(xNum(r.q))),seuil:Math.max(0,Math.round(xNum(r.s))),prix_unitaire:Math.max(0,Math.round(xNum(r.p)))};
+        const ex=em.find(x=>nrm(x.nom)===nrm(d.nom));const q=ex?await sb.from("stock_articles").update(d).eq("id",ex.id):await sb.from("stock_articles").insert({...d,agence_id:a.id});
+        if(q.error)warn.push("Article « "+d.nom+" » : "+q.error.message);else res.m++}
+      modal("Import terminé",`<p><b>${res.s}</b> site(s), <b>${res.a}</b> agent(s) et <b>${res.m}</b> article(s) importés.</p>${warn.length?`<div class="err">${warn.slice(0,15).map(esc).join("<br>")}${warn.length>15?"<br>… et "+(warn.length-15)+" autre(s)":""}</div>`:""}`,`<button class="btn pri" id="im-f">Terminé</button>`);
+      $("#im-f").onclick=async()=>{await vAgences();fiche(a.id)}});
+  }catch(e){modal("Import impossible",`<p>${esc(e.message)}</p>`,`<button class="btn" id="im-f">Retour</button>`);$("#im-f").onclick=()=>fiche(a.id)}
+}
+
+/* ---------- support ---------- */
+async function vSupport(){
+  const t=must(await sb.from("support_tickets").select("id,agence_id,user_id,page_concernee,message,statut,reponse,created_at").order("created_at",{ascending:false}).limit(100));
+  if(!agences.length)agences=must(await sb.rpc("cockpit_resume"))||[];
+  const ouverts=t.filter(x=>x.statut!=="resolu").length;$("#nb-tickets").textContent=ouverts?"("+ouverts+")":"";
+  const noms={};if(t.length){(must(await sb.from("profiles").select("id,nom_complet,role").in("id",[...new Set(t.map(x=>x.user_id))]))||[]).forEach(p=>noms[p.id]=p)}
+  const ST={nouveau:["Nouveau","p-red"],en_cours:["En cours","p-amber"],resolu:["Résolu","p-green"]};
+  $("#main").innerHTML=`<div class="head"><div><h1>Support</h1><p class="muted sm" style="margin:2px 0 0">Les demandes envoyées par vos clients depuis leur logiciel.</p></div></div>
+  ${t.length?t.map(x=>{const ag=agences.find(a=>a.id===x.agence_id),u=noms[x.user_id];return `<div class="card ticket" style="margin-bottom:12px"><div class="row" style="align-items:center;justify-content:space-between"><div><b>${esc(ag?ag.nom_agence:"Agence")}</b> <span class="muted sm">· ${esc(u?u.nom_complet+" ("+(ROLES[u.role]||u.role)+")":"Utilisateur")} · ${fdt(x.created_at)}</span></div><span class="pill ${ST[x.statut][1]}">${ST[x.statut][0]}</span></div>
+  ${x.page_concernee?`<div class="muted xs">Page : ${esc(x.page_concernee)}</div>`:""}<p>${esc(x.message)}</p>
+  <div class="field"><label class="f">Votre réponse</label><textarea class="input" data-rep="${x.id}">${esc(x.reponse)}</textarea></div>
+  <div class="actions"><select class="input" data-st="${x.id}" style="width:auto">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${x.statut===k?"selected":""}>${v[0]}</option>`).join("")}</select><button class="btn sm pri" data-save="${x.id}">Enregistrer</button></div></div>`}).join(""):`<div class="empty">Aucune demande de support pour le moment.</div>`}`;
+  $("#main").querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>busy(b,async()=>{const id=b.dataset.save;
+    must(await sb.from("support_tickets").update({reponse:$(`[data-rep="${id}"]`).value.trim()||null,statut:$(`[data-st="${id}"]`).value}).eq("id",id));toast("Demande mise à jour");await vSupport()}));
+}
+
+/* ---------- erreurs ---------- */
+/* ---------- techniciens ---------- */
+async function vTechniciens(){
+  if(!agences.length)agences=must(await sb.rpc("cockpit_resume"))||[];
+  const [t,j,ta]=await Promise.all([sb.from("profiles").select("id,nom_complet,est_actif,derniere_connexion,created_at").eq("role","technicien").order("created_at").then(must),
+    sb.from("techniciens_agences").select("technicien_id,agence_id").then(must),
+    sb.from("journal_technicien").select("technicien_id,agence_id,action,detail,created_at").order("created_at",{ascending:false}).limit(60).then(must)]);
+  const sesAg=id=>ta.filter(x=>x.technicien_id===id).map(x=>x.agence_id);
+  const qui=id=>id===moiId?"Vous":((t.find(x=>x.id===id)||{}).nom_complet||"—"),agN=id=>(agences.find(a=>a.id===id)||{}).nom_agence||"—";
+  const ACT={ouverture:"a ouvert l'espace",fermeture:"a fermé la session",affichage:"a affiché l'interface de"};
+  $("#main").innerHTML=`<div class="head"><div><h1>Techniciens</h1><p class="muted sm" style="margin:2px 0 0">Le technicien se connecte sur <b>sackoconcept.com/espace</b> avec son e-mail. Il choisit une agence et voit l'interface de n'importe quel compte (direction, RH, superviseurs, commercial, agents, clients). Il ne voit que les agences que vous lui attribuez (bouton « Agences »). Il n'a pas accès au cockpit, aux abonnements ni aux paiements.</p></div><button class="btn pri" id="t-new">+ Nouveau technicien</button></div>
+  <div class="card">${t.length?t.map(c=>`<div class="acc"><div class="grow"><b>${esc(c.nom_complet)}</b><div class="muted xs">Technicien · dernière connexion : ${fdt(c.derniere_connexion)}</div><div class="muted xs">Agences attribuées : ${sesAg(c.id).map(agN).map(esc).join(", ")||"<b style='color:var(--red,#c23b3b)'>aucune (il ne voit rien)</b>"}</div></div><button class="btn sm" data-tag="${c.id}" data-nom="${esc(c.nom_complet)}">Agences</button><span class="pill ${c.est_actif?"p-green":"p-grey"}">${c.est_actif?"Actif":"Désactivé"}</span><button class="btn sm" data-tmdp="${c.id}" data-nom="${esc(c.nom_complet)}">Nouveau mot de passe</button><button class="btn sm" data-tact="${c.id}" data-val="${c.est_actif?0:1}">${c.est_actif?"Désactiver":"Réactiver"}</button></div>`).join(""):'<p class="muted sm" style="margin:0">Aucun technicien pour le moment.</p>'}</div>
+  <div class="card"><h2 style="font-size:17px;margin:0 0 10px">Journal des interventions</h2>${j.length?j.map(x=>`<div class="line"><div class="grow"><b>${esc(qui(x.technicien_id))}</b> ${ACT[x.action]||esc(x.action)} ${x.action==="affichage"?`<b>${esc((x.detail||{}).compte||"")}</b> ·`:""} ${esc(agN(x.agence_id))}${x.action==="ouverture"&&x.detail&&x.detail.motif?` <span class="muted">· ${esc(x.detail.motif)}</span>`:""}</div><span class="muted sm">${fdt(x.created_at)}</span></div>`).join(""):'<p class="muted sm" style="margin:0">Aucune intervention enregistrée.</p>'}</div>`;
+  $("#t-new").onclick=()=>{modal("Nouveau technicien",`<div class="field"><label class="f">Nom complet</label><input class="input" id="k-nom"></div><div class="field"><label class="f">Adresse e-mail (sert d'identifiant)</label><input class="input" id="k-mail" type="email" autocomplete="off"></div><div class="field"><label class="f">Mot de passe provisoire (8 caractères minimum)</label><input class="input" id="k-mdp" type="text" autocomplete="off"></div><p class="muted sm" style="margin:0">Transmettez-lui l'adresse <b>sackoconcept.com/espace</b>, son e-mail et ce mot de passe.</p>`,`<button class="btn" id="k-no">Annuler</button><button class="btn pri" id="k-ok">Créer le compte</button>`);
+    $("#k-no").onclick=closeModal;$("#k-ok").onclick=()=>busy($("#k-ok"),async()=>{await appel({action:"creer",role:"technicien",nom_complet:$("#k-nom").value,email:$("#k-mail").value,mot_de_passe:$("#k-mdp").value,fonction:"Technicien SACKO CONCEPT"});closeModal();toast("Technicien créé");await vTechniciens()})};
+  $("#main").querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{const id=b.dataset.tag,deja=sesAg(id);
+    modal("Agences de "+esc(b.dataset.nom),`<p class="muted sm" style="margin-top:0">Cochez les agences que ce technicien peut ouvrir et présenter.</p>${agences.map(a=>`<label style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line,#e3e8f0)"><input type="checkbox" data-ta="${a.id}" ${deja.includes(a.id)?"checked":""}><span>${esc(a.nom_agence)}</span></label>`).join("")}`,`<button class="btn" id="k-no">Annuler</button><button class="btn pri" id="k-ok">Enregistrer</button>`);
+    $("#k-no").onclick=closeModal;$("#k-ok").onclick=()=>busy($("#k-ok"),async()=>{const coches=[...document.querySelectorAll("[data-ta]")].filter(x=>x.checked).map(x=>x.dataset.ta);
+      must(await sb.from("techniciens_agences").delete().eq("technicien_id",id));if(coches.length)must(await sb.from("techniciens_agences").insert(coches.map(a=>({technicien_id:id,agence_id:a}))));closeModal();toast("Agences enregistrées");await vTechniciens()})});
+  $("#main").querySelectorAll("[data-tact]").forEach(b=>b.onclick=()=>busy(b,async()=>{await appel({action:"activer",user_id:b.dataset.tact,est_actif:b.dataset.val==="1"});toast(b.dataset.val==="1"?"Compte réactivé":"Compte désactivé");await vTechniciens()}));
+  $("#main").querySelectorAll("[data-tmdp]").forEach(b=>b.onclick=()=>{modal("Nouveau mot de passe · "+esc(b.dataset.nom),`<div class="field"><label class="f">Nouveau mot de passe (8 caractères minimum)</label><input class="input" id="k-mdp" type="text" autocomplete="off"></div>`,`<button class="btn" id="k-no">Annuler</button><button class="btn pri" id="k-ok">Changer</button>`);
+    $("#k-no").onclick=closeModal;$("#k-ok").onclick=()=>busy($("#k-ok"),async()=>{await appel({action:"mot_de_passe",user_id:b.dataset.tmdp,mot_de_passe:$("#k-mdp").value});closeModal();toast("Mot de passe changé")})});
+}
+async function vErreurs(){
+  const l=must(await sb.from("logs_erreurs").select("id,agence_id,page,erreur_technique,created_at").order("created_at",{ascending:false}).limit(100));
+  if(!agences.length)agences=must(await sb.rpc("cockpit_resume"))||[];
+  $("#main").innerHTML=`<div class="head"><div><h1>Erreurs techniques</h1><p class="muted sm" style="margin:2px 0 0">Les 100 dernières erreurs rencontrées par les utilisateurs. Transmettez-les pour correction.</p></div></div>
+  ${l.length?l.map(x=>{const ag=agences.find(a=>a.id===x.agence_id);return `<div class="card" style="margin-bottom:10px"><b>${esc(ag?ag.nom_agence:"—")}</b> <span class="muted sm">· ${fdt(x.created_at)}${x.page?" · "+esc(x.page):""}</span><pre class="log">${esc(x.erreur_technique)}</pre></div>`}).join(""):`<div class="empty">Aucune erreur enregistrée. Tout fonctionne.</div>`}`;
+}
+
+/* ---------- paiements ---------- */
+async function vPaiements(){
+  const l=must(await sb.from("paiements_abonnement").select("id,agence_id,montant,devise,mode,paye_le,periode,note").order("paye_le",{ascending:false}).limit(300));
+  if(!agences.length)agences=must(await sb.rpc("cockpit_resume"))||[];
+  const d=new Date(),ym=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),an=String(d.getFullYear());
+  const som=f=>l.filter(f).reduce((t,x)=>t+(+x.montant||0),0);
+  $("#main").innerHTML=`<div class="head"><div><h1>Paiements</h1><p class="muted sm" style="margin:2px 0 0">Tout l'argent reçu de vos clients pour leurs abonnements.</p></div><button class="btn pri" id="pay-new">+ Enregistrer un paiement</button></div>
+  <div class="tiles"><div class="tile"><b>${fm(som(x=>String(x.paye_le).startsWith(ym)))}</b><span class="muted sm">Ce mois-ci</span></div><div class="tile"><b>${fm(som(x=>String(x.paye_le).startsWith(an)))}</b><span class="muted sm">Cette année</span></div><div class="tile"><b>${fm(som(()=>true))}</b><span class="muted sm">Total encaissé</span></div><div class="tile"><b>${l.length}</b><span class="muted sm">Paiements</span></div></div>
+  ${l.length?`<div class="card">${l.map(x=>{const ag=agences.find(a=>a.id===x.agence_id);return `<div class="line"><div class="grow"><b>${esc(ag?ag.nom_agence:"Agence supprimée")}</b><div class="muted xs">${esc([x.mode,x.periode,x.note].filter(Boolean).join(" · "))}</div></div><b>${Math.round(x.montant).toLocaleString("fr-FR")} ${esc(x.devise)}</b><span class="muted sm" style="width:96px;text-align:right">${fd(x.paye_le)}</span><button class="btn sm danger" data-delpay="${x.id}" title="Supprimer ce paiement">×</button></div>`}).join("")}</div>`:`<div class="empty">Aucun paiement enregistré pour le moment.</div>`}`;
+  $("#pay-new").onclick=()=>{if(!agences.length)return toast("Créez d'abord une agence.",true);
+    modal("Pour quelle agence ?",`<div class="field"><label class="f">Agence</label><select class="input" id="pa-ag">${agences.map(a=>`<option value="${a.id}">${esc(a.nom_agence)}</option>`).join("")}</select></div>`,`<button class="btn" id="pa-no">Annuler</button><button class="btn pri" id="pa-ok">Continuer</button>`);
+    $("#pa-no").onclick=closeModal;$("#pa-ok").onclick=()=>paiement(agences.find(a=>a.id===$("#pa-ag").value),closeModal)};
+  $("#main").querySelectorAll("[data-delpay]").forEach(b=>b.onclick=()=>{
+    modal("Supprimer ce paiement ?",`<p>Le paiement sera retiré de vos comptes. La date de fin d'accès de l'agence ne change pas.</p>`,`<button class="btn" id="c-no">Annuler</button><button class="btn pri" id="c-ok" style="background:var(--red);border-color:var(--red)">Supprimer</button>`);
+    $("#c-no").onclick=closeModal;$("#c-ok").onclick=()=>busy($("#c-ok"),async()=>{must(await sb.from("paiements_abonnement").delete().eq("id",b.dataset.delpay));closeModal();toast("Paiement supprimé");await vPaiements()})});
+}
+
+/* ---------- réglages ---------- */
+async function vReglages(){
+  const r=reglages;
+  $("#main").innerHTML=`<div class="head"><div><h1>Réglages</h1><p class="muted sm" style="margin:2px 0 0">Vos tarifs, votre numéro de support et votre mot de passe.</p></div></div>
+  <div class="card" style="margin-bottom:14px"><div class="sec">Mes tarifs</div>
+  <div class="row"><div class="field"><label class="f">Abonnement mensuel</label><input class="input" id="r-tm" type="number" min="0" value="${+r.tarif_mensuel||0}"></div><div class="field"><label class="f">Abonnement annuel</label><input class="input" id="r-ta" type="number" min="0" value="${r.tarif_annuel??""}" placeholder="À définir"></div><div class="field"><label class="f">Devise</label><input class="input" id="r-dev" value="${esc(r.devise||"F CFA")}"></div></div>
+  <p class="muted sm" style="margin:0 0 4px">Ces montants sont proposés par défaut quand vous enregistrez un paiement. Le prix convenu dans la fiche d'une agence est prioritaire.</p>
+  <div class="sec">Support et relances</div>
+  <div class="field"><label class="f">Votre numéro WhatsApp de support <span class="muted" style="font-weight:400">(avec l'indicatif, ex. +229…)</span></label><input class="input" id="r-wa" value="${esc(r.whatsapp_support)}"></div>
+  <div class="field"><label class="f">Message de relance <span class="muted" style="font-weight:400">· {agence} et {date} sont remplacés automatiquement</span></label><textarea class="input" id="r-msg">${esc(r.message_relance)}</textarea></div>
+  <button class="btn pri" id="r-ok">Enregistrer les réglages</button></div>
+  <div class="card"><div class="sec">Mon mot de passe</div>
+  <div class="row"><div class="field"><label class="f">Nouveau mot de passe (8 caractères minimum)</label><input class="input" id="r-p1" type="password" autocomplete="new-password"></div><div class="field"><label class="f">Confirmez-le</label><input class="input" id="r-p2" type="password" autocomplete="new-password"></div></div>
+  <button class="btn" id="r-pok">Changer mon mot de passe</button></div>`;
+  $("#r-ok").onclick=()=>busy($("#r-ok"),async()=>{
+    const v={id:true,tarif_mensuel:+$("#r-tm").value||0,tarif_annuel:$("#r-ta").value===""?null:+$("#r-ta").value,devise:$("#r-dev").value.trim()||"F CFA",whatsapp_support:$("#r-wa").value.trim()||null,message_relance:$("#r-msg").value.trim()||reglages.message_relance,updated_at:new Date().toISOString()};
+    must(await sb.from("reglages_plateforme").upsert(v));reglages={...reglages,...v};toast("Réglages enregistrés")});
+  $("#r-pok").onclick=()=>busy($("#r-pok"),async()=>{
+    const a=$("#r-p1").value;if(a.length<8)throw new Error("Le mot de passe doit contenir au moins 8 caractères.");
+    if(a!==$("#r-p2").value)throw new Error("Les deux mots de passe ne sont pas identiques.");
+    const r2=await sb.auth.updateUser({password:a});if(r2.error)throw new Error(r2.error.message);
+    $("#r-p1").value=$("#r-p2").value="";toast("Mot de passe changé")});
+}
+
+/* ---------- démarrage ---------- */
+(async()=>{const {data}=await sb.auth.getSession();if(data&&data.session)await entrer();else showLogin()})();
+</script>
+</body>
+</html>

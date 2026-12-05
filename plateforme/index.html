@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ilano — Sign in</title>
+<meta name="theme-color" content="#0E7A50">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ilano-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ilano">
+<link rel="icon" type="image/svg+xml" href="ilano-icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--p:#0E7A50;--p2:#EAF7F0;--txt:#071E3E;--mut:#667085;--bord:#e6e8ec;--fond:#f7f8fa;--blanc:#fff;--rouge:#d92d20;--orange:#f79009;--r:14px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--txt);background:var(--fond);font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.cache{display:none!important}
+.btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(.95)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.sec{background:var(--p2);color:var(--p)}.btn.lien{background:none;color:var(--p);padding:6px}
+.btn.rouge{background:#fee4e2;color:var(--rouge)}.btn.pt{padding:7px 12px;font-size:13px}
+label{display:block;font-size:13px;font-weight:600;color:#344054;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid #d0d5dd;border-radius:10px;padding:11px 12px;background:#fff;color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--p) 35%,transparent);border-color:var(--p)}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:var(--r);padding:20px}
+.err{color:var(--rouge);font-size:13px;min-height:18px;margin-top:8px}
+.ok{color:var(--p);font-size:13px}
+/* ---------- Accueil / auth ---------- */
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;background:#F3F6F4}
+.auth-carte{width:100%;max-width:1140px;min-height:660px;display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(7,30,62,.05),0 30px 70px -30px rgba(7,30,62,.22)}
+.auth-g{position:relative;overflow:hidden;background:linear-gradient(155deg,#DDF2E6 0%,#EEF8F2 50%,#FAFDFB 100%);padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.auth-g>*{position:relative;z-index:1}
+.auth-g .deco{position:absolute;z-index:0;border-radius:50%;border:1px solid rgba(14,122,80,.18);pointer-events:none}
+.auth-g .deco.d1{width:460px;height:460px;right:-230px;bottom:-200px}
+.auth-g .deco.d2{width:280px;height:280px;right:-120px;bottom:-110px;border-color:rgba(14,122,80,.12)}
+.auth-g .deco-pt{position:absolute;z-index:0;width:12px;height:12px;border-radius:3px;background:#14A06A;right:44px;top:52px}
+.auth-g .deco-pt.p2{width:8px;height:8px;background:#071E3E;right:206px;top:auto;bottom:70px;border-radius:2px}
+.badge-essai{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #BFE5CF;color:var(--p);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.badge-essai::before{content:"";width:7px;height:7px;border-radius:2px;background:#14A06A}
+.auth-g h1{font-size:54px;line-height:1.02;margin:22px 0 16px;letter-spacing:-.035em;font-weight:800}
+.auth-g h1 span{display:block}.auth-g h1 .acc{color:var(--p)}
+.auth-g p{color:#4A5568;font-size:16px;max-width:430px;line-height:1.65;margin:0}
+.auth-g ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;font-size:14px;font-weight:600;color:#1F2D44}
+.auth-g li{display:flex;gap:14px;align-items:center}
+.auth-g li::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--p);flex:none}
+.auth-pied{display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6B7A8C}
+.marque{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.02em}
+.marque img{width:40px;height:40px;object-fit:contain;border-radius:10px;background:#fff}
+.marque img.logo-ilano{width:auto;height:50px;border-radius:0;background:none}
+.auth-d{display:flex;align-items:center;justify-content:center;padding:48px 44px;background:#fff}
+.boite{width:100%;max-width:420px}
+.boite h2{font-size:24px;margin:0 0 6px}.boite .sous{color:var(--mut);margin:0 0 18px}
+.onglets{display:flex;background:var(--fond);border-radius:12px;padding:4px;margin-bottom:18px}
+.onglets button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-weight:600;color:var(--mut);cursor:pointer}
+.onglets button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px #0001}
+.logo-zone{border:2px dashed #d0d5dd;border-radius:12px;padding:16px;text-align:center;cursor:pointer;color:var(--mut)}
+.logo-zone img{max-height:70px;max-width:180px;display:block;margin:0 auto 8px}
+.apercu{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--mut)}
+.pastille{width:28px;height:28px;border-radius:8px;border:1px solid var(--bord)}
+.etapes{display:flex;gap:6px;margin-bottom:16px}.etapes i{flex:1;height:4px;border-radius:4px;background:var(--bord)}.etapes i.on{background:var(--p)}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.mdp{position:relative}.mdp input{padding-right:84px}
+.mdp .voir{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--p);font-weight:700;font-size:12px;cursor:pointer;padding:8px 10px;border-radius:8px}
+.mdp .voir:hover{background:var(--p2)}
+.force{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 4px}.force i{height:4px;border-radius:4px;background:var(--bord)}
+.force[data-n="1"] i:nth-child(-n+1){background:#d92d20}.force[data-n="2"] i:nth-child(-n+2){background:#f79009}.force[data-n="3"] i:nth-child(-n+3){background:#14A06A}.force[data-n="4"] i{background:var(--p)}
+.force-txt{font-size:12px;color:var(--mut);min-height:16px}
+/* ---------- Ilano ---------- */
+.ilano{display:inline-flex;align-items:flex-end;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:34px;line-height:1;color:#1B2A4A;letter-spacing:-.5px;text-decoration:none}
+.ilano .i{position:relative;display:inline-block}.ilano .i::after{content:"";position:absolute;left:50%;top:.1em;width:.24em;height:.24em;background:#1FA36B;border-radius:.04em;transform:translateX(-50%) rotate(45deg)}
+.ilano .tm{font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;font-weight:600;margin-left:2px;align-self:flex-start}
+.lang-sw{display:flex;justify-content:flex-end;gap:4px;margin-bottom:14px;font-size:13px;font-weight:700}
+.lang-sw a{color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:8px}.lang-sw a.on{background:var(--p2);color:var(--p)}
+/* ---------- Ecran logo ---------- */
+#splash{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .5s}
+#splash img{max-width:160px;max-height:120px;animation:pop .8s ease}
+#splash .nm{margin-top:14px;font-weight:800;font-size:20px;color:var(--p)}
+#splash .barre{width:120px;height:4px;background:var(--p2);border-radius:4px;margin-top:18px;overflow:hidden}
+#splash .barre i{display:block;height:100%;width:40%;background:var(--p);animation:ch 1s infinite}
+@keyframes pop{from{transform:scale(.7);opacity:0}}@keyframes ch{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+/* ---------- Application ---------- */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.menu{background:#fff;border-right:1px solid var(--bord);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.menu .marque{padding:4px 8px 18px;border-bottom:1px solid var(--bord);margin-bottom:12px}
+.menu .marque span{font-size:15px;line-height:1.2}
+.menu nav{display:grid;gap:3px;flex:1;align-content:start}
+.menu nav button{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px;color:#475467;font-weight:600;cursor:pointer}
+.menu nav button:hover{background:var(--fond)}.menu nav button.on{background:var(--p2);color:var(--p)}
+.menu nav svg{width:19px;height:19px;flex:none}
+.moi{border-top:1px solid var(--bord);padding-top:12px;font-size:13px}
+.moi b{display:block}.moi small{color:var(--mut)}
+.contenu{padding:26px 30px 80px;max-width:1200px;width:100%}
+.entete{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.entete h1{font-size:24px;margin:0;letter-spacing:-.01em}
+.essai{background:#fffaeb;border:1px solid #fedf89;color:#93370d;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--bord);border-radius:var(--r);padding:16px}
+.kpi small{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi div{font-size:22px;font-weight:800;margin-top:6px}
+.kpi.p{background:var(--p);color:#fff;border-color:var(--p)}.kpi.p small{color:#ffffffcc}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px;border-bottom:1px solid var(--bord)}
+td{padding:11px 10px;border-bottom:1px solid #f2f4f7}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;background:var(--p2);color:var(--p)}
+.tag.rouge{background:#fee4e2;color:var(--rouge)}.tag.orange{background:#fef0c7;color:#b54708}.tag.gris{background:#f2f4f7;color:#475467}
+.vide{color:var(--mut);text-align:center;padding:28px}
+.recherche{max-width:320px}
+/* Caisse */
+.caisse{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.produits{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.prod{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:12px;cursor:pointer;text-align:left}
+.prod:hover{border-color:var(--p)}.prod b{display:block;font-size:14px}.prod span{color:var(--p);font-weight:700}
+.prod small{display:block;color:var(--mut);font-size:12px;margin-top:4px}.prod.epuise{opacity:.45;cursor:not-allowed}
+.panier{position:sticky;top:16px}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f2f4f7}
+.qte{display:flex;align-items:center;gap:6px}.qte button{width:28px;height:28px;border-radius:8px;border:1px solid var(--bord);background:#fff;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:14px 0}
+/* Modale */
+.voile{position:fixed;inset:0;background:#10182866;display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modale{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.modale h3{margin:0 0 4px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#101828;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;font-size:14px}
+.bas-mobile{display:none}
+@media(max-width:900px){
+ .auth{padding:0;background:#fff;align-items:stretch}.auth-carte{grid-template-columns:1fr;border-radius:0;box-shadow:none;min-height:100vh}.auth-g{padding:24px 22px 26px;gap:14px}.auth-g h1{font-size:34px;margin:16px 0 10px}.auth-g p{font-size:14px}.auth-g ul,.auth-g .deco,.auth-g .deco-pt,.auth-pied{display:none}.auth-d{padding:24px 22px 40px;align-items:flex-start}.marque img.logo-ilano{height:36px}
+ .app{grid-template-columns:1fr}.menu{display:none}
+ .contenu{padding:18px 14px 90px}.kpis{grid-template-columns:1fr 1fr}.deux,.caisse{grid-template-columns:1fr}
+ .bas-mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bord);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bas-mobile button{flex:1;border:0;background:none;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600}
+ .bas-mobile button.on{color:var(--p)}.bas-mobile svg{width:22px;height:22px}
+ .tab-scroll{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= ACCUEIL : connexion / inscription ================= -->
+<section id="v-auth" class="auth cache">
+ <div class="auth-carte">
+  <div class="auth-g">
+    <span class="deco d1" aria-hidden="true"></span><span class="deco d2" aria-hidden="true"></span><span class="deco-pt" aria-hidden="true"></span><span class="deco-pt p2" aria-hidden="true"></span>
+    <div class="marque" id="auth-marque"><a href="/ilano/" aria-label="Ilano"><img class="logo-ilano" src="/ilano/images/ilano-logo.svg" alt="Ilano"></a></div>
+    <div>
+      <span class="badge-essai" id="auth-badge">Essai gratuit · 14 jours</span>
+      <h1 id="auth-titre"><span>Inscrivez-vous.</span><span class="acc">Tout est prêt.</span></h1>
+      <p id="auth-texte">Ajoutez votre logo : vos couleurs s'appliquent partout automatiquement. Stock, ventes, caisse et équipe, sur ordinateur et téléphone.</p>
+      <ul>
+        <li>14 jours d'essai gratuit, sans carte bancaire</li>
+        <li>Votre logo et vos couleurs sur tout le logiciel</li>
+        <li>Vos vendeurs se connectent avec un identifiant et un code PIN</li>
+        <li>Vos données sont séparées et protégées</li>
+      </ul>
+    </div>
+    <div class="auth-pied"><span>© Ilano™ · SACKO CONCEPT LLC</span><span>Albuquerque, NM · USA</span></div>
+  </div>
+  <div class="auth-d"><div class="boite">
+    <div class="lang-sw" aria-label="Language"><a href="?lang=fr" data-l="fr">FR</a><a href="?lang=en" data-l="en">EN</a></div>
+    <div class="onglets"><button id="o-cnx" class="on">Se connecter</button><button id="o-ins">Créer mon espace</button></div>
+
+    <!-- Connexion -->
+    <form id="f-cnx">
+      <h2>Bon retour 👋</h2><p class="sous">Connectez-vous à votre espace.</p>
+      <label>E-mail ou identifiant</label><input id="c-id" autocomplete="username" required>
+      <div id="c-code-zone" class="cache"><label>Code de votre entreprise</label><input id="c-code" placeholder="ex. boutique-awa"></div>
+      <label>Mot de passe ou code PIN</label><input id="c-pass" type="password" autocomplete="current-password" required>
+      <div class="err" id="c-err"></div>
+      <button class="btn" style="width:100%" id="c-btn">Se connecter</button>
+      <button type="button" class="btn lien" id="c-oubli" style="width:100%;margin-top:6px">Mot de passe oublié ?</button>
+    </form>
+
+    <!-- Inscription -->
+    <form id="f-ins" class="cache">
+      <div class="etapes"><i class="on"></i><i></i></div>
+      <div id="ins-1">
+        <h2>Votre entreprise</h2><p class="sous">Votre logiciel se crée à votre image.</p>
+        <label>Logo de l'entreprise</label>
+        <div class="logo-zone" id="logo-zone"><img id="logo-ap" class="cache" alt=""><span id="logo-txt">Touchez pour ajouter votre logo (PNG, JPG)</span></div>
+        <input type="file" id="logo-f" accept="image/png,image/jpeg,image/webp" class="cache">
+        <div class="apercu cache" id="couleurs-ap"><span class="pastille" id="pa1"></span><span class="pastille" id="pa2"></span>Couleurs détectées dans votre logo
+          <input type="color" id="coul-man" title="Changer la couleur" style="width:38px;height:30px;padding:2px"></div>
+        <label>Nom de l'entreprise</label><input id="i-ent" required maxlength="80">
+        <div class="grille2">
+          <div><label>Secteur</label><select id="i-sect">
+            <optgroup label="Commerce"><option data-modele="commerce">Commerce / boutique</option><option data-modele="commerce">Supermarché / alimentation</option><option data-modele="commerce">Téléphones / électronique</option><option data-modele="commerce">Quincaillerie / matériaux</option><option data-modele="commerce">Pharmacie / parapharmacie</option><option data-modele="commerce">Restauration / bar</option><option data-modele="commerce">Cosmétique / mode (boutique)</option></optgroup>
+            <optgroup label="Services"><option data-modele="hotel">Hôtellerie / résidence</option><option data-modele="ecole">École privée / formation</option><option data-modele="clinique">Clinique / centre de santé</option><option data-modele="immobilier">Agence immobilière</option><option data-modele="transport">Transport / logistique</option><option data-modele="beaute">Salon de beauté / coiffure</option><option data-modele="nettoyage">Nettoyage</option><option data-modele="rh" data-logiciel="rhpro">Services / RH</option></optgroup>
+            <optgroup label="Autres"><option data-modele="securite" data-autre="1" data-demo="/securipro/|/securipro/">Sécurité / gardiennage</option><option data-modele="btp" data-autre="1" data-demo="/btppro/|/btppro/">BTP / travaux</option><option data-modele="generique">Autre</option></optgroup></select></div>
+          <div><label>Taille de votre structure</label><select id="i-taille"><option value="1-10">1 à 10 personnes</option><option value="11-50">11 à 50 personnes</option><option value="51-500">51 à 500 personnes</option><option value="500+">Plus de 500 personnes</option></select></div>
+          <div><label>Pays</label><input id="i-pays" placeholder="Votre pays"></div>
+          <div><label>Devise</label><select id="i-dev"><option value="XOF">F CFA</option><option value="EUR">Euro</option><option value="USD">Dollar</option></select></div>
+          <div><label>Langue</label><select id="i-lang"><option value="fr">Français</option><option value="en">English</option></select></div>
+        </div>
+        <div id="sect-ok" class="cache" style="margin-top:14px;background:var(--p2);border:1px solid #b7e3c9;border-radius:12px;padding:12px 14px;font-size:13px;color:#13734B;line-height:1.5"></div>
+        <div id="sect-info" class="cache" style="margin-top:14px;background:#FFFAEB;border:1px solid #FEDF89;border-radius:12px;padding:12px 14px;font-size:13px;color:#7A2E0E;line-height:1.5"><b>Bon à savoir :</b> votre espace démarre avec <b>le socle Ilano</b> (clients, agenda, devis et factures, dépenses, équipe). Le logiciel complet de votre secteur arrive bientôt et sera ajouté à votre espace. <span id="sect-demo-z" class="cache"><br><a id="sect-demo" target="_blank" rel="noopener" href="#">Voir la démo de votre secteur</a> · </span><a id="sect-wa" target="_blank" rel="noopener" href="#">Parlez-nous de vos besoins sur WhatsApp</a></div>
+        <div id="sect-rh" class="cache" style="margin-top:14px;background:var(--p2);border:1px solid #b7e3c9;border-radius:12px;padding:12px 14px;font-size:13px;color:#13734B;line-height:1.5">✓ <span>Votre espace démarre avec</span> <b>RH Pro</b> <span>(employés, congés, pointage, paie, documents officiels, badges).</span></div>
+        <button type="button" class="btn" style="width:100%;margin-top:18px" id="ins-suiv">Continuer</button>
+      </div>
+      <div id="ins-2" class="cache">
+        <h2>Votre compte</h2><p class="sous">Vous serez le propriétaire de l'espace.</p>
+        <label>Votre nom complet</label><input id="i-nom" required>
+        <label>E-mail</label><input id="i-email" type="email" autocomplete="email" required>
+        <label>Téléphone / WhatsApp</label><input id="i-tel" type="tel">
+        <label>Mot de passe (8 caractères minimum)</label><div class="mdp"><input id="i-pass" type="password" minlength="8" autocomplete="new-password" required><button type="button" class="voir" data-cible="i-pass" aria-label="Afficher le mot de passe">Afficher</button></div>
+        <div class="force" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="force-txt" id="i-force"></div>
+        <label>Confirmer le mot de passe</label><div class="mdp"><input id="i-pass2" type="password" minlength="8" autocomplete="new-password" required><button type="button" class="voir" data-cible="i-pass2" aria-label="Afficher le mot de passe">Afficher</button></div>
+        <input id="i-piege" class="cache" tabindex="-1" autocomplete="off">
+        <div class="err" id="i-err"></div>
+        <button class="btn" style="width:100%" id="i-btn">Créer mon espace gratuit</button>
+        <button type="button" class="btn lien" style="width:100%" id="ins-prec">← Retour</button>
+        <p style="font-size:12px;color:var(--mut)">En créant un espace, vous acceptez les <a href="/ilano/conditions.html" target="_blank">conditions</a> et la <a href="/ilano/confidentialite.html" target="_blank">politique de confidentialité</a>.</p>
+      </div>
+    </form>
+
+    <!-- Nouveau mot de passe (après lien e-mail) -->
+    <form id="f-reset" class="cache">
+      <h2>Nouveau mot de passe</h2><p class="sous">Choisissez votre nouveau mot de passe.</p>
+      <label>Nouveau mot de passe</label><div class="mdp"><input id="r-pass" type="password" minlength="8" required><button type="button" class="voir" data-cible="r-pass" aria-label="Afficher le mot de passe">Afficher</button></div><label>Confirmer le mot de passe</label><div class="mdp"><input id="r-pass2" type="password" minlength="8" autocomplete="new-password" required><button type="button" class="voir" data-cible="r-pass2" aria-label="Afficher le mot de passe">Afficher</button></div>
+      <div class="err" id="r-err"></div>
+      <button class="btn" style="width:100%">Enregistrer</button>
+    </form>
+  </div></div>
+  </div>
+</section>
+
+<!-- ================= Ecran d'ouverture au logo du client ================= -->
+<div id="splash" class="cache"><img id="sp-logo" alt=""><div class="nm" id="sp-nom"></div><div class="barre"><i></i></div></div>
+
+<!-- ================= APPLICATION ================= -->
+<section id="v-app" class="app cache">
+  <aside class="menu">
+    <div class="marque"><img id="m-logo" alt=""><span id="m-nom"></span></div>
+    <nav id="nav"></nav>
+    <button class="btn sec cache" id="installer" style="width:100%;margin-bottom:12px">⬇ Installer l'application</button>
+    <div class="moi"><select id="m-esp" class="cache" style="width:100%;margin-bottom:8px;padding:8px;font-size:13px" title="Changer d'espace"></select><b id="moi-nom"></b><small id="moi-role"></small><br><button class="btn lien" id="deco" style="padding:6px 0">Se déconnecter</button></div>
+  </aside>
+  <main class="contenu" id="contenu"></main>
+  <div class="bas-mobile" id="nav-mob"></div>
+</section>
+
+<div id="modale-zone"></div>
+
+<script src="rhpro.js"></script>
+<script src="secteurs/generique.js"></script><script src="secteurs/commerce.js"></script><script src="secteurs/hotel.js"></script><script src="secteurs/ecole.js"></script><script src="secteurs/clinique.js"></script><script src="secteurs/immobilier.js"></script><script src="secteurs/transport.js"></script><script src="secteurs/beaute.js"></script><script src="secteurs/nettoyage.js"></script>
+<script src="socle.js"></script>
+<script src="metiers/clinique.js"></script>
+<script src="metiers/ecole.js"></script>
+<script>
+/* ============ Configuration ============ */
+const SB_URL = 'https://cqbuxbchjnlhezkzzlqq.supabase.co';
+const SB_KEY = 'sb_publishable_2FhOq6XnaOlE6s0p1kExkA_FEuEoPOm';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params = new URLSearchParams(location.search);
+let CTX = null; // {espace, membre, logiciels}
+/* ============ Langue (FR / EN) ============ */
+let LANG=(()=>{const q=params.get('lang');if(q==='en'||q==='fr'){try{localStorage.setItem('sc_lang',q)}catch{}return q}
+  try{const s=localStorage.getItem('sc_lang');if(s)return s}catch{}
+  return (navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en'})();
+const LOC=()=>LANG==='en'?'en-US':'fr-FR';
+const L=(fr,en)=>LANG==='en'?en:fr;
+const I18N={
+"Inscrivez-vous. Tout est prêt.":"Sign up. You’re all set.",
+"Inscrivez-vous.":"Sign up.","Confirmer le mot de passe":"Confirm password","Afficher":"Show","Masquer":"Hide","Afficher le mot de passe":"Show password","Les deux mots de passe ne sont pas identiques.":"The two passwords do not match.","Trop court":"Too short","Faible":"Weak","Moyen":"Fair","Bon":"Good","Excellent":"Excellent","Tout est prêt.":"You’re all set.","Essai gratuit · 14 jours":"Free trial · 14 days",
+"Ajoutez votre logo : vos couleurs s'appliquent partout automatiquement. Stock, ventes, caisse et équipe, sur ordinateur et téléphone.":"Add your logo and your colors apply everywhere automatically. Stock, sales, checkout and team — on computer and phone.",
+"14 jours d'essai gratuit, sans carte bancaire":"14-day free trial, no credit card needed",
+"Votre logo et vos couleurs sur tout le logiciel":"Your logo and colors across the whole app",
+"Vos vendeurs se connectent avec un identifiant et un code PIN":"Your sellers sign in with a username and PIN",
+"Vos données sont séparées et protégées":"Your data is kept separate and secure",
+"Se connecter":"Sign in","Créer mon espace":"Create my workspace","Bon retour 👋":"Welcome back 👋",
+"Connectez-vous à votre espace.":"Sign in to your workspace.","E-mail ou identifiant":"Email or username",
+"Code de votre entreprise":"Your company code","ex. boutique-awa":"e.g. awa-shop","Mot de passe ou code PIN":"Password or PIN",
+"Mot de passe oublié ?":"Forgot password?","Votre entreprise":"Your business","Votre logiciel se crée à votre image.":"Your workspace is built around your brand.",
+"Logo de l'entreprise":"Company logo","Touchez pour ajouter votre logo (PNG, JPG)":"Tap to add your logo (PNG, JPG)",
+"Couleurs détectées dans votre logo":"Colors detected in your logo","Changer la couleur":"Change color","Nom de l'entreprise":"Company name",
+"Secteur":"Industry","Commerce / boutique":"Retail / shop","Supermarché / alimentation":"Supermarket / grocery","Téléphones / électronique":"Phones / electronics",
+"Quincaillerie / BTP":"Hardware / construction","Pharmacie / parapharmacie":"Pharmacy / health store","Restauration / bar":"Restaurant / bar","Cosmétique / mode":"Beauty / fashion","Autre":"Other","Sécurité / gardiennage":"Security / guarding","Nettoyage":"Cleaning","BTP / travaux":"Construction / roadworks","Services / RH":"Services / HR","Bon à savoir :":"Good to know:","votre espace démarre avec":"your workspace starts with","Stock & Ventes":"Inventory & Sales","(produits, caisse, équipe). L'application dédiée à votre secteur arrive bientôt et sera ajoutée à votre espace.":"(products, checkout, team). The app for your sector is coming soon and will be added to your workspace.","Parlez-nous de vos besoins sur WhatsApp":"Tell us what you need on WhatsApp","Voir la démo de votre secteur":"See the demo for your sector","·":"·",
+"Pays":"Country","Votre pays":"Your country","Devise":"Currency","Dollar":"US Dollar","Langue":"Language","Continuer":"Continue","Votre compte":"Your account",
+"Vous serez le propriétaire de l'espace.":"You will be the owner of this workspace.","Votre nom complet":"Your full name","E-mail":"Email",
+"Téléphone / WhatsApp":"Phone / WhatsApp","Mot de passe (8 caractères minimum)":"Password (at least 8 characters)",
+"Créer mon espace gratuit":"Create my free workspace","← Retour":"← Back","En créant un espace, vous acceptez les":"By creating a workspace, you accept the",
+"conditions":"terms","et la":"and the","politique de confidentialité":"privacy policy","Nouveau mot de passe":"New password",
+"Choisissez votre nouveau mot de passe.":"Choose your new password.","Enregistrer":"Save","Se déconnecter":"Sign out",
+"Connectez-vous à votre espace de travail.":"Sign in to your workspace.",
+"Indiquez le code de votre entreprise (donné par votre responsable).":"Enter your company code (given by your manager).",
+"Pour un identifiant avec code PIN, demandez un nouveau code à votre responsable.":"If you sign in with a username and PIN, ask your manager for a new PIN.",
+"Saisissez d'abord votre e-mail ci-dessus.":"Enter your email above first.",
+"Si un compte existe, un lien vous a été envoyé par e-mail.":"If an account exists, we’ve emailed you a link.",
+"Logo trop lourd (2 Mo maximum)":"Logo too large (2 MB max)","Changer le logo":"Change logo","Indiquez le nom de l'entreprise":"Enter your company name",
+"Création de votre espace…":"Creating your workspace…","Mot de passe modifié":"Password updated",
+"Aucun espace actif pour ce compte. Contactez le support Ilano.":"No active workspace for this account. Contact Ilano support.",
+"Identifiant ou mot de passe incorrect":"Incorrect username or password",
+"Nom d'entreprise invalide":"Invalid company name","Votre nom est requis":"Your name is required","E-mail invalide":"Invalid email",
+"Le mot de passe doit contenir au moins 8 caractères":"Password must be at least 8 characters",
+"Un compte existe déjà avec cet e-mail. Connectez-vous.":"An account already exists with this email. Please sign in.",
+"Création de l'espace impossible":"We couldn’t create the workspace. Please try again.","Erreur":"Error",
+"Votre abonnement est arrivé à échéance":"Your subscription has expired",
+"Vos données sont conservées en sécurité. Renouvelez votre abonnement pour retrouver l'accès immédiatement.":"Your data is kept safe. Renew your subscription to get access back right away.",
+"Vos données sont conservées en sécurité. Contactez votre responsable.":"Your data is kept safe. Please contact your manager.",
+"Renouveler mon abonnement":"Renew my subscription","Votre espace est prêt ! Commencez par ajouter vos articles.":"Your workspace is ready! Start by adding your products.",
+"Merci ! Votre paiement est en cours de confirmation, l'accès s'active automatiquement.":"Thank you! Your payment is being confirmed — access activates automatically.",
+"Propriétaire":"Owner","Gérant":"Manager","Vendeur":"Seller","Employé":"Employee",
+"Tableau de bord":"Dashboard","Caisse":"Checkout","Articles":"Products","Entrées / sorties":"Stock in/out","Ventes":"Sales","Clients":"Customers",
+"Équipe":"Team","Abonnement":"Subscription","Mon espace":"My workspace","⏳ Essai gratuit :":"⏳ Free trial:","Choisir ma formule":"Choose my plan",
+"Annuler":"Cancel","Chargement…":"Loading…","Bienvenue":"Welcome",
+"Aucun logiciel actif sur cet espace. Contactez le support Ilano.":"No active app on this workspace. Contact Ilano support.",
+"+ Nouvelle vente":"+ New sale","Ventes du jour":"Today’s sales","Ventes du mois":"Sales this month","Bénéfice du mois":"Profit this month",
+"Valeur du stock":"Stock value","Première étape :":"First step:","ajoutez vos articles pour commencer à vendre.":"add your products to start selling.",
+"Ajouter mes articles":"Add my products","⚠️ Stock faible":"⚠️ Low stock","Aucune alerte. Tout va bien ✓":"No alerts. All good ✓",
+"🏆 Meilleures ventes du mois":"🏆 Best sellers this month","Pas encore de ventes ce mois-ci":"No sales yet this month","Dernières ventes":"Latest sales",
+"N°":"No.","Paiement":"Payment","Statut":"Status","Aucune vente pour le moment":"No sales yet",
+"Espèces":"Cash","Carte":"Card","Virement":"Bank transfer","Crédit":"Credit","Payée":"Paid","À crédit":"On credit","Annulée":"Cancelled",
+"🔍 Rechercher un article ou scanner un code":"🔍 Search a product or scan a barcode","Panier":"Cart","Remise":"Discount","Client (facultatif)":"Customer (optional)",
+"Client de passage":"Walk-in customer","Valider la vente":"Complete sale","Aucun article.":"No products.","Ajouter des articles":"Add products",
+"Stock maximum atteint":"Maximum stock reached","Touchez un article pour l'ajouter":"Tap a product to add it","Le panier est vide":"The cart is empty",
+"Merci pour votre achat !":"Thank you for your purchase!","Fermer":"Close","Imprimer":"Print",
+"Importer (Excel/CSV)":"Import (Excel/CSV)","+ Ajouter":"+ Add","🔍 Rechercher":"🔍 Search","Article":"Product","Catégorie":"Category",
+"Prix d'achat":"Cost price","Prix de vente":"Selling price","Modifier":"Edit",
+"Aucun article. Cliquez sur « + Ajouter » ou importez votre fichier Excel.":"No products yet. Click “+ Add” or import your Excel file.",
+"Nouvel article":"New product","Modifier article":"Edit product","Nom":"Name","Référence":"Reference","Code-barres":"Barcode","Unité":"Unit",
+"Stock initial":"Opening stock","Alerte si stock ≤":"Alert when stock ≤","Retirer cet article":"Remove this product","Article enregistré":"Product saved",
+"Retirer cet article de la liste ?":"Remove this product from the list?","Stock actuel :":"Current stock:","Opération":"Operation",
+"Entrée (réception, achat)":"Stock in (delivery, purchase)","Sortie (perte, casse, usage)":"Stock out (loss, damage, use)",
+"Inventaire (stock réel compté)":"Stock count (actual quantity)","Quantité":"Quantity","ex. Livraison fournisseur":"e.g. Supplier delivery",
+"Stock mis à jour":"Stock updated","Importer vos articles":"Import your products",
+"Fichier CSV (exporté depuis Excel : « Enregistrer sous » → CSV) avec les colonnes :":"CSV file (from Excel: “Save as” → CSV) with the columns:",
+"Entrées / sorties de stock":"Stock in / out","Par":"By","Entrée":"In","Sortie":"Out","Vente":"Sale","Inventaire":"Count","Annulation":"Cancellation",
+"Aucun mouvement":"No stock movements yet","Mes ventes":"My sales","Exporter (Excel)":"Export (Excel)","Client":"Customer","Passage":"Walk-in",
+"Encaisser":"Mark as paid","Aucune vente":"No sales","Annuler cette vente ? Le stock sera remis.":"Cancel this sale? The stock will be restored.",
+"Vente annulée":"Sale cancelled","Crédit encaissé":"Credit collected","Téléphone":"Phone","Aucun client enregistré":"No customers yet",
+"Nouveau client":"New customer","Client ajouté":"Customer added","+ Ajouter un membre":"+ Add a member",
+"🔗 Lien de connexion de votre équipe (à vos couleurs) :":"🔗 Your team’s sign-in link (in your colors):","Copier":"Copy","Code entreprise :":"Company code:",
+"Rôle":"Role","Connexion":"Sign-in","Identifiant :":"Username:","E-mail + mot de passe":"Email + password","Actif":"Active","Désactivé":"Disabled",
+"Nouveau PIN":"New PIN","Désactiver":"Disable","Réactiver":"Enable","Lien copié":"Link copied","Ajouter un membre":"Add a member","Nom complet":"Full name",
+"Poste":"Job title","Caissière":"Cashier","Mode de connexion":"Sign-in method","Identifiant + code PIN (sans e-mail)":"Username + PIN (no email)",
+"Identifiant":"Username","ex. awa":"e.g. awa","Code PIN (6 chiffres)":"PIN (6 digits)","Mot de passe provisoire (8 caractères min.)":"Temporary password (min. 8 characters)",
+"Nouveau code PIN":"New PIN","✓ Accès prêt":"✓ Access ready","Envoyez ces informations au membre :":"Send these details to your team member:","Copié":"Copied",
+"Envoyer par WhatsApp":"Send via WhatsApp","Mon abonnement":"My subscription","Formule actuelle :":"Current plan:","Essai gratuit":"Free trial",
+"· valable jusqu'au":"· valid until","Si vous renouvelez avant l'échéance, la durée s'ajoute à votre date de fin.":"If you renew before it ends, the extra time is added to your end date.",
+"Employés illimités":"Unlimited employees","/mois":"/month",
+"Les formules seront bientôt disponibles. Contactez le support Ilano.":"Plans will be available soon. Contact Ilano support.",
+"Prix en dollars US : le montant est converti automatiquement dans la devise de votre pays au moment du paiement. Paiement sécurisé par Chariow : Mobile Money (MTN, Moov, Orange, Wave, Airtel…) ou carte bancaire. Votre accès est activé automatiquement dès le paiement.":"Secure payment by Chariow: Mobile Money (MTN, Moov, Orange, Wave, Airtel…) or card. Your access is activated automatically as soon as you pay.",
+"Pays du numéro de paiement":"Country of the payment number","Numéro de téléphone (Mobile Money ou contact)":"Phone number (Mobile Money or contact)",
+"sans l'indicatif":"without country code","Payer maintenant":"Pay now","Paiement impossible":"Payment failed","Identité de l'entreprise":"Company identity",
+"Couleur principale":"Main color","Adresse":"Address","Statut :":"Status:","Suspendu":"Suspended","Résilié":"Cancelled","Logiciels :":"Apps:",
+"Contacter le support":"Contact support","Taille de votre structure":"Size of your organization","1 à 10 personnes":"1 to 10 people","11 à 50 personnes":"11 to 50 people","51 à 500 personnes":"51 to 500 people","Plus de 500 personnes":"More than 500 people",
+"Commerce":"Retail","Services":"Services","Autres":"Other","Quincaillerie / matériaux":"Hardware / building supplies","Cosmétique / mode (boutique)":"Beauty / fashion (shop)","Hôtellerie / résidence":"Hotel / guesthouse","École privée / formation":"Private school / training","Clinique / centre de santé":"Clinic / health centre","Agence immobilière":"Real estate agency","Transport / logistique":"Transport / logistics","Salon de beauté / coiffure":"Beauty salon / hairdresser",
+"le socle Ilano":"the Ilano core","(clients, agenda, devis et factures, dépenses, équipe). Le logiciel complet de votre secteur arrive bientôt et sera ajouté à votre espace.":"(customers, calendar, quotes & invoices, expenses, team). The full software for your sector is coming soon and will be added to your workspace.",
+"Invitation envoyée par e-mail ✓":"Invitation sent by email ✓","Démarrage":"Starter","PME":"SME","Croissance":"Growth","Entreprise":"Enterprise","Collaborateur":"Team member","Enregistré ✓":"Saved ✓","⬇ Installer l'application":"⬇ Install the app"
+};
+const PAYS_EN={"Bénin":"Benin","Mali":"Mali","Togo":"Togo","Côte d'Ivoire":"Côte d’Ivoire","Sénégal":"Senegal","Guinée":"Guinea","Cameroun":"Cameroon","Gabon":"Gabon","Congo":"Congo","RD Congo":"DR Congo","France":"France","États-Unis":"United States","Burkina Faso":"Burkina Faso","Niger":"Niger"};
+const I18P=[
+ [/^Bienvenue chez (.+)$/,(m,a)=>'Welcome to '+a],[/^Bonjour (.+) 👋$/,(m,a)=>'Hello '+a+' 👋'],
+ [/^(\d+) jours? restants?$/,(m,n)=>n+(n==='1'?' day left':' days left')],[/^(\d+) vente\(s\)$/,(m,n)=>n+(n==='1'?' sale':' sales')],
+ [/^(\d+) article\(s\)$/,(m,n)=>n+(n==='1'?' product':' products')],[/^(-?[\d.,]+) restant\(s\)$/,(m,n)=>n+' left'],
+ [/^Crédits clients : (.+)$/,(m,a)=>'Customer credit: '+a],[/^Stock : (.+)$/,(m,a)=>'Stock: '+a.replace(/pièces?/,'pcs')],
+ [/^Vente (.+) enregistrée ✓$/,(m,a)=>'Sale '+a+' recorded ✓'],[/^Reçu (.+)$/,(m,a)=>'Receipt '+a],
+ [/^(\d+) article\(s\) importé\(s\)$/,(m,n)=>n+' product(s) imported'],[/^Jusqu'à (\d+) employés$/,(m,n)=>'Up to '+n+' employees'],
+ [/^(\d+) mois — (.+)$/,(m,n,r)=>n+(n==='1'?' month — ':' months — ')+r],[/^Paiement — (.+) (\d+) mois$/,(m,f,n)=>'Payment — '+f+', '+n+(n==='1'?' month':' months')],
+ [/^(.+) \(\+(\d+)\)$/,(m,p,c)=>PAYS_EN[p]?PAYS_EN[p]+' (+'+c+')':undefined],[/^(-?[\d.,]+) pièces?$/,(m,n)=>n+' pcs']
+];
+Object.assign(I18N,window.RH_I18N||{});I18P.push(...(window.RH_I18P||[]));
+function tr(s){
+  if(LANG!=='en'||s==null)return s;const t=String(s).trim();if(!t)return s;
+  let r=I18N[t];
+  if(r===undefined)for(const[re,f]of I18P){const m=t.match(re);if(m){r=f(...m);if(r!==undefined)break}}
+  return r===undefined?s:String(s).replace(t,r);
+}
+const ATTRS=['placeholder','title','aria-label','label'];
+function trArbre(n){
+  if(LANG!=='en'||!n)return;
+  if(n.nodeType===3){const p=n.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1)return;
+  for(const a of ATTRS){if(n.hasAttribute&&n.hasAttribute(a)){const v=tr(n.getAttribute(a));if(v!==n.getAttribute(a))n.setAttribute(a,v)}}
+  if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName))return;
+  for(const c of n.childNodes)trArbre(c);
+}
+function appliquerLangue(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('.lang-sw a').forEach(a=>a.classList.toggle('on',a.dataset.l===LANG));
+  trArbre(document.body);
+}
+new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData')trArbre(m.target);else m.addedNodes.forEach(trArbre)}})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});
+{const oc=window.confirm.bind(window);window.confirm=m=>oc(tr(m))}
+
+let VUE = 'accueil';
+
+/* ============ Couleurs de marque ============ */
+function hexRgb(h){const n=parseInt(h.slice(1),16);return[n>>16,(n>>8)&255,n&255]}
+function rgbHex(r,g,b){return'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function lum([r,g,b]){return(0.299*r+0.587*g+0.114*b)/255}
+function melange(h,blanc){const[r,g,b]=hexRgb(h);return rgbHex(r+(255-r)*blanc,g+(255-g)*blanc,b+(255-b)*blanc)}
+function lisible(h){let c=hexRgb(h);while(lum(c)>0.55){c=c.map(v=>v*0.88)}return rgbHex(...c)}
+function appliquerMarque(e){
+  const p=lisible(e.couleur_principale||'#0E7A50');
+  document.documentElement.style.setProperty('--p',p);
+  document.documentElement.style.setProperty('--p2',e.couleur_secondaire||melange(p,.9));
+  document.querySelector('meta[name=theme-color]').content=p;
+  document.title=(e.nom||'Ilano')+' — Ilano';
+  if(e.logo_url){document.querySelector('link[rel=icon]').href=e.logo_url}
+}
+// Extraction automatique de la couleur dominante d'un logo
+function couleurDuLogo(img){
+  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+  x.drawImage(img,0,0,64,64);const d=x.getImageData(0,0,64,64).data;const seaux={};
+  for(let i=0;i<d.length;i+=4){
+    const[r,g,b,a]=[d[i],d[i+1],d[i+2],d[i+3]];if(a<125)continue;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx>235&&mn>215)continue; if(mx<30)continue; const sat=mx?(mx-mn)/mx:0; if(sat<0.18)continue;
+    const k=[r>>4,g>>4,b>>4].join();(seaux[k]=seaux[k]||{n:0,r:0,g:0,b:0,s:0});
+    const s=seaux[k];s.n++;s.r+=r;s.g+=g;s.b+=b;s.s+=sat;
+  }
+  const best=Object.values(seaux).sort((a,b)=>(b.n*(.6+b.s/b.n))-(a.n*(.6+a.s/a.n)))[0];
+  if(!best)return'#1f2a44';
+  return lisible(rgbHex(best.r/best.n,best.g/best.n,best.b/best.n));
+}
+
+/* ============ Format ============ */
+const fmt=v=>{const dev=CTX?.espace?.devise||'XOF';return new Intl.NumberFormat(LOC(),{style:'currency',currency:dev,maximumFractionDigits:dev==='XOF'?0:2}).format(v||0)};
+const dt=v=>new Date(v).toLocaleString(LOC(),{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+function erreurMsg(e){const m=e?.message||String(e);if(/Invalid login/i.test(m))return'Identifiant ou mot de passe incorrect';return m}
+
+/* ============ Accueil / Auth ============ */
+function montrerAuth(){
+  $('#v-app').classList.add('cache');$('#v-auth').classList.remove('cache');
+  const slug=params.get('e');
+  if(slug){ // page de connexion aux couleurs de l'entreprise
+    $('#c-code').value=slug;
+    sb.rpc('marque_espace',{p_slug:slug}).then(({data})=>{ if(!data)return; appliquerMarque(data);
+      $('#auth-marque').innerHTML=`${data.logo_url?`<img src="${esc(data.logo_url)}" alt="">`:''}<span>${esc(data.nom)}</span>`;
+      $('#auth-badge').classList.add('cache');$('#auth-titre').textContent='Bienvenue chez '+data.nom;$('#auth-texte').textContent='Connectez-vous à votre espace de travail.';
+      $('#o-ins').classList.add('cache');
+    });
+  }
+  if(params.get('inscription')!==null) ongletIns();
+}
+function ongletCnx(){$('#o-cnx').classList.add('on');$('#o-ins').classList.remove('on');$('#f-cnx').classList.remove('cache');$('#f-ins').classList.add('cache')}
+function ongletIns(){$('#o-ins').classList.add('on');$('#o-cnx').classList.remove('on');$('#f-ins').classList.remove('cache');$('#f-cnx').classList.add('cache')}
+$('#o-cnx').onclick=ongletCnx;$('#o-ins').onclick=ongletIns;
+$('#c-id').addEventListener('input',e=>{$('#c-code-zone').classList.toggle('cache',e.target.value.includes('@')||!e.target.value||!!params.get('e'))});
+
+$('#f-cnx').onsubmit=async ev=>{
+  ev.preventDefault();$('#c-err').textContent='';const btn=$('#c-btn');btn.disabled=true;
+  let id=$('#c-id').value.trim().toLowerCase();
+  if(!id.includes('@')){const code=$('#c-code').value.trim().toLowerCase();
+    if(!code){$('#c-code-zone').classList.remove('cache');$('#c-err').textContent='Indiquez le code de votre entreprise (donné par votre responsable).';btn.disabled=false;return}
+    id=`${id}@${code}.membres.sackoconcept.com`}
+  const{error}=await sb.auth.signInWithPassword({email:id,password:$('#c-pass').value});
+  btn.disabled=false;if(error){$('#c-err').textContent=erreurMsg(error);return}
+  demarrer();
+};
+$('#c-oubli').onclick=async()=>{
+  const id=$('#c-id').value.trim();
+  if(!id.includes('@')){$('#c-err').textContent=id?'Pour un identifiant avec code PIN, demandez un nouveau code à votre responsable.':'Saisissez d\'abord votre e-mail ci-dessus.';return}
+  let error=null;try{const r=await fetch(SB_URL+'/functions/v1/notifier',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({action:'reset',email:id,langue:LANG,retour:location.origin+location.pathname})});if(!r.ok)throw new Error()}
+  catch{({error}=await sb.auth.resetPasswordForEmail(id,{redirectTo:location.origin+location.pathname}))}
+  $('#c-err').innerHTML=error?esc(erreurMsg(error)):'<span class="ok">'+esc(tr('Si un compte existe, un lien vous a été envoyé par e-mail.'))+'</span>';
+};
+
+// Inscription — logo et couleurs
+let LOGO_DATA=null,COUL1='#1f8a5b';
+$('#logo-zone').onclick=()=>$('#logo-f').click();
+$('#logo-f').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>2e6){toast('Logo trop lourd (2 Mo maximum)');return}
+  const rd=new FileReader();rd.onload=()=>{
+    const img=new Image();img.onload=()=>{
+      // redimensionner à 512 px max
+      const k=Math.min(1,512/Math.max(img.width,img.height));const c=document.createElement('canvas');
+      c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      LOGO_DATA=c.toDataURL(f.type==='image/jpeg'?'image/jpeg':'image/png',.9);
+      COUL1=couleurDuLogo(img);majCouleurs();
+      $('#logo-ap').src=LOGO_DATA;$('#logo-ap').classList.remove('cache');$('#logo-txt').textContent='Changer le logo';
+      $('#couleurs-ap').classList.remove('cache');
+    };img.src=rd.result};rd.readAsDataURL(f);
+};
+function majCouleurs(){$('#pa1').style.background=COUL1;$('#pa2').style.background=melange(COUL1,.9);$('#coul-man').value=COUL1;appliquerMarque({couleur_principale:COUL1,couleur_secondaire:melange(COUL1,.9)})}
+$('#coul-man').oninput=e=>{COUL1=lisible(e.target.value);majCouleurs()};
+function majSecteur(){const o=$('#i-sect').selectedOptions[0];const autre=!!o?.dataset.autre;$('#sect-info').classList.toggle('cache',!autre);
+  $('#sect-wa').href='https://wa.me/15054642331?text='+encodeURIComponent(L('Bonjour Ilano, mon entreprise est dans le secteur : ','Hello Ilano, my business is in: ')+o.textContent+L('. J\'aimerais une application adaptée.','. I would like an app for my sector.'))}
+$('#i-sect').onchange=majSecteur;
+const _majS=majSecteur;majSecteur=function(){_majS();const o=$('#i-sect').selectedOptions[0];const d=(o?.dataset.demo||'').split('|');$('#sect-demo-z').classList.toggle('cache',!o?.dataset.demo);if(o?.dataset.demo)$('#sect-demo').href=LANG==='en'?d[1]:d[0];$('#sect-rh').classList.toggle('cache',o?.dataset.logiciel!=='rhpro'&&params.get('logiciel')!=='rhpro')};$('#i-sect').onchange=majSecteur;
+$('#ins-suiv').onclick=()=>{if($('#i-ent').value.trim().length<2){toast("Indiquez le nom de l'entreprise");return}
+  $('#ins-1').classList.add('cache');$('#ins-2').classList.remove('cache');document.querySelectorAll('.etapes i')[1].classList.add('on')};
+$('#ins-prec').onclick=()=>{$('#ins-2').classList.add('cache');$('#ins-1').classList.remove('cache');document.querySelectorAll('.etapes i')[1].classList.remove('on')};
+
+/* ============ Mots de passe : afficher, force, confirmation ============ */
+document.querySelectorAll('.mdp .voir').forEach(b=>b.onclick=()=>{const i=document.getElementById(b.dataset.cible);const v=i.type==='password';i.type=v?'text':'password';b.textContent=tr(v?'Masquer':'Afficher')});
+$('#i-pass').addEventListener('input',()=>{const v=$('#i-pass').value;let n=0;if(v.length>=8)n++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))n++;if(/\d/.test(v))n++;if(/[^A-Za-z0-9]/.test(v)||v.length>=12)n++;if(!v)n=0;
+  document.querySelector('.force').dataset.n=n;$('#i-force').textContent=v?tr(['Trop court','Faible','Moyen','Bon','Excellent'][n]):''});
+$('#f-ins').onsubmit=async ev=>{
+  ev.preventDefault();$('#i-err').textContent='';if($('#i-pass').value!==$('#i-pass2').value){$('#i-err').textContent=tr('Les deux mots de passe ne sont pas identiques.');$('#i-pass2').focus();return}const btn=$('#i-btn');btn.disabled=true;btn.textContent='Création de votre espace…';
+  const corps={entreprise:$('#i-ent').value,nom:$('#i-nom').value,email:$('#i-email').value,password:$('#i-pass').value,
+    telephone:$('#i-tel').value,secteur:$('#i-sect').value,pays:$('#i-pays').value,devise:$('#i-dev').value,langue:$('#i-lang').value,
+    couleur_principale:COUL1,couleur_secondaire:melange(COUL1,.9),logo:LOGO_DATA,logiciel:rhLogicielInscription(),modele:coModeleInscription(),effectif:$('#i-taille').value,site_web:$('#i-piege').value};
+  try{
+    const r=await fetch(SB_URL+'/functions/v1/inscription',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(corps)});
+    const j=await r.json();if(!r.ok||j.erreur)throw new Error(j.erreur||'Erreur');
+    const{error}=await sb.auth.signInWithPassword({email:corps.email.trim().toLowerCase(),password:corps.password});
+    if(error)throw error;demarrer(true);
+  }catch(e){$('#i-err').textContent=erreurMsg(e)}
+  btn.disabled=false;btn.textContent='Créer mon espace gratuit';
+};
+$('#f-reset').onsubmit=async ev=>{ev.preventDefault();if($('#r-pass').value!==$('#r-pass2').value){$('#r-err').textContent=tr('Les deux mots de passe ne sont pas identiques.');return}const{error}=await sb.auth.updateUser({password:$('#r-pass').value});
+  if(error){$('#r-err').textContent=erreurMsg(error);return}toast('Mot de passe modifié');history.replaceState(null,'',location.pathname);demarrer()};
+
+/* ============ Démarrage de l'espace ============ */
+let ESPACES=[];
+async function demarrer(nouveau){
+  if(typeof coDetecterDemo==='function')await coDetecterDemo();
+  const{data,error}=await sb.rpc('mes_espaces');
+  if(error||!data?.length){await sb.auth.signOut();montrerAuth();$('#c-err').textContent=error?erreurMsg(error):'Aucun espace actif pour ce compte. Contactez le support Ilano.';return}
+  const choisi=data.find(x=>x.espace.id===localStorageGet('espace'))||data[0];
+  CTX=choisi;localStorageSet('espace',CTX.espace.id);ESPACES=data;
+  const se=$('#m-esp');se.classList.toggle('cache',data.length<2);se.innerHTML=data.map(x=>`<option value="${x.espace.id}" ${x.espace.id===CTX.espace.id?'selected':''}>${esc(x.espace.nom)}</option>`).join('');se.onchange=()=>{localStorageSet('espace',se.value);demarrer()};
+  if(CTX.espace.langue==='en'||CTX.espace.langue==='fr')LANG=CTX.espace.langue;appliquerLangue();
+  appliquerMarque(CTX.espace);
+  // Ecran d'ouverture au logo du client
+  const sp=$('#splash');$('#sp-nom').textContent=CTX.espace.nom;
+  if(CTX.espace.logo_url){$('#sp-logo').src=CTX.espace.logo_url;$('#sp-logo').classList.remove('cache')}else $('#sp-logo').classList.add('cache');
+  sp.classList.remove('cache');sp.style.opacity=1;
+  $('#v-auth').classList.add('cache');$('#v-app').classList.remove('cache');
+  $('#m-logo').src=CTX.espace.logo_url||"ilano-icone.svg";$('#m-nom').textContent=CTX.espace.nom;
+  $('#moi-nom').textContent=CTX.membre.nom_complet;$('#moi-role').textContent=ROLES[CTX.membre.role];
+  construireMenu();coCompterNotifs();coCompterSupport();
+  if(['suspendu','resilie'].includes(CTX.espace.statut)){
+    const msg=encodeURIComponent(L('Bonjour Ilano, je souhaite renouveler mon abonnement pour ','Hello Ilano, I would like to renew my subscription for ')+CTX.espace.nom+' (code: '+CTX.espace.slug+')');
+    $('#nav').innerHTML='';$('#nav-mob').innerHTML='';
+    C().innerHTML=`<div class="carte" style="max-width:520px;margin:40px auto;text-align:center">
+      ${CTX.espace.logo_url?`<img src="${esc(CTX.espace.logo_url)}" style="max-height:70px">`:''}
+      <h2>Votre abonnement est arrivé à échéance</h2>
+      <p style="color:var(--mut)">Vos données sont conservées en sécurité. ${estGerant()?'Renouvelez votre abonnement pour retrouver l\'accès immédiatement.':'Contactez votre responsable.'}</p>
+      ${estGerant()?`<button class="btn" id="renouv">Renouveler mon abonnement</button>`:''}</div>`;
+    if(estGerant())$('#renouv').onclick=()=>vAbonnement();
+    setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.classList.add('cache'),500)},900);return;
+  }
+  aller(vueDepart());
+  setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.classList.add('cache'),500)},1300);
+  if(nouveau)setTimeout(()=>toast(coPrincipal()?L('Votre espace est prêt ! Suivez les 3 premières étapes.','Your workspace is ready! Follow the first 3 steps.'):CTX.logiciels.includes('stockpro')?'Votre espace est prêt ! Commencez par ajouter vos articles.':'Votre espace est prêt ! Commencez par ajouter vos employés.'),1600);
+  if(params.get('paye'))setTimeout(()=>{toast('Merci ! Votre paiement est en cours de confirmation, l\'accès s\'active automatiquement.');history.replaceState(null,'',location.pathname)},1600);
+}
+function localStorageGet(k){try{return localStorage.getItem('sc_'+k)}catch{return null}}
+function localStorageSet(k,v){try{localStorage.setItem('sc_'+k,v)}catch{}}
+const ROLES={proprietaire:'Propriétaire',gerant:'Gérant',vendeur:'Vendeur',employe:'Employé'};
+const estGerant=()=>['proprietaire','gerant'].includes(CTX?.membre?.role);
+$('#deco').onclick=async()=>{if(window.ILANO_DEMO&&typeof coQuitterDemo==='function')return coQuitterDemo(CTX?.espace?.modele);await sb.auth.signOut();location.href=location.pathname+(params.get('e')?'?e='+params.get('e'):'')};
+
+/* ============ Menu ============ */
+const IC={
+ accueil:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+ caisse:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h4M7 17h4M15 13h2M15 17h2"/>',
+ articles:'<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>',
+ mouvements:'<path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4"/>',
+ ventes:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+ clients:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 100-6M22 21c0-3-2-5-4-5.5"/>',
+ equipe:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ abonnement:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+ reglages:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+function pages(){
+  const a=CTX.logiciels.includes('stockpro');const g=estGerant();
+  const r=CTX.logiciels.includes('rhpro');const emp=CTX.membre.role==='employe'&&r;
+  const coP=coPrincipal(),co=coActif()&&coMod('clients');
+  return [...(coP?coPages(g):[]),g&&!coP&&(a||!r)&&['accueil','Tableau de bord'],a&&!emp&&['caisse','Caisse'],a&&g&&['articles','Articles'],a&&g&&['mouvements','Entrées / sorties'],
+    a&&!emp&&['ventes','Ventes'],a&&!emp&&!co&&['clients','Clients'],...(r?rhPages(g):[]),...(!coP?coPages(g):[]),g&&!window.ILANO_DEMO&&['equipe','Équipe'],g&&!window.ILANO_DEMO&&['abonnement','Abonnement'],g&&!window.ILANO_DEMO&&['reglages','Mon espace'],...coPagesFin(g)].filter(Boolean).map(([k,t])=>[k,coTitreMenu(k,t)]);
+}
+function construireMenu(){
+  $('#nav').innerHTML=pages().map(([k,t])=>[k,tr(t)]).map(([k,t])=>`<button data-v="${k}">${svg(k)}${t}</button>`).join('');
+  const MOB=['co_accueil','co_agenda','co_clients','co_factures','co_mes','co_ressources','accueil','caisse','articles','ventes','equipe','rh_accueil','rh_employes','rh_conges','rh_pointage','rh_moi','rh_mes_conges','rh_mes_docs','rh_signaler'];
+  const SM=(CTX&&typeof coS==='function'&&coS().mob)||null;
+  const tout=pages(),mob=SM?SM.map(k=>tout.find(p=>p[0]===k)).filter(Boolean).concat(tout.filter(([k])=>MOB.includes(k)&&!SM.includes(k))):tout.filter(([k])=>MOB.includes(k)),plus=tout.length>5;
+  $('#nav-mob').innerHTML=mob.map(([k,t])=>[k,tr(t)]).slice(0,plus?4:5).map(([k,t])=>`<button data-v="${k}">${svg(k)}${RH_COURT[k]?tr(RH_COURT[k]):t.split(' ')[0]}</button>`).join('')+(plus?`<button id="mob-plus">${svg('plus')}${tr('Plus')}</button>`:'');
+  if(plus)$('#mob-plus').onclick=menuPlus;
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>aller(b.dataset.v));
+}
+function aller(v){VUE=v;document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);
+  ({accueil:vAccueil,caisse:vCaisse,articles:vArticles,mouvements:vMouvements,ventes:vVentes,clients:vClients,equipe:vEquipe,abonnement:vAbonnement,reglages:vReglages}[v]||(window.RH_VUES||{})[v]||vAccueil)()}
+function entete(titre,btn=''){
+  const e=CTX.espace;let bandeau='';
+  if(e.statut==='essai'&&estGerant()){const j=Math.max(0,Math.ceil((new Date(e.essai_fin)-Date.now())/864e5));
+    bandeau=`<div class="essai">⏳ Essai gratuit : <b>${j} jour${j>1?'s':''} restant${j>1?'s':''}</b>. <a href="#" onclick="aller('abonnement');return false">Choisir ma formule</a></div>`}
+  return (window.ILANO_DEMO&&typeof coBandeauDemo==='function'?coBandeauDemo():bandeau+bandeauxLicence()+coBandeaux())+`<div class="entete"><h1>${titre}</h1><div>${btn}${coOutils()}</div></div>`;
+}
+const C=()=>$('#contenu');
+function modale(html,onOk){
+  $('#modale-zone').innerHTML=`<div class="voile"><form class="modale">${html}<div class="err" id="m-err"></div><div class="actions"><button type="button" class="btn sec" id="m-ann">Annuler</button><button class="btn" id="m-ok">Enregistrer</button></div></form></div>`;
+  const f=$('#modale-zone form');$('#m-ann').onclick=fermer;$('.voile').onclick=e=>{if(e.target.classList.contains('voile'))fermer()};
+  f.onsubmit=async ev=>{ev.preventDefault();$('#m-ok').disabled=true;try{await onOk(f);fermer()}catch(e){$('#m-err').textContent=erreurMsg(e);$('#m-ok').disabled=false}};
+}
+function fermer(){$('#modale-zone').innerHTML=''}
+const E=()=>CTX.espace.id;
+const verif=({data,error})=>{if(error)throw error;return data};
+
+/* ============ Tableau de bord ============ */
+async function vAccueil(){
+  C().innerHTML=entete('Bonjour '+esc(CTX.membre.nom_complet.split(' ')[0])+' 👋')+'<div class="vide">Chargement…</div>';
+  if(!CTX.logiciels.includes('stockpro')&&CTX.logiciels.includes('rhpro'))return rhAccueil();
+  if(!CTX.logiciels.includes('stockpro')){C().innerHTML=entete('Bienvenue')+'<div class="carte">Aucun logiciel actif sur cet espace. Contactez le support Ilano.</div>';return}
+  const r=verif(await sb.rpc('sp_resume',{p_espace:E()}));
+  const{data:dern}=await sb.from('sp_ventes').select('numero,total,statut,created_at,mode_paiement').eq('espace_id',E()).order('created_at',{ascending:false}).limit(6);
+  C().innerHTML=entete('Bonjour '+esc(CTX.membre.nom_complet.split(' ')[0])+' 👋','<button class="btn" onclick="aller(\'caisse\')">+ Nouvelle vente</button>')+`
+  <div class="kpis">
+    <div class="kpi p"><small>Ventes du jour</small><div>${fmt(r.ventes_jour)}</div><small>${r.nb_ventes_jour} vente(s)</small></div>
+    <div class="kpi"><small>Ventes du mois</small><div>${fmt(r.ventes_mois)}</div></div>
+    <div class="kpi"><small>Bénéfice du mois</small><div>${fmt(r.marge_mois)}</div></div>
+    <div class="kpi"><small>Valeur du stock</small><div>${fmt(r.valeur_stock)}</div><small>${r.nb_articles} article(s)</small></div>
+  </div>
+  ${r.nb_articles===0?`<div class="carte" style="margin-bottom:14px"><b>Première étape :</b> ajoutez vos articles pour commencer à vendre. <button class="btn pt" style="margin-left:8px" onclick="aller('articles')">Ajouter mes articles</button></div>`:''}
+  <div class="deux">
+    <div class="carte"><h3 style="margin-top:0">⚠️ Stock faible</h3>${r.alertes.length?`<table>${r.alertes.map(a=>`<tr><td>${esc(a.nom)}</td><td><span class="tag ${a.quantite<=0?'rouge':'orange'}">${a.quantite} restant(s)</span></td></tr>`).join('')}</table>`:'<div class="vide">Aucune alerte. Tout va bien ✓</div>'}</div>
+    <div class="carte"><h3 style="margin-top:0">🏆 Meilleures ventes du mois</h3>${r.top.length?`<table>${r.top.map(t=>`<tr><td>${esc(t.libelle)}</td><td>${t.qte}</td><td style="text-align:right"><b>${fmt(t.ca)}</b></td></tr>`).join('')}</table>`:'<div class="vide">Pas encore de ventes ce mois-ci</div>'}</div>
+  </div>
+  <div class="carte" style="margin-top:14px"><h3 style="margin-top:0">Dernières ventes ${r.credits>0?`<span class="tag orange" style="margin-left:6px">Crédits clients : ${fmt(r.credits)}</span>`:''}</h3>
+    ${dern?.length?`<div class="tab-scroll"><table><tr><th>N°</th><th>Date</th><th>Paiement</th><th>Statut</th><th style="text-align:right">Total</th></tr>${dern.map(v=>`<tr><td>${v.numero}</td><td>${dt(v.created_at)}</td><td>${MODES[v.mode_paiement]}</td><td>${tagStatut(v.statut)}</td><td style="text-align:right"><b>${fmt(v.total)}</b></td></tr>`).join('')}</table></div>`:'<div class="vide">Aucune vente pour le moment</div>'}
+  </div>`;
+}
+const MODES={especes:'Espèces',mobile_money:'Mobile Money',carte:'Carte',virement:'Virement',credit:'Crédit'};
+const tagStatut=s=>s==='payee'?'<span class="tag">Payée</span>':s==='credit'?'<span class="tag orange">À crédit</span>':'<span class="tag gris">Annulée</span>';
+
+/* ============ Caisse ============ */
+let PANIER=[],ARTS=[];
+async function vCaisse(){
+  ARTS=verif(await sb.from('sp_articles').select('*').eq('espace_id',E()).eq('actif',true).order('nom'));
+  const clients=verif(await sb.from('sp_clients').select('id,nom').eq('espace_id',E()).order('nom'));
+  C().innerHTML=entete('Caisse')+`<div class="caisse">
+    <div><input class="recherche" id="k-rech" placeholder="🔍 Rechercher un article ou scanner un code" style="margin-bottom:12px;max-width:none">
+      <div class="produits" id="k-prods"></div></div>
+    <div class="carte panier"><h3 style="margin-top:0">Panier</h3><div id="k-lignes"></div>
+      <label>Remise</label><input id="k-rem" type="number" min="0" value="0">
+      <label>Client (facultatif)</label><select id="k-cli"><option value="">Client de passage</option>${clients.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</select>
+      <label>Paiement</label><select id="k-mode">${Object.entries(MODES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+      <div class="total"><span>Total</span><span id="k-tot">${fmt(0)}</span></div>
+      <button class="btn" style="width:100%" id="k-ok">Valider la vente</button><div class="err" id="k-err"></div></div></div>`;
+  const dessiner=()=>{const q=$('#k-rech').value.toLowerCase();
+    $('#k-prods').innerHTML=ARTS.filter(a=>!q||a.nom.toLowerCase().includes(q)||(a.reference||'').toLowerCase().includes(q)||a.code_barre===q).map(a=>
+      `<button class="prod ${a.quantite<=0?'epuise':''}" data-id="${a.id}"><b>${esc(a.nom)}</b><span>${fmt(a.prix_vente)}</span><small>Stock : ${a.quantite} ${esc(a.unite)}</small></button>`).join('')||'<div class="vide">Aucun article. '+(estGerant()?'<a href="#" onclick="aller(\'articles\');return false">Ajouter des articles</a>':'')+'</div>';
+    document.querySelectorAll('.prod').forEach(b=>b.onclick=()=>ajouterPanier(b.dataset.id));};
+  $('#k-rech').oninput=dessiner;
+  $('#k-rech').onkeydown=e=>{if(e.key==='Enter'){const a=ARTS.find(x=>x.code_barre&&x.code_barre===e.target.value.trim());if(a){ajouterPanier(a.id);e.target.value='';dessiner()}}};
+  $('#k-rem').oninput=dessinerPanier;$('#k-ok').onclick=validerVente;dessiner();dessinerPanier();
+}
+function ajouterPanier(id){const a=ARTS.find(x=>x.id===id);if(!a||a.quantite<=0)return;const l=PANIER.find(x=>x.id===id);
+  if(l){if(l.q<a.quantite)l.q++;else toast('Stock maximum atteint')}else PANIER.push({id,q:1});dessinerPanier()}
+function dessinerPanier(){
+  let tot=0;$('#k-lignes').innerHTML=PANIER.map(l=>{const a=ARTS.find(x=>x.id===l.id);tot+=a.prix_vente*l.q;
+    return`<div class="ligne"><div><b style="font-size:14px">${esc(a.nom)}</b><br><small>${fmt(a.prix_vente)}</small></div><div class="qte"><button data-m="${l.id}">−</button>${l.q}<button data-p="${l.id}">+</button></div></div>`}).join('')||'<div class="vide" style="padding:14px">Touchez un article pour l\'ajouter</div>';
+  $('#k-tot').textContent=fmt(Math.max(0,tot-(+$('#k-rem').value||0)));
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const l=PANIER.find(x=>x.id===b.dataset.m);l.q--;if(l.q<=0)PANIER=PANIER.filter(x=>x!==l);dessinerPanier()});
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>ajouterPanier(b.dataset.p));
+}
+async function validerVente(){
+  if(!PANIER.length){$('#k-err').textContent='Le panier est vide';return}
+  const btn=$('#k-ok');btn.disabled=true;$('#k-err').textContent='';
+  const{data,error}=await sb.rpc('sp_enregistrer_vente',{p_espace:E(),p_lignes:PANIER.map(l=>({article_id:l.id,quantite:l.q})),
+    p_mode:$('#k-mode').value,p_client:$('#k-cli').value||null,p_remise:+$('#k-rem').value||0});
+  btn.disabled=false;if(error){$('#k-err').textContent=erreurMsg(error);return}
+  const lignes=PANIER.map(l=>{const a=ARTS.find(x=>x.id===l.id);return{nom:a.nom,q:l.q,p:a.prix_vente}});
+  PANIER=[];toast('Vente '+data.numero+' enregistrée ✓');recu(data,lignes);vCaisse();
+}
+function recu(v,lignes){
+  const e=CTX.espace;
+  $('#modale-zone').innerHTML=`<div class="voile"><div class="modale" id="recu" style="max-width:360px">
+   <div style="text-align:center">${e.logo_url?`<img src="${esc(e.logo_url)}" style="max-height:60px">`:''}<h3>${esc(e.nom)}</h3><small>${e.telephone?esc(e.telephone)+'<br>':''}Reçu ${v.numero} — ${dt(new Date())}</small></div>
+   <table style="margin:12px 0">${lignes.map(l=>`<tr><td>${esc(l.nom)} × ${l.q}</td><td style="text-align:right">${fmt(l.p*l.q)}</td></tr>`).join('')}</table>
+   <div class="total"><span>Total</span><span>${fmt(v.total)}</span></div><p style="text-align:center;font-size:12px;color:var(--mut)">Merci pour votre achat !</p>
+   <div class="actions"><button class="btn sec" onclick="fermer()">Fermer</button><button class="btn" onclick="window.print()">Imprimer</button></div></div></div>`;
+}
+
+/* ============ Articles ============ */
+async function vArticles(){
+  const arts=verif(await sb.from('sp_articles').select('*, sp_categories(nom)').eq('espace_id',E()).eq('actif',true).order('nom'));
+  C().innerHTML=entete('Articles',`<button class="btn sec" id="a-imp">Importer (Excel/CSV)</button> <button class="btn" id="a-new">+ Ajouter</button>`)+`
+   <input class="recherche" id="a-rech" placeholder="🔍 Rechercher" style="margin-bottom:12px">
+   <div class="carte tab-scroll"><table id="a-tab"></table></div>`;
+  const dess=()=>{const q=$('#a-rech').value.toLowerCase();const l=arts.filter(a=>!q||a.nom.toLowerCase().includes(q)||(a.reference||'').toLowerCase().includes(q));
+    $('#a-tab').innerHTML=l.length?`<tr><th>Article</th><th>Catégorie</th><th>Prix d'achat</th><th>Prix de vente</th><th>Stock</th><th></th></tr>`+l.map(a=>`<tr>
+      <td><b>${esc(a.nom)}</b>${a.reference?`<br><small style="color:var(--mut)">${esc(a.reference)}</small>`:''}</td><td>${esc(a.sp_categories?.nom||'—')}</td>
+      <td>${fmt(a.prix_achat)}</td><td><b>${fmt(a.prix_vente)}</b></td>
+      <td><span class="tag ${a.quantite<=0?'rouge':a.quantite<=a.seuil_alerte?'orange':''}">${a.quantite} ${esc(a.unite)}</span></td>
+      <td style="white-space:nowrap"><button class="btn pt sec" data-mv="${a.id}">Stock</button> <button class="btn pt lien" data-ed="${a.id}">Modifier</button></td></tr>`).join(''):'<tr><td class="vide">Aucun article. Cliquez sur « + Ajouter » ou importez votre fichier Excel.</td></tr>';
+    document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>formArticle(arts.find(a=>a.id===b.dataset.ed)));
+    document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>formMouvement(arts.find(a=>a.id===b.dataset.mv)));};
+  $('#a-rech').oninput=dess;$('#a-new').onclick=()=>formArticle();$('#a-imp').onclick=importer;dess();
+}
+async function formArticle(a={}){
+  const cats=verif(await sb.from('sp_categories').select('*').eq('espace_id',E()).order('nom'));
+  modale(`<h3>${a.id?'Modifier':'Nouvel'} article</h3>
+    <label>Nom</label><input name="nom" required value="${esc(a.nom)}">
+    <div class="grille2"><div><label>Référence</label><input name="reference" value="${esc(a.reference)}"></div>
+    <div><label>Code-barres</label><input name="code_barre" value="${esc(a.code_barre)}"></div>
+    <div><label>Catégorie</label><input name="cat" list="cats" value="${esc(cats.find(c=>c.id===a.categorie_id)?.nom||'')}"><datalist id="cats">${cats.map(c=>`<option value="${esc(c.nom)}">`).join('')}</datalist></div>
+    <div><label>Unité</label><input name="unite" value="${esc(a.unite||'pièce')}"></div>
+    <div><label>Prix d'achat</label><input name="prix_achat" type="number" min="0" step="any" value="${a.prix_achat??0}"></div>
+    <div><label>Prix de vente</label><input name="prix_vente" type="number" min="0" step="any" required value="${a.prix_vente??''}"></div>
+    ${a.id?'':'<div><label>Stock initial</label><input name="quantite" type="number" step="any" value="0"></div>'}
+    <div><label>Alerte si stock ≤</label><input name="seuil_alerte" type="number" min="0" step="any" value="${a.seuil_alerte??5}"></div></div>
+    ${a.id?'<button type="button" class="btn rouge pt" style="margin-top:14px" id="a-sup">Retirer cet article</button>':''}`,
+  async f=>{const v=Object.fromEntries(new FormData(f));let categorie_id=null;
+    if(v.cat.trim()){const ex=cats.find(c=>c.nom.toLowerCase()===v.cat.trim().toLowerCase());
+      categorie_id=ex?ex.id:verif(await sb.from('sp_categories').insert({espace_id:E(),nom:v.cat.trim()}).select().single()).id}
+    const row={nom:v.nom.trim(),reference:v.reference||null,code_barre:v.code_barre||null,unite:v.unite||'pièce',categorie_id,
+      prix_achat:+v.prix_achat||0,prix_vente:+v.prix_vente||0,seuil_alerte:+v.seuil_alerte||0};
+    if(a.id)verif(await sb.from('sp_articles').update(row).eq('id',a.id));
+    else{const n=verif(await sb.from('sp_articles').insert({...row,espace_id:E(),quantite:0}).select().single());
+      if(+v.quantite)verif(await sb.rpc('sp_mouvement_stock',{p_article:n.id,p_type:'entree',p_quantite:+v.quantite,p_note:'Stock initial'}))}
+    toast('Article enregistré');vArticles()});
+  if(a.id)$('#a-sup').onclick=async()=>{if(!confirm('Retirer cet article de la liste ?'))return;verif(await sb.from('sp_articles').update({actif:false}).eq('id',a.id));fermer();vArticles()};
+}
+function formMouvement(a){
+  modale(`<h3>Stock : ${esc(a.nom)}</h3><p style="color:var(--mut);margin:4px 0">Stock actuel : <b>${a.quantite} ${esc(a.unite)}</b></p>
+   <label>Opération</label><select name="type"><option value="entree">Entrée (réception, achat)</option><option value="sortie">Sortie (perte, casse, usage)</option><option value="ajustement">Inventaire (stock réel compté)</option></select>
+   <label>Quantité</label><input name="q" type="number" step="any" min="0" required>
+   <label>Note</label><input name="note" placeholder="ex. Livraison fournisseur">`,
+  async f=>{const v=Object.fromEntries(new FormData(f));verif(await sb.rpc('sp_mouvement_stock',{p_article:a.id,p_type:v.type,p_quantite:+v.q,p_note:v.note||null}));toast('Stock mis à jour');aller(VUE)});
+}
+function importer(){
+  modale(`<h3>Importer vos articles</h3><p style="color:var(--mut);font-size:14px">Fichier CSV (exporté depuis Excel : « Enregistrer sous » → CSV) avec les colonnes :<br><b>nom ; prix_achat ; prix_vente ; quantite ; categorie ; reference</b></p>
+   <input type="file" name="f" accept=".csv,text/csv" required>`,
+  async f=>{const file=f.f.files[0];const txt=await file.text();const lignes=txt.split(/\r?\n/).filter(l=>l.trim());
+    const sep=lignes[0].includes(';')?';':',';const ent=lignes[0].toLowerCase().split(sep).map(s=>s.trim().replace(/"/g,''));
+    const idx=k=>ent.findIndex(h=>h.startsWith(k));const num=s=>+String(s||'0').replace(/\s/g,'').replace(',','.')||0;
+    const cats=verif(await sb.from('sp_categories').select('*').eq('espace_id',E()));let n=0;
+    for(const l of lignes.slice(1)){const c=l.split(sep).map(s=>s.trim().replace(/^"|"$/g,''));const nom=c[idx('nom')];if(!nom)continue;
+      let categorie_id=null;const cn=idx('cat')>=0?c[idx('cat')]:'';
+      if(cn){let ex=cats.find(x=>x.nom.toLowerCase()===cn.toLowerCase());if(!ex){ex=verif(await sb.from('sp_categories').insert({espace_id:E(),nom:cn}).select().single());cats.push(ex)}categorie_id=ex.id}
+      const art=verif(await sb.from('sp_articles').insert({espace_id:E(),nom,categorie_id,reference:idx('ref')>=0?c[idx('ref')]||null:null,
+        prix_achat:num(c[idx('prix_a')]),prix_vente:num(c[idx('prix_v')]),quantite:0,seuil_alerte:5}).select().single());
+      const q=num(c[idx('quant')]);if(q)verif(await sb.rpc('sp_mouvement_stock',{p_article:art.id,p_type:'entree',p_quantite:q,p_note:'Import'}));n++}
+    toast(n+' article(s) importé(s)');vArticles()});
+}
+
+/* ============ Mouvements ============ */
+async function vMouvements(){
+  const m=verif(await sb.from('sp_mouvements').select('*, sp_articles(nom), membres(nom_complet)').eq('espace_id',E()).order('created_at',{ascending:false}).limit(200));
+  const T={entree:['Entrée',''],sortie:['Sortie','rouge'],vente:['Vente','gris'],ajustement:['Inventaire','orange'],annulation:['Annulation','orange']};
+  C().innerHTML=entete('Entrées / sorties de stock')+`<div class="carte tab-scroll">${m.length?`<table><tr><th>Date</th><th>Article</th><th>Opération</th><th>Quantité</th><th>Par</th><th>Note</th></tr>
+   ${m.map(x=>`<tr><td>${dt(x.created_at)}</td><td>${esc(x.sp_articles?.nom)}</td><td><span class="tag ${T[x.type][1]}">${T[x.type][0]}</span></td><td><b>${x.quantite>0?'+':''}${x.quantite}</b></td><td>${esc(x.membres?.nom_complet||'')}</td><td>${esc(x.note||'')}</td></tr>`).join('')}</table>`:'<div class="vide">Aucun mouvement</div>'}</div>`;
+}
+
+/* ============ Ventes ============ */
+async function vVentes(){
+  let q=sb.from('sp_ventes').select('*, sp_clients(nom), membres(nom_complet)').eq('espace_id',E()).order('created_at',{ascending:false}).limit(200);
+  if(!estGerant())q=q.eq('membre_id',CTX.membre.id);
+  const v=verif(await q);
+  C().innerHTML=entete(estGerant()?'Ventes':'Mes ventes',estGerant()?'<button class="btn sec" id="v-exp">Exporter (Excel)</button>':'')+`<div class="carte tab-scroll">${v.length?`<table><tr><th>N°</th><th>Date</th><th>Client</th><th>Vendeur</th><th>Paiement</th><th>Statut</th><th style="text-align:right">Total</th><th></th></tr>
+   ${v.map(x=>`<tr><td>${x.numero}</td><td>${dt(x.created_at)}</td><td>${esc(x.sp_clients?.nom||'Passage')}</td><td>${esc(x.membres?.nom_complet||'')}</td><td>${MODES[x.mode_paiement]}</td><td>${tagStatut(x.statut)}</td><td style="text-align:right"><b>${fmt(x.total)}</b></td>
+   <td style="white-space:nowrap">${estGerant()&&x.statut==='credit'?`<button class="btn pt sec" data-payer="${x.id}">Encaisser</button>`:''} ${estGerant()&&x.statut!=='annulee'?`<button class="btn pt lien" data-ann="${x.id}">Annuler</button>`:''}</td></tr>`).join('')}</table>`:'<div class="vide">Aucune vente</div>'}</div>`;
+  document.querySelectorAll('[data-ann]').forEach(b=>b.onclick=async()=>{if(!confirm('Annuler cette vente ? Le stock sera remis.'))return;verif(await sb.rpc('sp_annuler_vente',{p_vente:b.dataset.ann}));toast('Vente annulée');vVentes()});
+  document.querySelectorAll('[data-payer]').forEach(b=>b.onclick=async()=>{verif(await sb.from('sp_ventes').update({statut:'payee'}).eq('id',b.dataset.payer));toast('Crédit encaissé');vVentes()});
+  if($('#v-exp'))$('#v-exp').onclick=()=>{const csv=['N°;Date;Client;Vendeur;Paiement;Statut;Total',...v.map(x=>[x.numero,new Date(x.created_at).toLocaleString('fr-FR'),x.sp_clients?.nom||'Passage',x.membres?.nom_complet||'',MODES[x.mode_paiement],x.statut,x.total].join(';'))].join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='ventes-'+CTX.espace.slug+'.csv';a.click()};
+}
+
+/* ============ Clients ============ */
+async function vClients(){
+  const c=verif(await sb.from('sp_clients').select('*').eq('espace_id',E()).order('nom'));
+  C().innerHTML=entete('Clients','<button class="btn" id="cl-new">+ Ajouter</button>')+`<div class="carte tab-scroll">${c.length?`<table><tr><th>Nom</th><th>Téléphone</th><th>E-mail</th><th>Note</th></tr>${c.map(x=>`<tr><td><b>${esc(x.nom)}</b></td><td>${x.telephone?`<a href="https://wa.me/${esc(x.telephone.replace(/\D/g,''))}" target="_blank">${esc(x.telephone)}</a>`:''}</td><td>${esc(x.email||'')}</td><td>${esc(x.note||'')}</td></tr>`).join('')}</table>`:'<div class="vide">Aucun client enregistré</div>'}</div>`;
+  $('#cl-new').onclick=()=>modale(`<h3>Nouveau client</h3><label>Nom</label><input name="nom" required><label>Téléphone / WhatsApp</label><input name="telephone"><label>E-mail</label><input name="email" type="email"><label>Note</label><input name="note">`,
+    async f=>{const v=Object.fromEntries(new FormData(f));verif(await sb.from('sp_clients').insert({...v,espace_id:E()}));toast('Client ajouté');vClients()});
+}
+
+/* ============ Équipe ============ */
+async function vEquipe(){
+  const m=verif(await sb.from('membres').select('*').eq('espace_id',E()).order('created_at'));
+  const lien=location.origin+location.pathname+'?e='+CTX.espace.slug;
+  C().innerHTML=entete('Équipe','<button class="btn" id="eq-new">+ Ajouter un membre</button>')+`
+  <div class="carte" style="margin-bottom:14px;font-size:14px">🔗 Lien de connexion de votre équipe (à vos couleurs) : <b>${esc(lien)}</b> <button class="btn pt sec" id="eq-copie">Copier</button><br><small style="color:var(--mut)">Code entreprise : <b>${esc(CTX.espace.slug)}</b></small></div>
+  <div class="carte tab-scroll"><table><tr><th>Nom</th><th>Rôle</th><th>Connexion</th><th>Statut</th><th></th></tr>
+  ${m.map(x=>`<tr><td><b>${esc(x.nom_complet)}</b>${x.poste?`<br><small style="color:var(--mut)">${esc(x.poste)}</small>`:''}</td><td>${ROLES[x.role]}</td>
+   <td>${x.identifiant?`Identifiant : <b>${esc(x.identifiant)}</b> + PIN`:'E-mail + mot de passe'}</td><td>${x.actif?'<span class="tag">Actif</span>':'<span class="tag gris">Désactivé</span>'}</td>
+   <td style="white-space:nowrap">${x.role!=='proprietaire'?`<button class="btn pt sec" data-pin="${x.id}">${x.identifiant?'Nouveau PIN':'Nouveau mot de passe'}</button> <button class="btn pt lien" data-act="${x.id}">${x.actif?'Désactiver':'Réactiver'}</button>`:''}</td></tr>`).join('')}</table></div>`;
+  $('#eq-copie').onclick=()=>{navigator.clipboard?.writeText(lien);toast('Lien copié')};
+  $('#eq-new').onclick=()=>modale(`<h3>Ajouter un membre</h3>
+    <label>Nom complet</label><input name="nom_complet" required>
+    <div class="grille2"><div><label>Rôle</label><select name="role">${CTX.logiciels.includes('stockpro')||coActif()?`<option value="vendeur">${esc(ROLES.vendeur)}</option>`:''}${CTX.membre.role==='proprietaire'?`<option value="gerant">${CTX.logiciels.includes('stockpro')?'Gérant':'Gérant / RH'}</option>`:''}</select></div>
+    <div><label>Poste</label><input name="poste" placeholder="Caissière"></div></div>
+    <label>Téléphone</label><input name="telephone">
+    <label>Mode de connexion</label><select name="mode" id="eq-mode"><option value="pin">Identifiant + code PIN (sans e-mail)</option><option value="email">E-mail + mot de passe</option></select>
+    <div id="eq-pin"><div class="grille2"><div><label>Identifiant</label><input name="identifiant" placeholder="ex. awa"></div><div><label>Code PIN (6 chiffres)</label><input name="pin" inputmode="numeric" pattern="\\d{6}" value="${String(Math.floor(1e5+Math.random()*9e5))}"></div></div></div>
+    <div id="eq-mail" class="cache"><label>E-mail</label><input name="email" type="email"><label>Mot de passe provisoire (8 caractères min.)</label><input name="mdp"></div>`,
+   async f=>{const v=Object.fromEntries(new FormData(f));
+     const corps={action:'creer',espace_id:E(),nom_complet:v.nom_complet,role:v.role,poste:v.poste,telephone:v.telephone,
+       ...(v.mode==='pin'?{identifiant:v.identifiant,mot_de_passe:v.pin}:{email:v.email,mot_de_passe:v.mdp})};
+     const j=await appelMembres(corps);
+     if(v.mode==='email'&&v.email)coNotifier({action:'invitation',email:v.email,nom:v.nom_complet,mot_de_passe:v.mdp}).then(()=>toast(tr('Invitation envoyée par e-mail ✓'))).catch(()=>{});
+     const msg=LANG==='en'?(v.mode==='pin'?`Hello ${v.nom_complet}, here is your access to ${CTX.espace.nom}:\n${lien}\nUsername: ${j.connexion.identifiant}\nPIN: ${v.pin}`:`Hello ${v.nom_complet}, here is your access to ${CTX.espace.nom}:\n${lien}\nEmail: ${v.email}\nTemporary password: ${v.mdp}`):(v.mode==='pin'?`Bonjour ${v.nom_complet}, voici votre accès à ${CTX.espace.nom} :\n${lien}\nIdentifiant : ${j.connexion.identifiant}\nCode PIN : ${v.pin}`:`Bonjour ${v.nom_complet}, voici votre accès à ${CTX.espace.nom} :\n${lien}\nE-mail : ${v.email}\nMot de passe provisoire : ${v.mdp}`);
+     setTimeout(()=>partagerAcces(msg,v.telephone),50);vEquipe()});
+  document.addEventListener('change',e=>{if(e.target.id==='eq-mode'){$('#eq-pin').classList.toggle('cache',e.target.value!=='pin');$('#eq-mail').classList.toggle('cache',e.target.value==='pin')}});
+  document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{const x=m.find(y=>y.id===b.dataset.pin);
+    modale(`<h3>${x.identifiant?'Nouveau code PIN':'Nouveau mot de passe'}</h3><p>${esc(x.nom_complet)}</p><input name="s" required value="${x.identifiant?String(Math.floor(1e5+Math.random()*9e5)):''}" ${x.identifiant?'pattern="\\d{6}" inputmode="numeric"':'minlength="8"'}>`,
+     async f=>{const s=f.s.value;await appelMembres({action:'nouveau_secret',espace_id:E(),membre_id:x.id,mot_de_passe:s});
+       setTimeout(()=>partagerAcces(LANG==='en'?`Hello ${x.nom_complet}, your new ${x.identifiant?'PIN':'password'} for ${CTX.espace.nom}: ${s}\n${lien}`:`Bonjour ${x.nom_complet}, votre nouveau ${x.identifiant?'code PIN':'mot de passe'} pour ${CTX.espace.nom} : ${s}\n${lien}`,x.telephone),50)})});
+  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const x=m.find(y=>y.id===b.dataset.act);verif(await sb.from('membres').update({actif:!x.actif}).eq('id',x.id));vEquipe()});
+}
+async function appelMembres(corps){
+  const{data:{session}}=await sb.auth.getSession();
+  const r=await fetch(SB_URL+'/functions/v1/membres',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify(corps)});
+  const j=await r.json();if(!r.ok||j.erreur)throw new Error(j.erreur||'Erreur');return j;
+}
+function partagerAcces(msg,tel){
+  $('#modale-zone').innerHTML=`<div class="voile"><div class="modale"><h3>✓ Accès prêt</h3><p style="color:var(--mut)">Envoyez ces informations au membre :</p>
+   <textarea rows="6" readonly>${esc(msg)}</textarea><div class="actions"><button class="btn sec" onclick="navigator.clipboard?.writeText(${esc(JSON.stringify(msg))});toast('Copié')">Copier</button>
+   <a class="btn" target="_blank" href="https://wa.me/${esc((tel||'').replace(/\D/g,''))}?text=${encodeURIComponent(msg)}">Envoyer par WhatsApp</a></div>
+   <button class="btn lien" style="width:100%" onclick="fermer()">Fermer</button></div></div>`;
+}
+
+
+/* ============ Abonnement (paiement automatique) ============ */
+const FORM={starter:'Starter',business:'Business',premium:'Premium',standard:'Standard',serenite:'Sérénité',maintenance:'Maintenance et hébergement',demarrage:'Démarrage',pme:'PME',croissance:'Croissance',entreprise:'Entreprise'};
+const FORM_EN={demarrage:'Starter',pme:'SME',croissance:'Growth',entreprise:'Enterprise',serenite:'Serenity'};
+const nomForm=f=>LANG==='en'&&FORM_EN[f]?FORM_EN[f]:(FORM[f]||f);
+const FORM_TXT={demarrage:['L’offre d’entrée, pour s’équiper sans risque','The entry plan, to get organized with no risk'],pme:['Le cœur de l’offre','Our most popular plan'],croissance:['Plusieurs sites, équipes nombreuses','Several sites, larger teams']};
+async function vAbonnement(){
+  const lic=((await sb.from('licences').select('*').eq('espace_id',E())).data||[]).filter(x=>!x.inclus_dans);
+  const codes=lic.map(x=>x.logiciel);
+  const LG=window._abLog&&codes.includes(window._abLog)?window._abLog:(codes.includes('ilano')?'ilano':codes.includes('stockpro')?'stockpro':codes[0]||'stockpro');window._abLog=LG;
+  const l=lic.find(x=>x.logiciel===LG);const achat=l?.type==='achat';
+  const gamme=LG==='ilano'?coS().gamme:'standard';
+  let t=verif(await sb.from('tarifs').select('*').eq('actif',true).eq('logiciel',LG).order('ordre'));
+  t=t.filter(x=>achat?x.formule==='maintenance':x.formule!=='maintenance'&&(x.gamme||'standard')===gamme);
+  // Prix affichés en dollars : Chariow convertit dans la devise du pays au moment du paiement
+  if(!achat){if(t.some(x=>x.devise==='USD'))t=t.filter(x=>x.devise==='USD');else if(t.some(x=>x.devise==='XOF'))t=t.filter(x=>x.devise==='XOF')}
+  const formules=[...new Set(t.map(x=>x.formule))];
+  const taille=+CTX.taille||0;const conseil=(coPackPour(Math.max(taille,{'1-10':1,'11-50':11,'51-500':51,'500+':501}[CTX.espace.effectif]||1))||[])[0];
+  const wa=txt=>'https://wa.me/15054642331?text='+encodeURIComponent(txt);
+  const onglets=codes.length>1?`<div class="chips">${codes.map(c=>`<button type="button" class="${c===LG?'on':''}" data-lg="${c}">${tr(RH_NOMS[c]||c)}</button>`).join('')}</div>`:'';
+  C().innerHTML=entete('Mon abonnement')+onglets+(achat?`
+   <div class="carte" style="margin-bottom:14px"><b>Licence achetée</b> · ${tr(RH_NOMS[LG]||LG)}<br>${esc(L('Maintenance et hébergement jusqu’au ','Maintenance & hosting until '))}<b>${l.maintenance_fin?new Date(l.maintenance_fin+'T12:00:00').toLocaleDateString(LOC()):'—'}</b>
+    ${l.statut==='lecture_seule'?`<br><span class="tag rouge" style="margin-top:6px">🔒 Lecture seule</span>`:''}<br><small style="color:var(--mut)">${esc(L('La 1re année est incluse dans le prix d’achat. Ensuite, le forfait annuel garde votre logiciel à jour, hébergé et sauvegardé. Sans renouvellement, l’espace passe en lecture seule (données visibles, ajout impossible).','The first year is included in the purchase price. After that, the annual plan keeps your software updated, hosted and backed up. Without renewal, the workspace becomes read-only (data visible, no new entries).'))}</small></div>
+   ${t.length?`<div class="kpis" style="grid-template-columns:1fr">${t.map(o=>`<div class="carte"><h3 style="margin:0">Forfait annuel de maintenance et d'hébergement</h3><div style="font-size:24px;font-weight:800;margin-top:8px">${fmtT(o)}<small style="font-size:13px;color:var(--mut)"> /an</small></div>
+     <button class="btn" style="margin-top:12px" data-t="${o.id}">Renouveler 12 mois</button></div>`).join('')}</div>`:'<div class="carte">Les formules seront bientôt disponibles. Contactez le support Ilano.</div>'}`:`
+   <div class="carte" style="margin-bottom:14px">Formule actuelle : <b>${l?(l.formule==='essai'?'Essai gratuit':nomForm(l.formule)):'—'}</b>${l?.date_fin?` · valable jusqu'au <b>${new Date(l.date_fin).toLocaleDateString(LOC())}</b>`:''}${taille?` · ${esc(L(`${taille} personne(s) dans votre équipe`,`${taille} people in your team`))}`:''}<br><small style="color:var(--mut)">${esc(L('Tous les modules de votre secteur sont inclus dans chaque pack : seule la taille de votre équipe change le prix. Si vous renouvelez avant l’échéance, la durée s’ajoute à votre date de fin.','Every module for your sector is included in every plan: only your team size changes the price. If you renew before it ends, the extra time is added to your end date.'))}</small></div>
+   ${t.length?`<div class="kpis" style="grid-template-columns:repeat(${Math.min(formules.length+1,4)},1fr)">${formules.map(f=>{const opts=t.filter(x=>x.formule===f);const m1=opts.find(x=>x.mois===1);const rec=f===conseil;const trop=opts[0].employes_max&&taille>opts[0].employes_max;
+     return`<div class="carte" style="${rec?'border:2px solid var(--p);':''}${trop?'opacity:.55;':''}">${rec?`<span class="tag" style="margin-bottom:6px">${esc(L('Conseillé pour vous','Recommended for you'))}</span>`:''}<h3 style="margin:0">${esc(nomForm(f))}</h3><p style="color:var(--mut);margin:4px 0 10px">${opts[0].employes_max?esc(L(`Jusqu'à ${opts[0].employes_max} personnes`,`Up to ${opts[0].employes_max} people`)):'Employés illimités'}${FORM_TXT[f]?`<br><small>${esc(L(...FORM_TXT[f]))}</small>`:''}</p>
+     ${m1?`<div style="font-size:24px;font-weight:800">${fmtT(m1)}<small style="font-size:13px;color:var(--mut)"> /mois</small></div>`:''}
+     <div style="display:grid;gap:8px;margin-top:12px">${opts.map(o=>`<button class="btn ${o.mois===1?'':'sec'}" data-t="${o.id}" ${trop?'disabled':''}>${o.mois} mois — ${fmtT(o)}${o.mois===3?' (-10 %)':o.mois===12?' (-20 %)':''}</button>`).join('')}</div></div>`}).join('')}
+     ${['demarrage','pme','croissance'].some(f=>formules.includes(f))?`<div class="carte" style="${conseil==='entreprise'?'border:2px solid var(--p);':''}"><h3 style="margin:0">${esc(nomForm('entreprise'))}</h3><p style="color:var(--mut);margin:4px 0 10px">${esc(L('Plus de 500 personnes','More than 500 people'))}<br><small>${esc(L('Accompagnement dédié','Dedicated support'))}</small></p><div style="font-size:20px;font-weight:800">${esc(L('Sur devis','Custom quote'))}</div>
+      <a class="btn sec" style="margin-top:12px;width:100%" target="_blank" href="${wa(L(`Bonjour Ilano, je souhaite un devis pour le pack Entreprise (${CTX.espace.nom}, code ${CTX.espace.slug}).`,`Hello Ilano, I would like a quote for the Enterprise plan (${CTX.espace.nom}, code ${CTX.espace.slug}).`))}">${esc(L('Demander un devis','Ask for a quote'))}</a></div>`:''}</div>`:'<div class="carte">Les formules seront bientôt disponibles. Contactez le support Ilano.</div>'}`)+`
+   <p style="color:var(--mut);font-size:13px;text-align:center">Prix en dollars US : le montant est converti automatiquement dans la devise de votre pays au moment du paiement. Paiement sécurisé par Chariow : Mobile Money (MTN, Moov, Orange, Wave, Airtel…) ou carte bancaire. Votre accès est activé automatiquement dès le paiement.</p>`;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const o=t.find(x=>x.id===b.dataset.t);
+    if(!o.chariow_product_id){location.href=wa(L(`Bonjour Ilano, je souhaite payer le pack ${nomForm(o.formule)} (${o.mois} mois, ${fmtT(o)}) pour ${CTX.espace.nom} (code ${CTX.espace.slug}).`,`Hello Ilano, I would like to pay for the ${nomForm(o.formule)} plan (${o.mois} month(s), ${fmtT(o)}) for ${CTX.espace.nom} (code ${CTX.espace.slug}).`));return}
+    payer(o)});
+  document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{window._abLog=b.dataset.lg;vAbonnement()});
+}
+const fmtT=o=>new Intl.NumberFormat(LOC(),{style:'currency',currency:o.devise,maximumFractionDigits:o.devise==='XOF'?0:2}).format(o.prix);
+const PAYS=[['BJ','Bénin','229'],['TG','Togo','228'],['ML','Mali','223'],['CI','Côte d\'Ivoire','225'],['SN','Sénégal','221'],['BF','Burkina Faso','226'],['NE','Niger','227'],['GN','Guinée','224'],['CM','Cameroun','237'],['GA','Gabon','241'],['CG','Congo','242'],['CD','RD Congo','243'],['FR','France','33'],['US','États-Unis','1']];
+function payer(o){
+  modale(`<h3>Paiement — ${nomForm(o.formule)} ${o.mois} mois</h3><p style="font-size:22px;font-weight:800;margin:6px 0">${fmtT(o)}</p>
+   <label>Pays du numéro de paiement</label><select name="pays">${PAYS.map(p=>`<option value="${p[0]}" ${p[1].toLowerCase()===(CTX.espace.pays||'').toLowerCase()?'selected':''}>${p[1]} (+${p[2]})</option>`).join('')}</select>
+   <label>Numéro de téléphone (Mobile Money ou contact)</label><input name="tel" inputmode="tel" required value="${esc((CTX.membre.telephone||CTX.espace.telephone||'').replace(/\D/g,''))}" placeholder="sans l'indicatif">`,
+  async f=>{const v=Object.fromEntries(new FormData(f));const pref=PAYS.find(p=>p[0]===v.pays)[2];let tel=v.tel.replace(/\D/g,'');if(tel.startsWith(pref)&&tel.length>pref.length+6)tel=tel.slice(pref.length);
+    const{data:{session}}=await sb.auth.getSession();
+    const r=await fetch(SB_URL+'/functions/v1/paiement',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+session.access_token},
+      body:JSON.stringify({espace_id:E(),tarif_id:o.id,telephone:tel,pays_code:v.pays,retour:location.origin+location.pathname+'?paye=1'})});
+    const j=await r.json();if(!r.ok||!j.url)throw new Error(j.erreur||'Paiement impossible');location.href=j.url});
+  $('#m-ok').textContent='Payer maintenant';
+}
+
+/* ============ Mon espace (marque) ============ */
+function vReglages(){
+  const e=CTX.espace;
+  C().innerHTML=entete('Mon espace')+(ESPACES.length>1?`<div class="carte" style="margin-bottom:14px"><h3 style="margin-top:0">${esc(L('Mes espaces','My workspaces'))}</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${ESPACES.map(x=>`<button type="button" class="btn ${x.espace.id===e.id?'':'sec'} pt" onclick="localStorageSet('espace','${x.espace.id}');demarrer()">${esc(x.espace.nom)}</button>`).join('')}</div></div>`:'')+`<div class="deux"><form class="carte" id="rg">
+    <h3 style="margin-top:0">Identité de l'entreprise</h3>
+    <label>Logo</label><div class="logo-zone" id="rg-lz"><img src="${esc(e.logo_url||'')}" class="${e.logo_url?'':'cache'}" id="rg-img"><span>Changer le logo</span></div><input type="file" id="rg-f" class="cache" accept="image/png,image/jpeg,image/webp">
+    <label>Nom</label><input name="nom" value="${esc(e.nom)}" required>
+    <div class="grille2"><div><label>Couleur principale</label><input type="color" name="couleur_principale" value="${e.couleur_principale}" style="height:44px"></div>
+    <div><label>Téléphone</label><input name="telephone" value="${esc(e.telephone||'')}"></div></div>
+    <label>Adresse</label><input name="adresse" value="${esc(e.adresse||'')}">
+    <div class="err" id="rg-err"></div><button class="btn">Enregistrer</button></form>
+    <div class="carte"><h3 style="margin-top:0">Abonnement</h3><p>Statut : <b>${{essai:'Essai gratuit',actif:'Actif',suspendu:'Suspendu',resilie:'Résilié'}[e.statut]}</b></p>
+    <p>Logiciels : ${CTX.logiciels.map(l=>`<span class="tag">${esc(tr(RH_NOMS[l]||l))}</span>`).join(' ')}</p>${estGerant()?`<p><button class="btn sec pt" onclick="aller('co_modules')">${esc(L('Modules et réglages','Modules & settings'))} →</button></p>`:''}<p>Code entreprise : <b>${esc(e.slug)}</b></p>
+    <a class="btn sec" target="_blank" href="https://wa.me/15054642331?text=${encodeURIComponent(L('Bonjour Ilano, je suis ','Hello Ilano, this is ')+e.nom+' ('+e.slug+')')}">Contacter le support</a></div></div>`;
+  let nouveauLogo=null;
+  $('#rg-lz').onclick=()=>$('#rg-f').click();
+  $('#rg-f').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{$('#rg-img').src=img.src;$('#rg-img').classList.remove('cache');
+    document.querySelector('#rg [name=couleur_principale]').value=couleurDuLogo(img);nouveauLogo=f};img.src=URL.createObjectURL(f)};
+  $('#rg').onsubmit=async ev=>{ev.preventDefault();const v=Object.fromEntries(new FormData(ev.target));
+    try{let logo_url=e.logo_url;
+      if(nouveauLogo){const ch=`${e.id}/logo-${Date.now()}.${nouveauLogo.type.split('/')[1].replace('jpeg','jpg')}`;
+        verif(await sb.storage.from('photos').upload(ch,nouveauLogo,{upsert:true}));logo_url=sb.storage.from('photos').getPublicUrl(ch).data.publicUrl}
+      const p=lisible(v.couleur_principale);
+      const maj=verif(await sb.from('espaces').update({nom:v.nom,telephone:v.telephone,adresse:v.adresse,couleur_principale:p,couleur_secondaire:melange(p,.9),logo_url}).eq('id',e.id).select().single());
+      CTX.espace=maj;appliquerMarque(maj);$('#m-logo').src=maj.logo_url||"ilano-icone.svg";$('#m-nom').textContent=maj.nom;toast('Enregistré ✓');
+    }catch(er){$('#rg-err').textContent=erreurMsg(er)}};
+}
+
+/* ============ Lancement ============ */
+sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){$('#v-app').classList.add('cache');$('#v-auth').classList.remove('cache');
+  $('#f-cnx').classList.add('cache');$('#f-ins').classList.add('cache');$('.onglets').classList.add('cache');$('#f-reset').classList.remove('cache')}});
+let _pi=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_pi=e;$('#installer').classList.remove('cache')});
+$('#installer').onclick=async()=>{if(!_pi)return;_pi.prompt();await _pi.userChoice;_pi=null;$('#installer').classList.add('cache')};
+window.addEventListener('appinstalled',()=>$('#installer').classList.add('cache'));
+rhInscriptionInit();coInscriptionInit();appliquerLangue();$('#i-lang').value=LANG;if(LANG==='en')$('#i-dev').value='USD';
+(async()=>{const dm=(params.get('demo')||'').toLowerCase();if(dm&&typeof coLancerDemo==='function'){coLancerDemo(dm);return}
+  const{data:{session}}=await sb.auth.getSession();
+  if(session&&!location.hash.includes('type=recovery'))demarrer();else montrerAuth()})();
+</script>
+</body>
+</html>

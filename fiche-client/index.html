@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1D5FD1">
+<title>Devis SécuriPro · SACKO CONCEPT</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../assets/sacko-logo-96.png">
+<link rel="apple-touch-icon" href="../assets/sacko-logo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js" defer></script>
+<script src="../sacko-config.js"></script>
+<style>
+:root{--blue:#1D5FD1;--blue2:#2F7BF0;--ink:#0F1B2D;--muted:#5E6B80;--line:#E3E9F2;--soft:#F3F7FD;--green:#14915A;--red:#D2362B;--gold:#B7791F;--goldbg:#FFF7E6;--bg:#F5F7FB}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hd img{width:34px;height:34px}.hd b{font-size:14px;letter-spacing:.06em}.hd small{display:block;color:var(--muted);font-size:11px}
+.hd .sp{flex:1}
+.tabs{display:flex;gap:6px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps{max-width:980px;margin:0 auto;padding:8px 16px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:none;border:0;background:transparent;display:flex;align-items:center;gap:7px;padding:6px 10px 6px 6px;border-radius:30px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.steps button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#E7ECF4;font-size:12px;font-weight:800}
+.steps button.done i{background:#DDF3E8;color:var(--green)}
+.steps button.on{background:#EEF4FE;color:var(--blue)}.steps button.on i{background:var(--blue);color:#fff}
+main{max-width:980px;margin:0 auto;padding:18px 16px 170px}
+.kick{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--blue);margin-bottom:4px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:17px;margin:20px 0 10px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+.ask{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 13px;margin:0 0 14px;font-size:14px;color:#24314A}
+.ask b{color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 12px}
+.full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:#33415A}
+label.f em{color:var(--red);font-style:normal}
+input,select,textarea{font:15px Inter,system-ui,sans-serif;color:var(--ink);border:1px solid #D5DEEB;border-radius:11px;padding:11px 12px;background:#fff;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,95,209,.12)}
+textarea{min-height:76px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #D5DEEB;background:#fff;border-radius:30px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;color:#24314A;transition:.12s}
+.chip.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;cursor:pointer;text-align:left;transition:.12s;display:flex;gap:11px;align-items:flex-start}
+.card:hover{border-color:#B9CBEA}
+.card .ic{font-size:22px;line-height:1;flex:none;width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center}
+.card b{display:block;font-size:14.5px}.card small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.card .ck{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid #CBD6E6;display:grid;place-items:center;font-size:12px;color:#fff}
+.card.on{border-color:var(--blue);background:#F4F8FF;box-shadow:0 6px 18px rgba(29,95,209,.12)}
+.card.on .ck{background:var(--blue);border-color:var(--blue)}
+.card.lock{opacity:.55;cursor:default}
+.card .pr{font-weight:800;color:var(--blue);font-size:13.5px;margin-top:5px}
+.card .pr.inc{color:var(--green)}
+.reco{background:linear-gradient(135deg,#EEF4FE,#FFFFFF);border:1.5px solid #BBD0F5;border-radius:16px;padding:14px 16px;margin-top:14px}
+.reco h3{margin:0 0 6px;font-size:16px}.reco ul{margin:6px 0 0;padding-left:0;list-style:none}
+.reco li{padding:5px 0;border-top:1px dashed #D5E1F4;font-size:14px}.reco li:first-child{border-top:0}
+.reco li b{color:var(--blue)}
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+.pack{position:relative;border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:16px 15px;display:flex;flex-direction:column;cursor:pointer;transition:.12s}
+.pack.on{border:2px solid var(--blue);box-shadow:0 14px 32px rgba(29,95,209,.18);background:linear-gradient(180deg,#F5F9FF,#fff 45%)}
+.pack .badge{position:absolute;top:-11px;left:14px;background:var(--gold);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.04em}
+.pack .nm{font-size:16px;font-weight:800}.pack .tg{font-size:12.5px;color:var(--muted);min-height:34px;margin-top:2px}
+.pack .old{color:#98A2B3;text-decoration:line-through;font-weight:600;font-size:13.5px;margin-top:10px}
+.pack .now{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.pack .now small{font-size:12px;color:var(--muted)}
+.pack .sv{display:inline-block;background:#E2F5EC;color:var(--green);font-weight:700;font-size:12px;padding:3px 9px;border-radius:20px;margin:6px 0 8px}
+.pack ul{list-style:none;padding:0;margin:4px 0 0;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.pack li{padding:2px 0 2px 18px;position:relative}.pack li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.pack li.no{color:#9AA4B5}.pack li.no::before{content:"–";color:#B5BECC}
+.pack .sel{margin-top:auto;padding-top:12px}
+/* roi */
+.roi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.roibox{border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#0F1B2D,#1D3A6E);color:#fff}
+.roibox .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.roibox .v{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}
+.roibox .s{font-size:13.5px;opacity:.9}
+.roiline{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.2);font-size:13.5px}
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;font-size:14px}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line)}.tbl tr:last-child td{border-bottom:0}
+.tbl td.r{text-align:right;font-weight:700;white-space:nowrap}
+.tbl tr.t td{background:var(--ink);color:#fff;font-size:16px}
+.tbl tr.m td{color:var(--muted);font-size:13px}
+.tbl s{color:#98A2B3}
+.alert{border-radius:12px;padding:10px 13px;font-size:13.5px;margin-top:10px}
+.alert.warn{background:#FDECEA;color:#9B1C12;border:1px solid #F5C2BC}
+.alert.ok{background:#E2F5EC;color:#0E6B42;border:1px solid #BFE6D2}
+.custom{display:grid;grid-template-columns:1fr 150px 40px;gap:8px;margin-top:8px}
+.x{border:0;background:#FDECEA;color:var(--red);border-radius:10px;cursor:pointer;font-size:16px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:7px;justify-content:center;text-decoration:none}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.grn{background:var(--green);border-color:var(--green);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:10px}
+.btn.wide{width:100%}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+/* price bar */
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(15,27,45,.07);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.pbar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.pbar .pr{flex:1;min-width:0;cursor:pointer}
+.pbar .l1{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .l2{display:flex;align-items:baseline;gap:6px 8px;flex-wrap:wrap}.pbar .l2 b{white-space:nowrap}
+.pbar .l2 s{color:#98A2B3;font-size:13px;font-weight:600}
+.pbar .l2 b{font-size:21px;letter-spacing:-.02em}
+.pbar .l2 .sv{font-size:11.5px;font-weight:700;color:var(--green);background:#E2F5EC;border-radius:20px;padding:2px 8px}
+.offer{display:inline-flex;align-items:center;gap:6px;background:var(--goldbg);color:var(--gold);border:1px solid #F1D9A6;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+/* list */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;gap:10px;align-items:center}
+.item .grow{flex:1;min-width:0}.item b{display:block;font-size:15.5px}.item small{color:var(--muted);font-size:12.5px}
+.item .amt{font-weight:800;color:var(--blue);white-space:nowrap;font-size:14px}
+.pill{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.p-int{background:#E7EFFD;color:var(--blue)}.p-rel{background:#FFF3DF;color:#A86400}.p-sig{background:#E2F5EC;color:var(--green)}.p-no{background:#EEF1F5;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;background:#fff;border:1px dashed #CFDAEA;border-radius:16px}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.set{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.set h3{margin:0 0 8px;font-size:13px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.trow{display:grid;grid-template-columns:1fr 130px 130px 130px;gap:8px;align-items:center;padding:4px 0}
+.trow.h{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.trow input{text-align:right;padding:8px 10px}
+.trow2{display:grid;grid-template-columns:1fr 150px;gap:8px;align-items:center;padding:4px 0;font-size:14px}
+.trow2 input{text-align:right;padding:8px 10px}
+/* presentation */
+#pres{position:fixed;inset:0;z-index:60;background:radial-gradient(900px 600px at 85% -10%,#DCE8FC,transparent 65%),#F7F9FD;overflow:auto;display:none}
+#pres.on{display:block}
+.pw{max-width:860px;margin:0 auto;padding:22px 20px 40px}
+.ptop{display:flex;align-items:center;gap:10px;margin-bottom:18px}.ptop img{width:42px}.ptop b{letter-spacing:.1em}.ptop small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ptop .sp{flex:1}
+.ph{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+.ph span{color:var(--blue)}
+.pg{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:16px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.pc h3{margin:0 0 8px;font-size:14px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.pc ul{list-style:none;padding:0;margin:0}.pc li{padding:6px 0;border-top:1px dashed var(--line);font-size:14.5px}.pc li:first-child{border-top:0}
+.pc li b{display:block}
+.pprice{background:linear-gradient(160deg,#1D5FD1,#163F94);color:#fff;border:0}
+.pprice h3{color:#CFE0FF}
+.pprice s{opacity:.7;font-size:16px}
+.pprice .big{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:4px 0}
+.pprice .sv{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-weight:700;font-size:13.5px}
+.pprice .row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid rgba(255,255,255,.18)}
+.cd{display:flex;gap:8px;margin-top:12px}
+.cd div{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:8px;text-align:center}
+.cd b{display:block;font-size:22px}.cd span{font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+#print{display:none}
+@media (max-width:760px){
+  .grid,.roi,.pg{grid-template-columns:1fr}.packs{grid-template-columns:1fr}
+  .hd small{display:none}.tabs button{padding:7px 8px;font-size:12.5px}
+  .cards{grid-template-columns:1fr}
+  .trow{grid-template-columns:1fr 92px 92px 92px;font-size:13px}.trow input{padding:7px 6px;font-size:13px}
+  h1{font-size:22px}.ph{font-size:26px}.pprice .big{font-size:32px}
+  .actions{grid-template-columns:1fr 1fr}
+  .custom{grid-template-columns:1fr 110px 40px}
+}
+.dv{font-size:9.4pt;color:#0F1B2D;background:#fff}
+#pdfbox{position:fixed;left:-12000px;top:0;width:210mm;background:#fff}
+.dv.pg{width:210mm;height:291mm;padding:12mm 14mm 20mm;position:relative;overflow:hidden;background:#fff}
+.dv .d-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--blue);padding-bottom:9px;margin-bottom:11px}
+.dv .d-top .br{display:flex;gap:9px;align-items:center}.dv .d-top img{width:44px}
+.dv .d-top .br b{font-size:12pt;letter-spacing:.08em}.dv .d-top .br small{display:block;color:var(--muted);font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase}
+.dv .d-top h2{margin:0;font-size:20pt;color:var(--blue);text-align:right}.dv .d-top .meta{text-align:right;font-size:8.6pt;color:var(--muted)}
+.dv .d-par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.dv .d-par div{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:8.6pt}
+.dv .d-par h4,.dv .d-grid h4{margin:0 0 3px;font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.dv .d-offer{background:#FFF7E6;border:1px solid #F1D9A6;color:#8A5A00;border-radius:9px;padding:6px 10px;font-size:8.6pt;margin-bottom:8px}
+.dv table.d{width:100%;border-collapse:collapse;font-size:8.9pt;margin-bottom:9px}
+.dv table.d th{background:#F3F7FD;text-align:left;font-size:7.4pt;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:5px 8px;border-bottom:1px solid var(--line)}
+.dv table.d td{padding:3.5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.dv table.d td.r,.dv table.d th.r{text-align:right;white-space:nowrap}
+.dv table.d s{color:#98A2B3}
+.dv table.d tr.tot td{background:#1D5FD1;color:#fff;font-weight:800;font-size:10.5pt;border:0}
+.dv table.d tr.sub td{color:var(--muted)}
+.dv table.d tr.eco td{color:#14915A;font-weight:700}
+.dv .d-inc{font-size:8pt;color:var(--muted);margin-top:2px}
+.dv .d-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;break-inside:avoid}
+.dv .d-grid>div{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:8.4pt}
+.dv .d-grid ul{margin:0;padding-left:14px}
+.dv .d-sig{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:9px;margin-top:8px;break-inside:avoid}
+.dv .d-sig>div{border:1px solid var(--line);border-radius:9px;height:36mm;padding:7px 10px;font-size:8.4pt;color:var(--muted)}
+.dv .d-sig b{color:#0F1B2D}
+.dv .d-sign{position:relative;height:23mm}
+.dv .d-sign img.sg{position:absolute;left:0;top:1mm;height:15mm;width:33mm;object-fit:contain;object-position:left center}
+.dv .d-sign svg{position:absolute;right:2mm;top:-4mm;width:29mm;height:29mm;transform:rotate(-9deg);opacity:.88}
+.dv .d-sig .d-ver{display:flex;gap:7px;align-items:center;font-size:7pt;line-height:1.35;color:var(--muted)}
+.dv .d-ver img{width:21mm;height:21mm;flex:none}.dv .d-ver b{color:#0F1B2D;font-size:7.6pt}
+.dv .d-foot{position:absolute;bottom:9mm;left:14mm;right:14mm;font-size:6.8pt;color:#7C889B;border-top:1px solid var(--line);padding-top:4px;line-height:1.45}
+.dv .d-foot b{color:#4A5568}
+.dv .d-sign img.st{position:absolute;right:-1mm;top:-3mm;width:25mm;height:25mm;transform:rotate(-9deg);opacity:.88}
+@media print{
+  @page{size:A4;margin:12mm 14mm 20mm}
+  body{background:#fff;font-size:9.4pt}
+  header,main,.pbar,.toast,#pres{display:none!important}
+  #print{display:block}
+  .dv .pg{width:auto;height:auto;padding:0}
+  .dv .d-foot{position:fixed;bottom:0;left:0;right:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><img src="../assets/sacko-logo-96.png" alt=""><div><b>SACKO CONCEPT</b><small>Entretien et devis SécuriPro</small></div><span class="sp"></span>
+    <div class="tabs"><button id="tNew" class="on">Entretien</button><button id="tList">Devis <span id="nb"></span></button><button id="tSet">Réglages</button></div></div>
+  <nav class="steps" id="steps"></nav>
+</header>
+
+<main id="vForm"></main>
+<main id="vList" hidden>
+  <h1>Mes devis</h1>
+  <p class="lead">Enregistrés sur cet appareil. Exportez-les régulièrement en Excel ou faites une sauvegarde.</p>
+  <div class="top"><button class="btn pri" id="bNew">＋ Nouvel entretien</button><button class="btn" id="bXlsAll">⬇ Tout exporter en Excel</button><button class="btn" id="bJson">Sauvegarde</button><label class="btn" style="cursor:pointer">Restaurer<input type="file" id="fJson" accept=".json" hidden></label></div>
+  <div class="list" id="lst"></div>
+</main>
+<main id="vSet" hidden></main>
+
+<div class="pbar" id="pbar"><div class="in">
+  <div class="pr" id="pbPrice" title="Voir le détail"></div>
+  <button class="btn gold sm" id="bPres">Présenter</button>
+  <button class="btn sm" id="bPrev">‹</button>
+  <button class="btn pri sm" id="bNext">Suivant ›</button>
+</div></div>
+
+<div id="pres"></div>
+<div class="toast" id="toast"></div>
+<div id="print" class="dv"></div><div id="pdfbox" class="dv"></div>
+
+<script>
+/* =================== CATALOGUE =================== */
+const PACKS={
+ simple:{nom:"RH SécuriPro Simple",tag:"L'essentiel pour gérer efficacement vos agents",
+   inc:["Fiches agents et cartes professionnelles","Planning jour et nuit","Gestion des congés","Pointage simple","Messages RH aux agents","Prise en main en visio"],
+   no:["Pointage GPS, rondes QR, SOS","Paie, facturation, espace client"]},
+ complet:{nom:"SécuriPro Complet",tag:"Pilotez toute votre agence en temps réel et sécurisez vos contrats",
+   inc:["5 espaces : direction, RH, superviseur, agents, clients","Pointage GPS et rondes QR","SOS et contrôles de nuit","Main courante et documents RH","Paie, facturation et stock","Rapports automatiques et carte 3D","Application Android","Hébergement sécurisé, 1re année offerte","Code source fourni sous licence"],no:[]},
+ elite:{nom:"SécuriPro Elite",tag:"Le haut de gamme pour une grande agence et une image premium",
+   inc:["Tout SécuriPro Complet","Application iPhone (iOS)","Alertes SMS","Mode borne (poste de garde)","Rapports mensuels aux clients","Formation sur place","Assistance prioritaire","Applications publiées à votre nom"],no:[]}
+};
+const OPTS=[
+ {id:"iphone",ic:"📱",nom:"Application iPhone",d:"Vos agents et la direction sur iPhone (App Store)",p:["complet"],el:1,prix:1500000},
+ {id:"sms",ic:"💬",nom:"Alertes SMS",d:"SOS, absences et postes non couverts envoyés par SMS",p:["complet"],el:1,prix:400000},
+ {id:"borne",ic:"🖥️",nom:"Mode borne / écran de contrôle",d:"Grand écran au poste de garde ou à la direction",p:["complet"],el:1,prix:300000},
+ {id:"rapports",ic:"📊",nom:"Rapports mensuels aux clients",d:"Chaque client reçoit son rapport de sécurité",p:["complet"],el:1,prix:300000},
+ {id:"formation",ic:"🎓",nom:"Formation sur place",d:"Formation dans vos locaux, pour tous les services",p:["simple","complet"],el:1,prix:500000},
+ {id:"store",ic:"🏷️",nom:"Applications à votre nom",d:"Publication sur Google Play et l'App Store à votre nom",p:["complet"],el:1,prix:800000},
+ {id:"assist",ic:"⚡",nom:"Assistance prioritaire",d:"Réponse rapide, 7 jours sur 7",p:["complet"],el:1,prix:300000},
+ {id:"selfie",ic:"🤳",nom:"Pointage avec photo",d:"Un selfie à chaque pointage : impossible de pointer pour un collègue",p:["complet","elite"],prix:350000},
+ {id:"offline",ic:"📶",nom:"Mode hors connexion",d:"Pointage et rondes même sans réseau",p:["complet","elite"],prix:400000},
+ {id:"contrats",ic:"📑",nom:"Contrats clients et renouvellements",d:"Alertes avant la fin de chaque contrat",p:["complet","elite"],prix:300000},
+ {id:"esign",ic:"✍️",nom:"Signature électronique",d:"Documents RH et remises de matériel signés au doigt",p:["complet","elite"],prix:400000},
+ {id:"histo",ic:"🗂️",nom:"Reprise de l'historique",d:"Import de vos anciennes données (agents, paie, clients)",p:["simple","complet","elite"],prix:250000},
+ {id:"email",ic:"✉️",nom:"Adresses e-mail pro",d:"contact@votre-agence.com (1re année)",p:["simple","complet","elite"],prix:150000}
+];
+const PROBS=[
+ {id:"retards",ic:"⏰",l:"Retards",s:"Pointage GPS avec l'heure exacte et la distance au site",pk:"complet"},
+ {id:"absences",ic:"🚫",l:"Absences, postes non couverts",s:"Alerte « poste non couvert » et remplaçant proposé",pk:"complet"},
+ {id:"sommeil",ic:"😴",l:"Agents qui dorment la nuit",s:"Contrôles de présence de nuit aléatoires",pk:"complet"},
+ {id:"rondes",ic:"🔄",l:"Rondes impossibles à prouver",s:"Rondes par QR code, horodatées",pk:"complet"},
+ {id:"agression",ic:"🆘",l:"Sécurité des agents",s:"Bouton SOS qui envoie la position",pk:"complet"},
+ {id:"triche",ic:"🎭",l:"Pointage à la place d'un collègue",s:"Pointage GPS, et en option le pointage avec photo",pk:"complet",op:"selfie"},
+ {id:"plaintes",ic:"📉",l:"Plaintes ou perte de clients",s:"Espace client et rapports mensuels de sécurité",pk:"complet",op:"rapports"},
+ {id:"paie",ic:"💰",l:"Paie calculée à la main",s:"Paie automatique en F CFA, CNSS et bulletins PDF",pk:"complet"},
+ {id:"impayes",ic:"🧾",l:"Factures et impayés",s:"Facturation et suivi des impayés",pk:"complet",op:"contrats"},
+ {id:"sanctions",ic:"⚖️",l:"Sanctions et litiges",s:"Documents RH tracés et horodatés",pk:"complet",op:"esign"},
+ {id:"materiel",ic:"🦺",l:"Matériel perdu",s:"Dotations, demandes et stock",pk:"complet"},
+ {id:"planning",ic:"📅",l:"Planning et congés sur papier",s:"Planning jour et nuit, congés depuis le téléphone",pk:"simple"},
+ {id:"visibilite",ic:"👁️",l:"Le directeur ne voit pas ce qui se passe",s:"Tableau de bord direction, carte 3D et rapports automatiques",pk:"complet"},
+ {id:"reseau",ic:"📶",l:"Mauvais réseau sur certains sites",s:"Mode hors connexion",pk:"complet",op:"offline"}
+];
+const AG=[["≤ 50",0],["51 à 150",1],["151 à 300",2],["Plus de 300",2]];
+const STEPS=["Client","Agence","Problèmes","Économies","Formule","Options","Paiement","Récapitulatif"];
+
+/* =================== RÉGLAGES =================== */
+const DEF={simple_n:300000,simple_p:230000,simple_min:200000,complet_n:6000000,complet_p:3200000,complet_min:2300000,elite_n:9000000,elite_p:7000000,elite_min:5000000,
+  offre_on:1,offre_fin:"2026-12-31",offre_nom:"Offre spéciale fin d'année",t2:0,t3:0,villes:0,heb_c:0,heb_e:0,salaire:60000,cout_h:2000};
+OPTS.forEach(o=>DEF["op_"+o.id]=o.prix);
+const today=()=>new Date().toISOString().slice(0,10);
+const OWNER_WA="2290157236373",OWNER="Hawa Sacko";
+const PARAMS=new URLSearchParams(location.search);
+const TERRAIN=PARAMS.get("r")==="terrain"||PARAMS.get("mode")==="terrain";
+const prof=()=>lj("sacko_profil",{});
+const baseLink=()=>location.origin+location.pathname;
+const KEY="sacko_devis_v2",TKEY="sacko_reglages_v2",NKEY="sacko_devis_num";
+const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const sj=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Stockage indisponible sur ce navigateur")}};
+let T=Object.assign({},DEF,lj(TKEY,{}));
+if(!lj("sacko_mig_v3",0)){T.t2=0;T.t3=0;T.villes=0;["simple","complet","elite"].forEach(k=>{T[k+"_n"]=DEF[k+"_n"];T[k+"_p"]=DEF[k+"_p"]});sj(TKEY,T);sj("sacko_mig_v3",1)}
+let store=lj(KEY,{}),cur=null,o=blank(),step=0,dirty=false;
+function blank(){const v=new Date();v.setDate(v.getDate()+30);return {problemes:[],options:[],custom:[],acompte:40,solde:"reception",remise:0,villes:1,ag:0,date_rdv:today(),validite:v.toISOString().slice(0,10),statut:"Intéressé"}}
+
+/* =================== OUTILS =================== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n0=n=>(Math.round(+n||0)).toLocaleString("fr-FR").replace(/ | /g," ");
+const fcfa=n=>n0(n)+" F CFA";
+const fd=d=>d?new Date(d+(String(d).length===10?"T12:00":"")).toLocaleDateString("fr-FR"):"";
+const r5=n=>Math.round(n/5000)*5000;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)}
+function offre(){if(!+T.offre_on)return null;const fin=new Date(T.offre_fin+"T23:59:59");const ms=fin-new Date();if(ms<0)return null;return {fin,jours:Math.ceil(ms/864e5),h:Math.floor(ms/36e5)%24}}
+
+/* =================== CALCUL =================== */
+function quoteFor(pk,x=o){
+  if(!PACKS[pk])return null;
+  const pct=[0,+T.t2,+T.t3][AG[x.ag]?AG[x.ag][1]:0]||0;
+  const vi=Math.max(1,+x.villes||1);const vpct=(vi-1)*(+T.villes||0);
+  const f=1+(pct+vpct)/100;
+  const of=offre();
+  const baseN=+T[pk+"_n"],baseP=of?+T[pk+"_p"]:baseN;
+  const L=[];
+  L.push({l:PACKS[pk].nom,n:baseN,p:baseP,pack:1});
+  if(pct)L.push({l:`Taille de l'agence : ${AG[x.ag][0]} agents (+${pct} %)`,n:baseN*pct/100,p:baseP*pct/100});
+  if(vpct)L.push({l:`${vi} villes (+${T.villes} % par ville supplémentaire)`,n:baseN*vpct/100,p:baseP*vpct/100});
+  const opts=[];(x.options||[]).forEach(id=>{const op=OPTS.find(z=>z.id===id);if(!op)return;
+    if(pk==="elite"&&op.el){opts.push({l:op.nom,n:0,p:0,inc:1});return}
+    if(!op.p.includes(pk))return;const v=+T["op_"+id]||0;opts.push({l:op.nom,n:v,p:v})});
+  (x.custom||[]).filter(c=>c.l||+c.p).forEach(c=>opts.push({l:(c.l||"Option sur mesure")+" (sur mesure)",n:+c.p||0,p:+c.p||0}));
+  L.push(...opts);
+  const normal=r5(L.reduce((a,z)=>a+z.n,0));let promo=r5(L.reduce((a,z)=>a+z.p,0));
+  const rem=Math.min(50,Math.max(0,+x.remise||0));const remV=r5(promo*rem/100);
+  let total=promo-remV;const forced=+x.prix_force>0;if(forced)total=r5(+x.prix_force);
+  const acc=+x.acompte||40;const accV=r5(total*acc/100);const solde=total-accV;
+  const min=+T[pk+"_min"]*f;
+  return {pk,L,normal,promo,rem,remV,total,forced,eco:normal-total,acc,accV,solde,min,below:total<min,of,heb:pk==="elite"?+T.heb_e:pk==="complet"?+T.heb_c:0};
+}
+function recoPack(){
+  const ps=o.problemes.map(id=>PROBS.find(p=>p.id===id)).filter(Boolean);
+  if((AG[o.ag]&&AG[o.ag][1]===2)||(+o.villes||1)>=3)return "elite";
+  if(ps.some(p=>p.pk==="complet"))return "complet";
+  return ps.length?"simple":"complet";
+}
+function roi(){
+  const sal=+o.r_sal||+T.salaire;
+  const a=(+o.r_abs||0)*sal/26;
+  const c=(+o.r_contrat||0)*(+o.r_mont||0);
+  const h=(+o.r_heures||0)*0.6*(+T.cout_h||0);
+  const i=(+o.r_impayes||0)*0.3;
+  const m=Math.round(a+c+h+i);
+  const q=quoteFor(o.formule||recoPack());
+  return {a,c,h,i,m,mois:m&&q?Math.max(1,Math.ceil(q.total/m)):0,an3:m*36-(q?q.total:0)};
+}
+function echeancier(q){
+  const d0=new Date((o.date_rdv||today())+"T12:00");const rec=new Date(d0);rec.setDate(rec.getDate()+42);
+  const out=[{l:`Acompte à la signature (${q.acc} %)`,d:"À la signature",v:q.accV}];
+  const n=o.solde==="2"?2:o.solde==="3"?3:1;const part=r5(q.solde/n);
+  for(let i=0;i<n;i++){const d=new Date(rec);d.setMonth(d.getMonth()+i);
+    out.push({l:n===1?"Solde à la réception (procès-verbal)":`Échéance ${i+1} sur ${n}${i===0?" (réception)":""}`,d:d.toLocaleDateString("fr-FR"),v:i===n-1?q.solde-part*(n-1):part})}
+  return out;
+}
+
+/* =================== RENDU ÉTAPES =================== */
+function renderSteps(){
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<button data-st="${i}" class="${i===step?"on":""} ${i<step||filled(i)?"done":""}"><i>${filled(i)&&i!==step?"✓":i+1}</i>${s}</button>`).join("");
+  $$("[data-st]").forEach(b=>b.onclick=()=>go(+b.dataset.st));
+  const a=$(`[data-st="${step}"]`);a&&a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+}
+function filled(i){return [o.societe,o.sites,o.problemes.length,o.r_abs||o.r_contrat||o.r_heures,o.formule,o.options.length||o.custom.length,o.acompte,o.statut&&o.formule][i]}
+function go(i){step=Math.max(0,Math.min(STEPS.length-1,i));render();scrollTo({top:0,behavior:"smooth"})}
+const field=(k,l,type="text",ph="",req)=>`<label class="f"><span>${l}${req?" <em>*</em>":""}</span><input data-k="${k}" type="${type}" ${type==="number"?'inputmode="numeric" min="0"':""} placeholder="${esc(ph)}" value="${esc(o[k]??"")}"></label>`;
+const chips=(k,arr,multi)=>`<div class="chips">${arr.map(([v,l])=>`<button type="button" class="chip ${multi?(o[k]||[]).includes(v)?"on":"":String(o[k])===String(v)?"on":""}" data-chip="${k}" data-v="${esc(v)}" data-m="${multi?1:0}">${l}</button>`).join("")}</div>`;
+
+function render(){
+  renderSteps();const v=$("#vForm");let h="";
+  if(step===0){h=`<div class="kick">Étape 1 · Le client</div><h1>Qui est le client ?</h1><p class="lead">${TERRAIN?"Faites l'entretien avec le client. À la fin, générez le devis, envoyez-le au client, puis envoyez la copie à Hawa.":"Les informations de base, pour le devis."}</p>
+   ${TERRAIN?`<label class="f" style="margin-bottom:12px"><span>Votre nom (vendeur) <em>*</em></span><input data-k="par" type="text" placeholder="Ex. Kofi Agbo" value="${esc(o.par||"")}"></label><label class="f" style="margin-bottom:12px"><span>Votre téléphone (vendeur)</span><input data-k="par_tel" type="tel" placeholder="+229 01 …" value="${esc(o.par_tel||"")}"></label>`:""}
+   <div class="grid">${field("societe","Raison sociale","text","Ex. CGSP-Sécurité",1)}${field("sigle","Sigle ou nom commercial")}
+   ${field("dir_nom","Nom du décideur","text","",1)}${field("dir_fct","Fonction","text","Directeur général")}
+   ${field("dir_tel","Téléphone / WhatsApp","tel","+229 01 …")}${field("dir_email","E-mail","email")}
+   ${field("ville","Ville du siège","text","Cotonou")}${field("pays","Pays","text","Bénin")}
+   ${field("rccm","N° RCCM (facultatif)")}${field("ifu","N° IFU (facultatif)")}</div>`}
+  if(step===1){h=`<div class="kick">Étape 2 · Son agence</div><h1>Quelle est la taille de l'agence ?</h1>
+   <div class="ask">Demandez : <b>« Combien d'agents avez-vous, et sur combien de sites ? »</b></div>
+   <h2>Nombre d'agents</h2>${chips("ag",AG.map((a,i)=>[i,a[0]]))}
+   <div class="grid" style="margin-top:10px">${field("nb_agents","Nombre exact (facultatif)","number","Ex. 60")}${field("nb_sup","Superviseurs","number")}</div>
+   <h2>Sites gardés</h2>${chips("sites",[["1-5","1 à 5"],["6-15","6 à 15"],["16-30","16 à 30"],["30+","Plus de 30"]])}
+   <h2>Villes</h2>${chips("villes",[[1,"1 ville"],[2,"2 villes"],[3,"3 villes"],[4,"4 et plus"]])}
+   <h2>Clients de l'agence</h2>${chips("clients",[["1-10","1 à 10"],["11-30","11 à 30"],["31-60","31 à 60"],["60+","Plus de 60"]])}
+   <h2>Outil utilisé aujourd'hui</h2>${chips("outil",[["papier","Cahiers / papier"],["excel","Excel"],["whatsapp","WhatsApp"],["logiciel","Un autre logiciel"]])}`}
+  if(step===2){const rp=recoPack();const ps=o.problemes.map(id=>PROBS.find(p=>p.id===id)).filter(Boolean);
+   h=`<div class="kick">Étape 3 · Ses problèmes</div><h1>Qu'est-ce qui pose problème aujourd'hui ?</h1>
+   <div class="ask">Demandez : <b>« Quel est votre plus gros problème avec vos agents ? »</b> Touchez tout ce qu'il cite.</div>
+   <div class="cards">${PROBS.map(p=>`<button type="button" class="card ${o.problemes.includes(p.id)?"on":""}" data-prob="${p.id}"><span class="ic">${p.ic}</span><span><b>${p.l}</b><small>${p.s}</small></span><span class="ck">✓</span></button>`).join("")}</div>
+   ${ps.length?`<div class="reco"><div class="kick">Notre recommandation</div><h3>${PACKS[rp].nom}</h3><ul>${ps.map(p=>`<li>${p.ic} ${esc(p.l)} → <b>${esc(p.s)}</b></li>`).join("")}</ul></div>`:""}`}
+  if(step===3){const r=roi();const q=quoteFor(o.formule||recoPack());
+   h=`<div class="kick">Étape 4 · Facultative · pour vous</div><h1>Estimer les pertes du client</h1>
+   <div class="ask">🔒 <b>N'interrogez pas le client directement</b> sur son argent. Estimez vous-même, d'après ce qu'il a dit, ou sautez cette étape avec « Suivant ». Le résultat vous sert à présenter le retour sur investissement.</div>
+   <div style="margin:-6px 0 12px"><button type="button" class="btn sm" onclick="go(4)">Sauter cette étape ›</button></div>
+   <div class="roi"><div class="grid" style="grid-template-columns:1fr">
+     ${field("r_abs","Jours d'absence non détectés par mois (toute l'agence)","number","Ex. 20")}
+     ${field("r_sal","Salaire mensuel moyen d'un agent (F CFA)","number",n0(T.salaire))}
+     ${field("r_contrat","Contrats perdus ou non renouvelés par an","number","Ex. 1")}
+     ${field("r_mont","Montant mensuel moyen d'un contrat client (F CFA)","number","Ex. 400 000")}
+     ${field("r_heures","Heures par mois passées sur planning, paie et rapports","number","Ex. 60")}
+     ${field("r_impayes","Factures en retard ou oubliées, par mois (F CFA)","number","Ex. 500 000")}</div>
+   <div><div class="roibox"><div class="k">Pertes estimées</div><div class="v">${fcfa(r.m)}<span style="font-size:14px;opacity:.8"> / mois</span></div>
+     <div class="roiline"><span>Absences payées ou non remplacées</span><span>${fcfa(r.a)}</span></div>
+     <div class="roiline"><span>Contrats perdus</span><span>${fcfa(r.c)}</span></div>
+     <div class="roiline"><span>Temps administratif gagné</span><span>${fcfa(r.h)}</span></div>
+     <div class="roiline"><span>Impayés récupérés (30 %)</span><span>${fcfa(r.i)}</span></div>
+     ${r.m&&q?`<div style="margin-top:12px;font-size:15px">Avec <b>${PACKS[q.pk].nom}</b> à ${fcfa(q.total)}, le logiciel est <b>remboursé en ${r.mois} mois</b>.<br>Gain net estimé sur 3 ans : <b>${fcfa(r.an3)}</b>.</div>`:`<div class="s" style="margin-top:10px">Renseignez au moins une ligne pour voir le calcul.</div>`}
+   </div></div></div>`}
+  if(step===4){const rp=recoPack();
+   h=`<div class="kick">Étape 5 · La formule</div><h1>Les 3 formules</h1><p class="lead">Prix de chaque formule, et en dessous le coût des options déjà choisies.${offre()?` <span class="offer">🎁 ${esc(T.offre_nom)} · plus que ${offre().jours} jours</span>`:""}</p>
+   <div class="packs">${["simple","complet","elite"].map(pk=>{const q=quoteFor(pk);const P=PACKS[pk];const pz=q.L.filter(z=>z.pack||/^Taille|villes \(/.test(z.l));const pn=r5(pz.reduce((a,z)=>a+z.n,0)),pp=r5(pz.reduce((a,z)=>a+z.p,0));const ox=q.promo-pp;const nInc=q.L.filter(z=>z.inc).length;return `<div class="pack ${o.formule===pk?"on":""}" data-pack="${pk}">${pk===rp?`<span class="badge">★ RECOMMANDÉ</span>`:""}
+     <div class="nm">${P.nom}</div><div class="tg">${P.tag}</div>
+     ${pn>pp?`<div class="old">Prix normal ${fcfa(pn)}</div>`:`<div class="old" style="text-decoration:none">&nbsp;</div>`}<div class="now">${n0(pp)} <small>F CFA</small></div>${pn>pp?`<span class="sv">${q.of?"Offre de fin d'année · ":""}économie ${fcfa(pn-pp)}</span>`:"<span></span>"}
+     ${ox>0?`<div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">+ options choisies : <b style="color:var(--ink)">${fcfa(ox)}</b> · total ${fcfa(q.promo)}</div>`:nInc?`<div style="font-size:12.5px;color:var(--green);margin-bottom:6px">Options choisies incluses</div>`:""}
+     <ul>${P.inc.map(x=>`<li>${esc(x)}</li>`).join("")}${P.no.map(x=>`<li class="no">${esc(x)}</li>`).join("")}</ul>
+     <div class="sel"><button type="button" class="btn wide ${o.formule===pk?"pri":""}">${o.formule===pk?"✓ Formule choisie":"Choisir"}</button></div></div>`}).join("")}</div>`}
+  if(step===5){const pk=o.formule||recoPack();
+   h=`<div class="kick">Étape 6 · Options (facultatif)</div><h1>Extras en plus de ${PACKS[pk].nom}</h1><p class="lead">La formule est complète à son prix. Ces options sont des <b>extras payants en plus</b>, uniquement si le client les veut. Touchez pour ajouter ou retirer : le prix se met à jour en bas.${pk==="elite"?" Les options marquées « Inclus » sont déjà dans Elite.":""}</p>
+   <div class="cards">${OPTS.map(op=>{const inc=pk==="elite"&&op.el;const ok=inc||op.p.includes(pk);const on=o.options.includes(op.id);
+     return `<button type="button" class="card ${on&&ok?"on":""} ${ok?"":"lock"}" ${ok?`data-opt="${op.id}"`:""}><span class="ic">${op.ic}</span><span><b>${esc(op.nom)}</b><small>${esc(op.d)}</small><span class="pr ${inc?"inc":""}">${!ok?"Disponible avec Complet":inc?"Inclus":"+ "+fcfa(T["op_"+op.id])}</span></span><span class="ck">✓</span></button>`}).join("")}</div>
+   <h2>Options sur mesure demandées par le client</h2><div id="cust">${o.custom.map((c,i)=>`<div class="custom"><input data-cl="${i}" placeholder="Ex. Module de gestion des véhicules" value="${esc(c.l)}"><input data-cp="${i}" type="number" inputmode="numeric" placeholder="Prix F CFA" value="${esc(c.p)}"><button type="button" class="x" data-cx="${i}">✕</button></div>`).join("")}</div>
+   <button type="button" class="btn sm" id="addC" style="margin-top:10px">＋ Ajouter une option sur mesure</button>`}
+  if(step===6){const q=quoteFor(o.formule||recoPack());const ech=echeancier(q);
+   h=`<div class="kick">Étape 7 · Paiement</div><h1>Prix et plan de paiement</h1>
+   <h2>Acompte à la signature</h2>${chips("acompte",[[30,"30 %"],[35,"35 %"],[40,"40 %"],[45,"45 %"],[50,"50 %"]])}
+   <h2>Paiement du solde</h2>${chips("solde",[["reception","À la réception"],["2","En 2 fois"],["3","En 3 fois"]])}
+   <h2>Échéancier</h2><table class="tbl">${ech.map(e=>`<tr><td>${esc(e.l)}<br><small class="hint" style="color:var(--muted)">${esc(e.d)}</small></td><td class="r">${fcfa(e.v)}</td></tr>`).join("")}<tr class="t"><td>Total</td><td class="r">${fcfa(q.total)}</td></tr></table>
+   <h2>Négociation</h2>${chips("remise",[[0,"Pas de remise"],[5,"− 5 %"],[10,"− 10 %"],[15,"− 15 %"]])}
+   <div class="grid" style="margin-top:10px">${field("prix_force","Ou prix final fixé à la main (F CFA)","number","Laisser vide = prix calculé")}
+   <label class="f"><span>Moyen de paiement</span><select data-k="paiement">${["","Virement","Mobile Money","Espèces auprès d'un représentant"].map(x=>`<option ${o.paiement===x?"selected":""}>${x}</option>`).join("")}</select></label>
+   <label class="f"><span>Délai de mise en service</span><select data-k="delai">${["4 à 6 semaines","2 à 3 semaines","6 à 8 semaines"].map(x=>`<option ${o.delai===x?"selected":""}>${x}</option>`).join("")}</select></label>
+   ${field("validite","Devis valable jusqu'au","date")}</div>
+   ${q.below?`<div class="alert warn">⚠️ <b>Attention :</b> ${TERRAIN?"ce prix est trop bas. Ne l'acceptez pas sans l'accord de Hawa : retirez plutôt une option ou étalez le paiement.":`ce prix est sous votre prix plancher (${fcfa(q.min)}). Retirez plutôt une option ou étalez le paiement.`}</div>`:(!TERRAIN&&(q.rem||q.forced))?`<div class="alert ok">Prix au-dessus de votre plancher.</div>`:""}`}
+  if(step===7){const pk=o.formule||recoPack();const q=quoteFor(pk);
+   h=`<div class="kick">Étape 8 · Récapitulatif</div><h1>${esc(o.societe||"Client")} · ${PACKS[pk].nom}</h1>
+   ${!o.formule?`<div class="alert warn">Aucune formule choisie : la formule recommandée est utilisée. <button class="btn sm" onclick="go(4)">Choisir</button></div>`:""}
+   <table class="tbl" style="margin-top:10px">${q.L.map(z=>`<tr><td>${esc(z.l)}</td><td class="r">${z.inc?"Inclus":z.pack&&z.n!==z.p?`<s>${n0(z.n)}</s> ${fcfa(z.p)}`:fcfa(z.p)}</td></tr>`).join("")}
+   ${q.remV?`<tr><td>Remise de ${q.rem} %</td><td class="r" style="color:var(--green)">− ${fcfa(q.remV)}</td></tr>`:""}
+   ${q.forced?`<tr class="m"><td>Prix fixé à la main</td><td class="r">calculé : ${fcfa(q.promo-q.remV)}</td></tr>`:""}
+   ${q.eco>0?`<tr class="m"><td>Prix normal</td><td class="r"><s>${fcfa(q.normal)}</s></td></tr>`:""}
+   <tr class="t"><td>Total</td><td class="r">${fcfa(q.total)}</td></tr>
+   ${q.eco>0?`<tr><td style="color:var(--green);font-weight:700">Économie pour le client</td><td class="r" style="color:var(--green)">${fcfa(q.eco)}</td></tr>`:""}</table>
+   <h2>Suivi</h2><div class="grid">
+   <label class="f"><span>Statut</span><select data-k="statut">${["Intéressé","Devis envoyé","À relancer","Signé","Pas intéressé"].map(x=>`<option ${o.statut===x?"selected":""}>${x}</option>`).join("")}</select></label>
+   ${field("relance","Date de relance","date")}${field("date_rdv","Date de l'entretien","date")}
+   <label class="f full"><span>Notes</span><textarea data-k="notes">${esc(o.notes||"")}</textarea></label></div>
+   <div class="actions">${TERRAIN?`<button class="btn grn" style="grid-column:1/-1" onclick="sendClient()">📤 Envoyer le devis au client</button><button class="btn" onclick="dlPdf()">⬇️ Télécharger le PDF</button><button class="btn gold" onclick="present()">🎯 Présentation</button><button class="btn pri" style="grid-column:1/-1;${o.envoye&&!o.copie?"box-shadow:0 0 0 3px #F5B700;":""}" onclick="sendTerrainCopy()">📩 ${o.copie?"Copie envoyée à Hawa ✓ (renvoyer)":"Envoyer la copie à Hawa (obligatoire)"}</button>`:`<button class="btn grn" onclick="sendClient()">📤 Envoyer au client</button><button class="btn pri" onclick="sendCopy()">📩 Copie à Hawa</button><button class="btn gold" onclick="present()">🎯 Présenter</button><button class="btn" onclick="dlPdf()">⬇️ Télécharger le PDF</button>`}
+   ${TERRAIN?"":`<button class="btn" onclick="doXls()">Excel</button>`}<button class="btn" onclick="save(false)">Enregistrer</button><button class="btn" onclick="newForm()">Nouvel entretien</button></div>`}
+  v.innerHTML=h;bind();price();
+  $("#bPrev").style.visibility=step?"visible":"hidden";$("#bNext").textContent=step===STEPS.length-1?(TERRAIN?"📤 Envoyer au client":"📤 Envoyer"):"Suivant ›";
+}
+function bind(){
+  $$("[data-k]").forEach(i=>{i.oninput=i.onchange=()=>{o[i.dataset.k]=i.value.trim();touch(i.dataset.k)}});
+  $$("[data-chip]").forEach(b=>b.onclick=()=>{const k=b.dataset.chip;let v=b.dataset.v;if(/^\d+$/.test(v)&&["ag","villes","acompte","remise"].includes(k))v=+v;
+    if(b.dataset.m==="1"){o[k]=o[k]||[];o[k]=o[k].includes(v)?o[k].filter(x=>x!==v):[...o[k],v]}else o[k]=v;touch(k,1)});
+  $$("[data-prob]").forEach(b=>b.onclick=()=>{const id=b.dataset.prob;o.problemes=o.problemes.includes(id)?o.problemes.filter(x=>x!==id):[...o.problemes,id];
+    const p=PROBS.find(x=>x.id===id);if(p.op&&o.problemes.includes(id)&&!o.options.includes(p.op))o.options.push(p.op);touch("p",1)});
+  $$("[data-pack]").forEach(b=>b.onclick=()=>{o.formule=b.dataset.pack;touch("f",1)});
+  $$("[data-opt]").forEach(b=>b.onclick=()=>{const id=b.dataset.opt;o.options=o.options.includes(id)?o.options.filter(x=>x!==id):[...o.options,id];touch("o",1)});
+  const ac=$("#addC");if(ac)ac.onclick=()=>{o.custom.push({l:"",p:""});touch("c",1)};
+  $$("[data-cl]").forEach(i=>i.oninput=()=>{o.custom[+i.dataset.cl].l=i.value;touch("c")});
+  $$("[data-cp]").forEach(i=>i.oninput=()=>{o.custom[+i.dataset.cp].p=i.value;touch("c")});
+  $$("[data-cx]").forEach(b=>b.onclick=()=>{o.custom.splice(+b.dataset.cx,1);touch("c",1)});
+}
+function touch(k,rerender){dirty=true;
+  if(rerender||[3,4,6].includes(step)&&k!=="notes"){const ae=document.activeElement,key=ae&&ae.dataset&&ae.dataset.k,pos=ae&&ae.selectionStart;
+    if(rerender)render();else{render();if(key){const el=$(`[data-k="${key}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}}}
+  else{price();renderSteps()}
+  clearTimeout(touch.t);touch.t=setTimeout(()=>{if(o.societe)save(true)},800)}
+function price(){
+  const pk=o.formule||recoPack();const q=quoteFor(pk);const of=offre();
+  $("#pbPrice").innerHTML=`<div class="l1">${o.formule?"":"Recommandé · "}${PACKS[pk].nom}${of?` · <span style="color:var(--gold);font-weight:700">🎁 J-${of.jours}</span>`:""}</div>
+   <div class="l2">${q.eco>0?`<s>${n0(q.normal)}</s>`:""}<b>${n0(q.total)}<small style="font-size:12px;font-weight:600;color:var(--muted)"> F CFA</small></b>${q.eco>0?`<span class="sv">− ${n0(q.eco)}</span>`:""}</div>`;
+}
+
+/* =================== ENREGISTREMENT =================== */
+function genCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";crypto.getRandomValues(new Uint8Array(8)).forEach(x=>c+=A[x%A.length]);return c}
+function nextNum(){const y=new Date().getFullYear();const n=lj(NKEY,{});n[y]=(n[y]||0)+1;sj(NKEY,n);const ini=String(prof().ini||(TERRAIN&&o.par?"T"+o.par.split(/\s+/).map(w=>w[0]||"").join(""):"")).toUpperCase().replace(/[^A-Z]/g,"").slice(0,3);return `DEV-${y}-${ini?ini+"-":""}${String(n[y]).padStart(3,"0")}`}
+function save(auto){
+  if(!o.societe){if(!auto){toast("Indiquez d'abord la raison sociale du client");go(0)}return false}
+  if(!cur)cur="d"+Date.now().toString(36);
+  const prev=store[cur]||{};o.id=cur;o.num=prev.num||o.num||nextNum();o.code=prev.code||o.code||genCode();o.cree=prev.cree||new Date().toISOString();o.par=(TERRAIN?o.par||prev.par:prev.par||o.par)||prof().nom||OWNER;o.par_tel=(TERRAIN?o.par_tel||prev.par_tel:prev.par_tel||o.par_tel)||prof().tel||"";o.maj=new Date().toISOString();
+  const q=quoteFor(o.formule||recoPack());o.total=q.total;o.normal=q.normal;
+  store[cur]=JSON.parse(JSON.stringify(o));sj(KEY,store);dirty=false;counts();if(!auto)toast(`Devis ${o.num} enregistré`);return true;
+}
+function counts(){const n=Object.keys(store).length;$("#nb").textContent=n?`(${n})`:""}
+function newForm(){cur=null;o=blank();step=0;show("form");render()}
+
+/* =================== VUES =================== */
+function show(v){$("#vForm").hidden=v!=="form";$("#vList").hidden=v!=="list";$("#vSet").hidden=v!=="set";$("#pbar").hidden=v!=="form";$("#steps").hidden=v!=="form";
+  $("#tNew").classList.toggle("on",v==="form");$("#tList").classList.toggle("on",v==="list");$("#tSet").classList.toggle("on",v==="set");
+  if(v==="list")renderList();if(v==="set")renderSet();scrollTo(0,0)}
+const PILL={"Intéressé":"p-int","À relancer":"p-rel","Devis envoyé":"p-int","Signé":"p-sig","Pas intéressé":"p-no"};
+function renderList(){
+  const arr=Object.values(store).sort((a,b)=>b.maj.localeCompare(a.maj));
+  $("#lst").innerHTML=arr.length?arr.map(x=>`<div class="item"><div class="grow"><b>${esc(x.societe)}</b><small>${esc(x.num)} · ${esc(PACKS[x.formule]?PACKS[x.formule].nom:"formule à choisir")}${AG[x.ag]?" · "+AG[x.ag][0]+" agents":""}${x.relance?" · relance le "+fd(x.relance):""}</small></div><span class="amt">${x.total?n0(x.total)+" F":""}</span>${x.statut?`<span class="pill ${PILL[x.statut]||"p-no"}">${esc(x.statut)}</span>`:""}<button class="btn sm" data-open="${x.id}">Ouvrir</button><button class="btn sm" data-del="${x.id}" title="Supprimer">🗑</button></div>`).join(""):`<div class="empty">Aucun devis pour l'instant.<br><br><button class="btn pri" onclick="newForm()">＋ Nouvel entretien</button></div>`;
+  $$("[data-open]").forEach(b=>b.onclick=()=>{cur=b.dataset.open;o=Object.assign(blank(),JSON.parse(JSON.stringify(store[cur])));step=7;show("form");render()});
+  $$("[data-del]").forEach(b=>b.onclick=()=>{const x=store[b.dataset.del];if(confirm(`Supprimer le devis « ${x.societe} » ?`)){delete store[b.dataset.del];sj(KEY,store);counts();renderList();toast("Devis supprimé")}});
+}
+function profHtml(){const P=prof();return `<div class="set"><h3>Mon profil</h3><p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Votre nom apparaît sur les devis (« Présenté par ») et vos initiales dans leur numéro.</p>
+   <div class="grid"><label class="f"><span>Nom et prénom</span><input data-p="nom" value="${esc(P.nom||"")}" placeholder="Ex. Kofi Agbo"></label><label class="f"><span>Initiales</span><input data-p="ini" value="${esc(P.ini||"")}" maxlength="3" placeholder="Ex. KA"></label>
+   <label class="f full"><span>Téléphone / WhatsApp</span><input data-p="tel" value="${esc(P.tel||"")}" placeholder="+229 01 …"></label></div></div>`}
+function bindProf(){$$("[data-p]").forEach(i=>i.oninput=()=>{const P=prof();P[i.dataset.p]=i.value.trim();sj("sacko_profil",P)})}
+function renderSet(){
+  const of=offre();
+  $("#vSet").innerHTML=`<h1>Réglages</h1><p class="lead">Enregistrés sur cet appareil. Le client ne voit jamais cette page.</p>${profHtml()}
+  <div class="set"><h3>Lien pour mon collaborateur</h3><p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Donnez ce lien à un collaborateur qui fait les entretiens sur le terrain. Il fait l'entretien, génère le devis PDF et l'envoie au client, puis vous envoie une copie avec la fiche complète. <b>Il ne voit pas vos prix planchers</b> et ne peut pas envoyer un devis sous votre plancher.</p>
+   <div class="top" style="margin:0"><button class="btn sm pri" id="linkCopy">🔗 Copier le lien collaborateur</button><button class="btn sm" id="linkWa">Envoyer sur WhatsApp</button></div>
+   <div style="font-size:12px;color:var(--muted);margin-top:8px;word-break:break-all" id="linkTxt"></div></div>
+  <div class="set"><h3>Offre promotionnelle</h3>
+   <div class="trow2"><span>Offre active</span><select data-t="offre_on"><option value="1" ${+T.offre_on?"selected":""}>Oui</option><option value="0" ${+T.offre_on?"":"selected"}>Non</option></select></div>
+   <div class="trow2"><span>Nom de l'offre</span><input data-t="offre_nom" value="${esc(T.offre_nom)}" style="text-align:left"></div>
+   <div class="trow2"><span>Fin de l'offre</span><input data-t="offre_fin" type="date" value="${esc(T.offre_fin)}"></div>
+   <p class="hint" style="font-size:12.5px;color:var(--muted);margin:6px 0 0">${of?`Offre en cours : encore ${of.jours} jours.`:"Pas d'offre en cours : les prix normaux s'appliquent."} Après la date de fin, l'outil repasse tout seul aux prix normaux.</p></div>
+  <div class="set"><h3>Prix des formules (jusqu'à 50 agents)</h3>
+   <div class="trow h"><span></span><span>Prix normal</span><span>Prix offre</span><span>Plancher 🔒</span></div>
+   ${["simple","complet","elite"].map(pk=>`<div class="trow"><span>${PACKS[pk].nom}</span><input data-t="${pk}_n" type="number" value="${T[pk+"_n"]}"><input data-t="${pk}_p" type="number" value="${T[pk+"_p"]}"><input data-t="${pk}_min" type="number" value="${T[pk+"_min"]}"></div>`).join("")}
+   <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">Le plancher n'apparaît jamais au client : l'outil vous alerte si le prix négocié passe en dessous.</p></div>
+  <div class="set"><h3>Majorations selon la taille (0 = désactivé)</h3><p style="font-size:12.5px;color:var(--muted);margin:0 0 6px">Laissez à 0 pour appliquer exactement les prix de votre fiche, quelle que soit la taille de l'agence.</p>
+   <div class="trow2"><span>De 51 à 150 agents (+ %)</span><input data-t="t2" type="number" value="${T.t2}"></div>
+   <div class="trow2"><span>Plus de 150 agents (+ %)</span><input data-t="t3" type="number" value="${T.t3}"></div>
+   <div class="trow2"><span>Par ville supplémentaire (+ %)</span><input data-t="villes" type="number" value="${T.villes}"></div></div>
+  <div class="set"><h3>Prix des options (F CFA)</h3>${OPTS.map(op=>`<div class="trow2"><span>${op.ic} ${esc(op.nom)}${op.el?' <small style="color:var(--green)">· inclus dans Elite</small>':""}</span><input data-t="op_${op.id}" type="number" value="${T["op_"+op.id]}"></div>`).join("")}</div>
+  <div class="set"><h3>Hébergement à partir de la 2e année (0 = ne pas afficher)</h3>
+   <div class="trow2"><span>Complet, par an</span><input data-t="heb_c" type="number" value="${T.heb_c}"></div>
+   <div class="trow2"><span>Elite, par an</span><input data-t="heb_e" type="number" value="${T.heb_e}"></div></div>
+  <div class="set"><h3>Calcul des économies</h3>
+   <div class="trow2"><span>Salaire moyen d'un agent par défaut</span><input data-t="salaire" type="number" value="${T.salaire}"></div>
+   <div class="trow2"><span>Coût d'une heure de travail administratif</span><input data-t="cout_h" type="number" value="${T.cout_h}"></div></div>
+  <div class="set"><h3>Ma signature</h3><p style="font-size:13px;color:var(--muted);margin:0 0 8px">Signez avec le doigt. Elle s'ajoute avec le cachet SACKO CONCEPT sur chaque devis.</p>
+   <canvas id="sig" width="900" height="300" style="width:100%;height:150px;border:1.5px dashed #BFCDE3;border-radius:12px;background:#fff;touch-action:none"></canvas>
+   <div class="top" style="margin:8px 0 0"><button class="btn sm" id="sigClr">Effacer</button><button class="btn sm grn" id="sigOk">Enregistrer ma signature</button><span id="sigSt" style="align-self:center;font-size:13px;color:var(--muted)"></span></div></div>
+  <div class="set"><h3>Registre d'authenticité</h3><p style="font-size:13px;color:var(--muted);margin:0 0 8px">${window.SACKO_REGISTRE_URL?"Registre relié : chaque devis PDF y est inscrit.":"Registre pas encore relié. Les QR codes fonctionnent déjà avec les informations du devis."}</p>
+   <label class="f">Code secret du registre<input id="pin" type="password" value="${esc(lj("sacko_pin",""))}"></label></div>
+  <div class="top"><button class="btn" id="bReset">Revenir aux réglages conseillés</button></div>`;
+  $$("[data-t]").forEach(i=>i.onchange=i.oninput=()=>{const k=i.dataset.t;T[k]=i.type==="number"?(+i.value||0):i.value;sj(TKEY,T)});
+  $("#pin").oninput=e=>sj("sacko_pin",e.target.value.trim());
+  $("#bReset").onclick=()=>{if(confirm("Revenir aux réglages conseillés ?")){T=Object.assign({},DEF);sj(TKEY,T);renderSet();toast("Réglages réinitialisés")}};
+  initSig();bindProf();
+  const tlink=baseLink()+"?r=terrain";$("#linkTxt").textContent=tlink;
+  $("#linkCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(tlink);toast("Lien collaborateur copié")};
+  $("#linkWa").onclick=()=>open("https://wa.me/?text="+encodeURIComponent("Voici le lien pour faire les entretiens SécuriPro sur le terrain :\n"+tlink+"\n\nFais l'entretien, génère le devis, envoie-le au client, puis envoie-moi la copie avec le bouton « Envoyer la copie à Hawa »."),"_blank");
+}
+function initSig(){const c=$("#sig"),x=c.getContext("2d");x.lineWidth=5;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0F2A6B";let dn=false,last=null;
+  const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.onpointerdown=e=>{dn=true;last=pt(e);c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!dn)return;const p=pt(e);x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p};c.onpointerup=()=>dn=false;
+  const old=lj("sacko_sig","");if(old){const im=new Image();im.onload=()=>x.drawImage(im,0,0,c.width,c.height);im.src=old;$("#sigSt").textContent="Signature enregistrée ✓"}
+  $("#sigClr").onclick=()=>{x.clearRect(0,0,c.width,c.height);sj("sacko_sig","");$("#sigSt").textContent="Signature effacée"};
+  $("#sigOk").onclick=()=>{sj("sacko_sig",c.toDataURL("image/png"));$("#sigSt").textContent="Signature enregistrée ✓";toast("Signature enregistrée")}}
+
+/* =================== PRÉSENTATION CLIENT =================== */
+function present(){
+  const pk=o.formule||recoPack();const q=quoteFor(pk);const of=q.of;const P=PACKS[pk];const r=roi();
+  const ps=o.problemes.map(id=>PROBS.find(p=>p.id===id)).filter(Boolean);
+  const opts=q.L.filter(z=>!z.pack&&!/^Taille|villes/.test(z.l));
+  $("#pres").innerHTML=`<div class="pw"><div class="ptop"><img src="../assets/sacko-logo-96.png"><div><b>SACKO CONCEPT</b><small>Proposition SécuriPro</small></div><span class="sp"></span><button class="btn sm" onclick="$('#pres').classList.remove('on')">✕ Fermer</button></div>
+  <div class="kick">Proposition pour ${esc(o.societe||"votre agence")}</div><div class="ph">${P.nom.replace("SécuriPro","Sécuri<span>Pro</span>")}</div><p class="lead">${esc(P.tag)}</p>
+  ${of?`<span class="offer">🎁 ${esc(T.offre_nom)} · jusqu'au ${of.fin.toLocaleDateString("fr-FR")}</span>`:""}
+  <div class="pg"><div style="display:flex;flex-direction:column;gap:14px">
+    ${ps.length?`<div class="pc"><h3>Vos problèmes, nos solutions</h3><ul>${ps.map(p=>`<li><b>${p.ic} ${esc(p.l)}</b>${esc(p.s)}</li>`).join("")}</ul></div>`:""}
+    <div class="pc"><h3>Ce qui est inclus</h3><ul>${P.inc.map(x=>`<li>✓ ${esc(x)}</li>`).join("")}${opts.map(z=>`<li>✓ <b style="display:inline">${esc(z.l)}</b>${z.inc?" · inclus":""}</li>`).join("")}</ul></div>
+  </div><div style="display:flex;flex-direction:column;gap:14px">
+    <div class="pc pprice"><h3>Votre investissement</h3>${q.eco>0?`<s>${fcfa(q.normal)}</s>`:""}<div class="big">${fcfa(q.total)}</div>${q.eco>0?`<span class="sv">Vous économisez ${fcfa(q.eco)}</span>`:""}
+      <div style="margin-top:12px">${echeancier(q).map(e=>`<div class="row"><span>${esc(e.l)}</span><b>${fcfa(e.v)}</b></div>`).join("")}</div>
+      ${of?`<div class="cd"><div><b>${of.jours}</b><span>jours</span></div><div><b>${of.h}</b><span>heures</span></div><div style="flex:2"><b style="font-size:15px;padding-top:4px">${of.fin.toLocaleDateString("fr-FR")}</b><span>fin de l'offre</span></div></div>`:""}</div>
+    ${r.m?`<div class="pc"><h3>Votre retour sur investissement</h3><ul><li><b>${fcfa(r.m)} par mois</b>de pertes évitées (estimation prudente)</li><li><b>Remboursé en ${r.mois} mois</b>puis du gain pour votre agence</li><li><b>${fcfa(r.an3)}</b>de gain net estimé sur 3 ans</li></ul></div>`:""}
+    <div class="pc"><h3>Nos garanties</h3><ul><li>✓ Hébergement sécurisé et sauvegardes quotidiennes</li><li>✓ Formation de vos équipes</li><li>✓ Garantie de 3 mois après la mise en service</li><li>✓ Accompagnement local : Cotonou, Lomé, Bamako</li></ul></div>
+  </div></div></div>`;
+  $("#pres").classList.add("on");$("#pres").scrollTop=0;
+}
+
+/* =================== DEVIS PDF / EXPORTS =================== */
+const STAMP=`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><path id="cp" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><g fill="none" stroke="#1D4FA8"><circle cx="100" cy="100" r="96" stroke-width="4"/><circle cx="100" cy="100" r="88" stroke-width="1.5"/><circle cx="100" cy="100" r="56" stroke-width="1.5"/></g><text fill="#1D4FA8" font-family="Inter,Arial" font-size="13.2" font-weight="800" letter-spacing="1.2"><textPath href="#cp">SACKO CONCEPT • ABOMEY-CALAVI • RCCM RB/ABC/24 A 100536 •</textPath></text><text x="100" y="94" text-anchor="middle" fill="#1D4FA8" font-family="Inter,Arial" font-size="17" font-weight="800">SACKO</text><text x="100" y="113" text-anchor="middle" fill="#1D4FA8" font-family="Inter,Arial" font-size="12" font-weight="700" letter-spacing="1">CONCEPT</text><text x="100" y="131" text-anchor="middle" fill="#1D4FA8" font-family="Inter,Arial" font-size="8.5" font-weight="700" letter-spacing=".8">DEVIS OFFICIEL</text></svg>`;
+const SITE_URL="https://www.sackoconcept.com";
+function verifUrl(q){return `${SITE_URL}/verification/?`+new URLSearchParams({n:o.num,k:o.code,c:o.societe,t:String(q.total),d:fd(o.maj.slice(0,10))})}
+function qrImg(t){try{const qr=qrcode(0,"M");qr.addData(t);qr.make();return qr.createDataURL(4,2)}catch(e){return ""}}
+async function registre(q){const url=window.SACKO_REGISTRE_URL,pin=lj("sacko_pin","");if(!url||!pin)return null;
+  try{const r=await fetch(url+"?"+new URLSearchParams({action:"enregistrer",pin,n:o.num,code:o.code,client:o.societe,total:String(q.total),date:fd(o.maj.slice(0,10)),formule:PACKS[q.pk].nom,validite:fd(o.validite)}));return !!(await r.json()).ok}catch(e){return false}}
+let stampPng="";(()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=600;c.getContext("2d").drawImage(im,0,0,600,600);stampPng=c.toDataURL("image/png")};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(STAMP.replace('href="#cp"','href="#cp" xlink:href="#cp"').replace('<svg ','<svg xmlns:xlink="http://www.w3.org/1999/xlink" '))})();
+async function prepare(){
+  if(TERRAIN&&!o.par){toast("Indiquez votre nom (vendeur)");go(0);return null}
+  if(!save(true)){toast("Indiquez d'abord la raison sociale du client");go(0);return null}
+  const pk=o.formule||recoPack();const q=quoteFor(pk);
+  if(TERRAIN&&q.below){toast("Prix trop bas : appelez Hawa avant d'envoyer ce devis");return null}
+  registre(q).then(rr=>{if(rr===true)toast("Devis inscrit au registre ✓")});
+  return q;
+}
+function devisHtml(q){const pk=q.pk;const P=PACKS[pk];
+  const cli=[o.societe,o.sigle&&`(${o.sigle})`].filter(Boolean).join(" ");const sig=lj("sacko_sig","");const ech=echeancier(q);
+  return `<div class="d-top"><div class="br"><img src="../assets/sacko-logo-512.png"><div><b>SACKO CONCEPT</b><small>Studio digital &amp; solutions métier</small></div></div>
+   <div><h2>DEVIS</h2><div class="meta">N° <b>${esc(o.num)}</b><br>Date : ${fd(o.maj.slice(0,10))}<br>Valable jusqu'au : ${fd(o.validite)}${o.par?`<br>Présenté par : ${esc(o.par)}`:""}</div></div></div>
+  <div class="d-par"><div><h4>Émetteur</h4><b>SACKO CONCEPT</b><br>RCCM RB/ABC/24 A 100536 · Abomey-Calavi, Bénin<br>SACKO CONCEPT LLC · EIN 35-2950833<br>+229 01 57 23 63 73 · contact@sackoconcept.com${o.par&&o.par!==OWNER?`<br>Votre contact : ${esc(o.par)}${o.par_tel?" · "+esc(o.par_tel):""}`:""}</div>
+   <div><h4>Client</h4><b>${esc(cli)}</b><br>${esc([o.ville,o.pays].filter(Boolean).join(", "))}${o.rccm?`<br>RCCM ${esc(o.rccm)}`:""}${o.ifu?` · IFU ${esc(o.ifu)}`:""}<br>À l'attention de ${esc(o.dir_nom||"la direction")}${o.dir_fct?", "+esc(o.dir_fct):""}${o.dir_tel?`<br>${esc(o.dir_tel)}`:""}${o.dir_email?` · ${esc(o.dir_email)}`:""}</div></div>
+  ${q.of&&q.eco>0?`<div class="d-offer">🎁 <b>${esc(T.offre_nom)}</b> : prix valables jusqu'au ${q.of.fin.toLocaleDateString("fr-FR")}.</div>`:""}
+  <table class="d"><tr><th>Désignation</th><th class="r">Prix normal</th><th class="r">Votre prix</th></tr>
+   ${q.L.map(z=>`<tr><td><b>${esc(z.l)}</b>${z.pack?`<div class="d-inc">${esc(P.inc.join(" · "))}</div>`:""}</td><td class="r">${z.inc?"":z.n!==z.p?`<s>${fcfa(z.n)}</s>`:fcfa(z.n)}</td><td class="r">${z.inc?"Inclus":fcfa(z.p)}</td></tr>`).join("")}
+   ${q.remV?`<tr><td>Remise commerciale de ${q.rem} %</td><td></td><td class="r">− ${fcfa(q.remV)}</td></tr>`:""}
+   ${q.forced?`<tr><td>Ajustement commercial</td><td></td><td class="r">${fcfa(q.total-(q.promo-q.remV))}</td></tr>`:""}
+   <tr class="tot"><td>TOTAL</td><td class="r">${q.eco>0?`<s style="color:#CFE0FF">${fcfa(q.normal)}</s>`:""}</td><td class="r">${fcfa(q.total)}</td></tr>
+   ${q.eco>0?`<tr class="eco"><td>Votre économie</td><td></td><td class="r">${fcfa(q.eco)}</td></tr>`:""}
+   ${ech.map(e=>`<tr class="sub"><td>${esc(e.l)} · ${esc(e.d)}</td><td></td><td class="r">${fcfa(e.v)}</td></tr>`).join("")}
+   ${q.heb?`<tr class="sub"><td>Hébergement et maintenance à partir de la 2e année</td><td></td><td class="r">${fcfa(q.heb)} / an</td></tr>`:""}</table>
+  <div class="d-grid"><div><h4>Ce qui est compris</h4><ul><li>Personnalisation à vos couleurs et à votre nom</li><li>Import de vos agents, sites et clients</li><li>Création des accès de chaque utilisateur</li><li>Formation de vos équipes</li><li>Garantie de 3 mois après la mise en service</li></ul></div>
+   <div><h4>Conditions</h4><ul><li>Acompte de ${q.acc} % à la signature, solde selon l'échéancier</li><li>Paiement : ${esc(o.paiement||"virement, Mobile Money ou auprès de nos représentants")}</li><li>Mise en service : ${esc(o.delai||"4 à 6 semaines")} après l'acompte</li><li>Licence d'utilisation non exclusive : SécuriPro reste la propriété de SACKO CONCEPT</li></ul></div></div>
+  <div class="d-sig"><div><b>Bon pour accord · le client</b><br>Date, nom, signature et cachet</div><div><b>SACKO CONCEPT</b><br>Hawa Sacko, fondatrice · le ${fd(o.maj.slice(0,10))}<div class="d-sign">${sig?`<img class="sg" src="${sig}">`:""}<img class="st" src="${stampPng||""}"></div></div>
+  <div class="d-ver"><img src="${qrImg(verifUrl(q))}"><div><b>Authenticité</b><br>Scannez le QR code ou allez sur <b>sackoconcept.com/verification</b><br>N° <b>${esc(o.num)}</b><br>Code <b>${esc(o.code)}</b></div></div></div>
+  <div class="d-foot"><strong>Pour préparer votre version de test, <a style="color:#205cc1;text-decoration:underline" href="https://www.sackoconcept.com/configuration-securipro.html">remplissez le formulaire de configuration</a>.</strong><br><b>SACKO CONCEPT LLC</b> · 8206 Louisiana Blvd NE, Ste A 8694, Albuquerque, NM 87113, États-Unis · EIN 35-2950833 · +1 505 464 2331<br><b>SACKO CONCEPT Bénin</b> · RCCM RB/ABC/24 A 100536 · Abomey-Calavi, Bénin · +229 01 57 23 63 73 · contact@sackoconcept.com · sackoconcept.com</div>`;}
+async function doPdf(){const q=await prepare();if(!q)return;
+  $("#print").innerHTML=devisHtml(q);const t=document.title;document.title=`Devis ${o.num} - ${o.societe}`;setTimeout(()=>{print();document.title=t},300);}
+async function pdfFile(q){
+  if(!window.html2pdf){toast("Connexion internet nécessaire la première fois pour créer le PDF");return null}
+  const box=$("#pdfbox");box.innerHTML=`<div class="dv pg">${devisHtml(q)}</div>`;
+  await new Promise(r=>setTimeout(r,120));
+  const name=`Devis-${o.num}-${slug(o.societe)}.pdf`;
+  const blob=await html2pdf().set({margin:0,filename:name,image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#fff",scrollX:0,scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["legacy"]}}).from(box.firstElementChild).outputPdf("blob");
+  box.innerHTML="";return new File([blob],name,{type:"application/pdf"});
+}
+function dl(file){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}
+function msgClient(q){const pk=q.pk;const prenom=(o.dir_nom||"").trim();const par=o.par||OWNER;
+  return `Bonjour${prenom?" "+prenom:""},\n\nMerci pour notre échange. Voici votre devis SécuriPro *${o.num}* :\n\n• Formule : ${PACKS[pk].nom}\n${q.eco>0?`• Prix normal : ${fcfa(q.normal)}\n`:""}• *Votre prix : ${fcfa(q.total)}*${q.eco>0?`\n• Économie : ${fcfa(q.eco)}`:""}\n• Acompte à la signature (${q.acc} %) : ${fcfa(q.accV)}\n${q.of?`\n🎁 ${T.offre_nom}, valable jusqu'au ${q.of.fin.toLocaleDateString("fr-FR")}.\n`:""}\nDémo : sackoconcept.com/cgsp\nVérification du devis : sackoconcept.com/verification\n\n${par} · SACKO CONCEPT${o.par_tel?"\n"+o.par_tel:"\n+229 01 57 23 63 73"}`}
+function msgCopy(q){return `📋 *Copie devis ${o.num}*\nClient : ${o.societe}${o.dir_nom?" ("+o.dir_nom+(o.dir_tel?", "+o.dir_tel:"")+")":""}\nFormule : ${PACKS[q.pk].nom}\nTotal : ${fcfa(q.total)}${q.eco>0?" (normal "+fcfa(q.normal)+")":""}${q.rem?"\nRemise : "+q.rem+" %":""}\nAcompte ${q.acc} % : ${fcfa(q.accV)}\nStatut : ${o.statut||"—"}${o.relance?" · relance le "+fd(o.relance):""}\nPrésenté par : ${o.par||OWNER}${o.notes?"\nNotes : "+o.notes:""}`}
+async function share(file,text,tel){
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return true}catch(e){if(e&&e.name==="AbortError")return false}}
+  if(file)dl(file);
+  open((tel?`https://wa.me/${tel}?text=`:"https://wa.me/?text=")+encodeURIComponent(text+(file?"\n\n(Devis PDF joint)":"")),"_blank");
+  if(file)toast("PDF téléchargé : joignez-le dans la conversation WhatsApp");return true;
+}
+async function dlPdf(){const q=await prepare();if(!q)return;toast("Création du devis PDF…");const f=await pdfFile(q);if(f){dl(f);toast("Devis PDF téléchargé ✓")}}
+function ficheLink(){const data=btoa(unescape(encodeURIComponent(JSON.stringify(o))));return baseLink()+"#f="+data}
+async function sendFiche(){
+  if(!o.societe){toast("Indiquez la raison sociale du client");go(0);return}
+  if(!o.par){toast("Indiquez votre nom (vendeur)");go(0);return}
+  const pk=o.formule||recoPack();const q=quoteFor(pk);const link=ficheLink();
+  const opt=(o.options||[]).map(id=>(OPTS.find(x=>x.id===id)||{}).nom).concat((o.custom||[]).map(c=>c.l)).filter(Boolean).join(", ")||"aucune";
+  const msg=`📋 *Fiche entretien SécuriPro*\nVendeur : ${o.par}\nClient : ${o.societe}${o.dir_nom?" ("+o.dir_nom+(o.dir_tel?", "+o.dir_tel:"")+")":""}\nVille : ${o.ville||"—"}\nFormule retenue : ${PACKS[pk].nom}\nOptions : ${opt}\nPrix présenté : ${fcfa(q.total)}${o.remise?" (remise "+o.remise+"%)":""}\nStatut : ${o.statut||"—"}${o.notes?"\nNotes : "+o.notes:""}\n\n👉 Ouvre cette fiche pour créer le devis :\n${link}`;
+  open(`https://wa.me/${OWNER_WA}?text=`+encodeURIComponent(msg),"_blank");
+  toast("Fiche prête : envoyez-la à Hawa");
+}
+async function sendClient(){const q=await prepare();if(!q)return;toast("Création du devis PDF…");const f=await pdfFile(q);
+  const ok=await share(f,msgClient(q),(o.dir_tel||"").replace(/[^\d]/g,""));
+  if(ok&&TERRAIN){o.envoye=new Date().toISOString();save(true);if(step===7)render();setTimeout(()=>toast("Dernière étape : envoyez la copie à Hawa 📩"),1500)}
+  if(ok&&o.statut==="Intéressé"){o.statut="Devis envoyé";const d=new Date();d.setDate(d.getDate()+2);o.relance=o.relance||d.toISOString().slice(0,10);save(true);if(step===7)render()}}
+async function sendTerrainCopy(){const q=await prepare();if(!q)return;toast("Création du devis PDF…");const f=await pdfFile(q);
+  const ok=await share(f,msgCopy(q)+(o.envoye?"\nDevis envoyé au client ✓":"\nDevis pas encore envoyé au client")+"\n\n👉 Fiche complète : "+ficheLink(),OWNER_WA);
+  if(ok){o.copie=new Date().toISOString();save(true);if(step===7)render()}}
+async function sendCopy(){const q=await prepare();if(!q)return;toast("Création du devis PDF…");const f=await pdfFile(q);await share(f,msgCopy(q),OWNER_WA)}
+function flat(x){const pk=x.formule||"";const q=PACKS[pk]?quoteFor(pk,x):null;return {"N° devis":x.num,"Date":fd((x.maj||"").slice(0,10)),"Client":x.societe,"Décideur":x.dir_nom,"Fonction":x.dir_fct,"Téléphone":x.dir_tel,"E-mail":x.dir_email,"Ville":x.ville,"Pays":x.pays,"Agents":AG[x.ag]?AG[x.ag][0]:"","Agents (exact)":x.nb_agents,"Sites":x.sites,"Villes":x.villes,"Problèmes":(x.problemes||[]).map(id=>(PROBS.find(p=>p.id===id)||{}).l).join(", "),"Formule":PACKS[pk]?PACKS[pk].nom:"","Options":(x.options||[]).map(id=>(OPTS.find(p=>p.id===id)||{}).nom).concat((x.custom||[]).map(c=>c.l)).filter(Boolean).join(", "),"Prix normal":q?q.normal:"","Total":q?q.total:"","Remise %":x.remise,"Acompte %":x.acompte,"Paiement du solde":x.solde,"Présenté par":x.par,"Statut":x.statut,"Relance":fd(x.relance),"Notes":x.notes}}
+function xls(list,name){if(!window.XLSX){toast("Connexion internet nécessaire pour l'export Excel");return}const wb=XLSX.utils.book_new();const ws=XLSX.utils.json_to_sheet(list.map(flat));ws["!cols"]=Object.keys(flat(list[0])).map(()=>({wch:20}));XLSX.utils.book_append_sheet(wb,ws,"Devis");XLSX.writeFile(wb,name)}
+const slug=s=>String(s||"client").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"");
+function doXls(){if(save(true))xls([store[cur]],`${o.num}-${slug(o.societe)}.xlsx`)}
+
+/* =================== ÉVÉNEMENTS =================== */
+$("#bNext").onclick=()=>{if(step===STEPS.length-1){TERRAIN?sendFiche():sendClient();return}if(step===0&&!o.societe){toast("Indiquez la raison sociale du client");return}go(step+1)};
+$("#bPrev").onclick=()=>go(step-1);
+$("#bPres").onclick=present;$("#pbPrice").onclick=()=>go(7);
+$("#tNew").onclick=()=>{show("form");render()};
+$("#tList").onclick=()=>{if(dirty)save(true);show("list")};
+$("#tSet").onclick=()=>{if(dirty)save(true);show("set")};
+$("#bNew").onclick=newForm;
+$("#bXlsAll").onclick=()=>{const l=Object.values(store);if(!l.length){toast("Aucun devis à exporter");return}xls(l,`Devis-SACKO-${today()}.xlsx`)};
+$("#bJson").onclick=()=>{const b=new Blob([JSON.stringify({devis:store,reglages:T,num:lj(NKEY,{})},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`sauvegarde-devis-${today()}.json`;a.click()};
+$("#fJson").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);Object.assign(store,d.devis||{});sj(KEY,store);if(d.reglages){T=Object.assign({},DEF,d.reglages);sj(TKEY,T)}if(d.num)sj(NKEY,d.num);counts();renderList();toast("Sauvegarde restaurée")}catch(x){toast("Fichier invalide")}})};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#pres").classList.remove("on")});
+window.addEventListener("beforeunload",()=>{if(dirty)save(true)});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(TERRAIN){$("#tList").style.display="none";$("#tSet").style.display="none";const sm=document.querySelector(".hd small");if(sm)sm.textContent="Entretien terrain";}
+(function(){const m=(location.hash||"").match(/[#&]f=([^&]+)/);if(m){try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));o=Object.assign(blank(),d);o.id=null;cur=null;step=7;history.replaceState(null,"",location.pathname);setTimeout(()=>toast("Fiche du collaborateur chargée"),400);}catch(e){}}})();
+counts();render();
+</script>
+</body>
+</html>

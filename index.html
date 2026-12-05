@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="p:domain_verify" content="fa28be31f671a7d8e08de573d53536e8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SACKO CONCEPT Apps</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="canonical" href="https://www.sackoconcept.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SACKO CONCEPT">
+<meta property="og:title" content="SACKO CONCEPT — Applications de gestion pour PME">
+<meta property="og:description" content="L'application de votre entreprise, à votre image. Testez la démo gratuite.">
+<meta property="og:url" content="https://www.sackoconcept.com/">
+<meta property="og:image" content="https://www.sackoconcept.com/assets/hero-studio.webp">
+<meta name="description" content="Applications de gestion pour PME, à votre image, testables gratuitement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="sacko-apps.css">
+<link rel="icon" href="assets/sacko-logo-96.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/sacko-logo-96.png" alt="" width="38" height="38"><b>SACKO CONCEPT</b></a>
+    <div class="navlinks">
+      <a href="index.html" class="on" aria-current="page">Accueil</a>
+      <a href="applications.html">Applications</a>
+      <a href="offres.html">Offres</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="navcta"><a class="navlink-client hide-sm" href="espace-client.html">Espace client</a><a class="btn btn-ghost hide-sm" href="devis.html">Demander un devis</a><a class="btn btn-gold" href="commencer.html"><span class="lg-label">Commencer gratuitement</span><span class="sm-label">Essai gratuit</span></a></div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Applications de gestion pour PME</div>
+    <h1>L'application de votre entreprise, <em>à votre image</em></h1>
+    <p class="lead">Clients, équipes, stocks, documents et relances réunis dans une seule application à votre image. Sur ordinateur et sur téléphone, sans développeur et sans devis à six chiffres.</p>
+
+    <div class="asker">
+      <form id="ask">
+        <label for="q" class="eyebrow" style="position:absolute;left:-9999px">Décrivez votre entreprise</label>
+        <input id="q" type="text" autocomplete="off" placeholder="Ex. : Je gère une société de nettoyage avec 25 agents…">
+        <button class="btn btn-gold" type="submit">Voir mon application</button>
+      </form>
+      <div class="chips" role="group" aria-label="Choisir un secteur">
+        <button class="chip" type="button" data-k="net" aria-pressed="true">Nettoyage</button>
+        <button class="chip" type="button" data-k="rh" aria-pressed="false">Ressources humaines</button>
+        <button class="chip" type="button" data-k="stock" aria-pressed="false">Commerce et stocks</button>
+        <button class="chip" type="button" data-k="phone" aria-pressed="false">Vente de téléphones</button>
+        <button class="chip" type="button" data-k="immo" aria-pressed="false">Immobilier</button>
+      </div>
+    </div>
+
+    <div class="preview" id="pv" aria-live="polite">
+      <div class="pv-bar"><i></i><i></i><i></i><span id="pv-url">sackoconcept.com/nettopro</span></div>
+      <div class="pv-body">
+        <div class="pv-side" id="pv-side"></div>
+        <div class="pv-main">
+          <h3 id="pv-title"></h3>
+          <div class="kpis" id="pv-kpis"></div>
+          <div class="rows" id="pv-rows"></div>
+        </div>
+      </div>
+      <div class="pv-note">Aperçu avec des données d'exemple. La démo complète est gratuite et sans inscription.</div>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-gold" id="demo-cta" href="commencer.html">Tester la démo gratuite</a>
+      <a class="btn btn-ghost" href="#offres">Voir les offres</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b>5</b><span>applications métier, une par secteur</span></div>
+    <div class="stat"><b>3</b><span>espaces : direction, équipe, clients</span></div>
+    <div class="stat"><b>FR · EN</b><span>pour vendre en Afrique, en Europe et aux États-Unis</span></div>
+    <div class="stat"><b>0 €</b><span>pour tester la démo avant de décider</span></div>
+  </div>
+</div>
+
+<section id="applications">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Les applications</div>
+      <h2>Une application pensée pour votre métier, pas un logiciel générique</h2>
+      <p>Chaque application part des vrais besoins du secteur. On la personnalise ensuite à votre nom, à vos couleurs et avec vos données.</p>
+      <a class="btn btn-ghost" href="applications.html" style="margin-top:22px">Voir le détail des applications</a>
+    </div>
+    <div class="apps">
+      <article class="app-card">
+        <div class="tag"><span><span class="dot" style="background:#7FC8A0"></span> Nettoyage</span><span class="status live">EN LIGNE</span></div>
+        <h3>NettoPro</h3>
+        <p>Pour les sociétés de nettoyage qui gèrent des agents, des sites et des contrats.</p>
+        <ul><li>Planning des agents et des sites</li><li>Devis, factures et relances</li><li>Espaces gérant, agent et client</li></ul>
+        <a class="go" href="nettopro/demo/">Tester la démo →</a>
+      </article>
+      <article class="app-card">
+        <div class="tag"><span><span class="dot" style="background:#8FB4E8"></span> Ressources humaines</span><span class="status live">EN LIGNE</span></div>
+        <h3>RH Pro</h3>
+        <p>Pour les PME, hôtels, écoles et cliniques qui gèrent leurs propres salariés.</p>
+        <ul><li>Dossiers salariés, congés et absences</li><li>Espace employé et signalements</li><li>Candidatures spontanées</li></ul>
+        <a class="go" href="rhpro/demo/">Tester la démo →</a>
+      </article>
+      <article class="app-card">
+        <div class="tag"><span><span class="dot" style="background:#E8B07F"></span> Commerce</span><span class="status live">EN LIGNE</span></div>
+        <h3>StockPro</h3>
+        <p>Pour les boutiques et commerçants qui veulent suivre leur stock au jour près.</p>
+        <ul><li>Stock, entrées et ventes</li><li>Espaces gérant et vendeur</li><li>Catalogue partageable aux clients</li></ul>
+        <a class="go" href="stockpro/demo/">Tester la démo →</a>
+      </article>
+      <article class="app-card">
+        <div class="tag"><span><span class="dot" style="background:#C9A4E8"></span> Téléphonie</span><span class="status live">EN LIGNE</span></div>
+        <h3>PhonePro</h3>
+        <p>Pour les vendeurs de téléphones haut de gamme : iPhone, Samsung, reprises et échanges.</p>
+        <ul><li>Stock par modèle et numéro IMEI</li><li>Ventes, reprises et échanges</li><li>Équipe : vendeurs, livreurs, présences</li></ul>
+        <a class="go" href="phonepro/demo/">Tester la démo →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="methode" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Méthode</div>
+      <h2>De la démo à votre application, en quatre étapes</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Vous testez</h3><p>Ouvrez la démo de votre secteur, gratuitement. Cliquez partout, sans inscription.</p></div>
+      <div class="step"><span class="n">02</span><h3>On en parle</h3><p>Un appel de 20 minutes pour lister vos besoins, votre équipe et vos documents.</p></div>
+      <div class="step"><span class="n">03</span><h3>On personnalise</h3><p>Votre logo, vos couleurs, vos fichiers Excel importés : clients, salariés, stock.</p></div>
+      <div class="step"><span class="n">04</span><h3>Vous l'utilisez</h3><p>En ligne sur ordinateur et téléphone, avec publication possible sur Play Store et App Store.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Tout est inclus</div>
+      <h2>Ce dont votre entreprise a besoin, déjà dans l'application</h2>
+    </div>
+  </div>
+  <div class="feat-wrap" aria-label="Fonctions incluses">
+    <div class="feat-row">
+      <span>Fiches clients</span><span>Devis</span><span>Factures</span><span>Relances automatiques</span><span>Planning</span><span>Gestion d'équipe</span><span>Présences</span><span>Stock</span><span>Documents</span><span>Tableau de bord</span>
+      <span>Fiches clients</span><span>Devis</span><span>Factures</span><span>Relances automatiques</span><span>Planning</span><span>Gestion d'équipe</span><span>Présences</span><span>Stock</span><span>Documents</span><span>Tableau de bord</span>
+    </div>
+    <div class="feat-row r">
+      <span>Espace client</span><span>Espace employé</span><span>Rôles et accès</span><span>Import Excel</span><span>Version mobile</span><span>Français et anglais</span><span>Euro, dollar, F CFA</span><span>Votre logo et vos couleurs</span><span>Votre nom de domaine</span>
+      <span>Espace client</span><span>Espace employé</span><span>Rôles et accès</span><span>Import Excel</span><span>Version mobile</span><span>Français et anglais</span><span>Euro, dollar, F CFA</span><span>Votre logo et vos couleurs</span><span>Votre nom de domaine</span>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs" class="pricing" style="padding-top:0">
+  <div class="wrap"><div class="head"><div class="eyebrow">Tarifs</div><h2>Des prix clairs, pour chaque métier</h2><p>Choisissez votre application. Prix en dollars US.</p></div></div>
+  <div class="wrap">
+    <div class="pr-bar">
+      <div class="pr-seg" role="group" aria-label="Choisir l'application">
+        <button type="button" data-app="nettopro" aria-pressed="true">NettoPro</button>
+        <button type="button" data-app="rhpro" aria-pressed="false">RH Pro</button>
+        <button type="button" data-app="stockpro" aria-pressed="false">StockPro</button>
+        <button type="button" data-app="phonepro" aria-pressed="false">PhonePro</button>
+      </div>
+    </div>
+    <p class="pr-for" id="prFor">Pour les sociétés de nettoyage : agents, sites, contrats et factures.</p>
+    <div class="pr-grid">
+      <article class="pr-card">
+        <div class="pr-top"><h3>Standard</h3><span class="pr-tag">Application web</span></div>
+        <p class="pr-desc">Pour démarrer simplement. S'ouvre avec un lien, sur tous les téléphones et ordinateurs.</p>
+        <div class="pr-price"><small>À partir de</small><b data-k="std">$299</b><span>paiement unique · hébergement 1 an inclus</span></div>
+        <ul class="pr-list" id="lStd"></ul>
+        <p class="pr-time" id="tStd">Livraison sous 4 semaines</p>
+        <a class="btn btn-ghost pr-cta" data-cta="Standard" href="devis.html#nettopro">Demander mon devis Standard</a>
+      </article>
+      <article class="pr-card pr-feat">
+        <span class="pr-badge">Recommandé</span>
+        <div class="pr-top"><h3>Premium</h3><span class="pr-tag">Votre app sur les stores</span></div>
+        <p class="pr-desc">Une vraie application Android et iPhone à votre nom, pour toute votre équipe.</p>
+        <div class="pr-price"><small>À partir de</small><b data-k="pre">$849</b><span>paiement unique · renouvellement dès <i data-k="ren">190 €</i> par an</span></div>
+        <ul class="pr-list" id="lPre"></ul>
+        <p class="pr-time">Livraison sous 6 à 8 semaines</p>
+        <a class="btn btn-gold pr-cta" data-cta="Premium" href="devis.html#nettopro">Demander mon devis Premium</a>
+      </article>
+      <article class="pr-card">
+        <div class="pr-top"><h3>Option Sérénité</h3><span class="pr-tag">On gère tout pour vous</span></div>
+        <p class="pr-desc">À ajouter à votre formule. Vous vous concentrez sur vos clients, nous nous occupons de l'application.</p>
+        <div class="pr-price"><small>À partir de</small><b data-k="ser">+ $49</b><span>par mois · mise en place dès <i data-k="std2">290 €</i></span></div>
+        <ul class="pr-list" id="lSer"></ul>
+        <p class="pr-time">Résiliable avec un mois de préavis</p>
+        <a class="btn btn-ghost pr-cta" data-cta="Sérénité" href="devis.html#nettopro">Demander mon devis Sérénité</a>
+      </article>
+    </div>
+    <div class="pr-notes">
+      <div><b>Prévente</b> : acompte de 30 % à la commande, solde à la livraison. Remboursement intégral si nous ne livrons pas dans les délais.</div>
+      <div><b>Offre de fin d'année</b> : −15 % sur votre formule jusqu'au 31 décembre 2026.</div>
+      <div><a id="prPage" href="nettopro/">Voir la page complète de NettoPro →</a></div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="final">
+    <div class="eyebrow">Prêt à commencer</div>
+    <h2>Testez votre future application aujourd'hui</h2>
+    <p>Ouvrez la démo de votre secteur, puis réservez un appel. On vous dit en 20 minutes ce que l'application peut faire pour vous.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="commencer.html">Tester la démo gratuite</a>
+      <a class="btn btn-ghost" href="https://calendly.com/sackoconcept8" target="_blank" rel="noopener">Réserver un appel</a>
+    </div>
+    <div class="contact">contact@sackoconcept.com</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="index.html"><img src="assets/sacko-logo-96.png" alt="" width="38" height="38"><b>SACKO CONCEPT</b></a><p>Applications de gestion et identité de marque pour les PME, en français et en anglais.</p></div>
+      <div><h4>Applications</h4><ul><li><a href="applications.html#nettopro">NettoPro</a></li><li><a href="applications.html#rhpro">RH Pro</a></li><li><a href="applications.html#stockpro">StockPro</a></li><li><a href="applications.html#phonepro">PhonePro</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="index.html#methode">Méthode</a></li><li><a href="offres.html">Offres</a></li><li><a href="contact.html#faq">FAQ</a></li><li><a href="espace-client.html">Espace client</a></li><li><a href="client.html">Demande de mise à jour</a></li><li><a href="studio.html">Boutique et packs</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://calendly.com/sackoconcept8" target="_blank" rel="noopener">Réserver un appel</a></li><li><a href="contact.html">contact@sackoconcept.com</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 SACKO CONCEPT LLC · Albuquerque, NM</span><span><a href="cgv.html">Conditions de vente</a> · <a href="confidentialite.html">Confidentialité</a></span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var P={
+    nettopro:{n:"NettoPro",f:"Pour les sociétés de nettoyage : agents, sites, contrats et factures.",t:"4 semaines",eur:[290,790,190,49],usd:[299,849,199,49],xof:[190000,520000,125000,32000],
+      std:["Espace gérant et espace client","Espace agent jusqu'à 50 agents","Devis, factures, relances, contrats","Planning, tâches et rappels","Votre logo, vos couleurs, votre devise"],
+      pre:["Applications Android et iPhone à votre nom","Agents illimités","Pointage GPS, photos avant / après","Rapports de rentabilité par client et par agent"]},
+    rhpro:{n:"RH Pro",f:"Pour les PME, hôtels, écoles et cliniques qui gèrent leurs salariés.",t:"4 semaines",eur:[290,790,190,49],usd:[299,849,199,49],xof:[190000,520000,125000,32000],
+      std:["Espace dirigeant, espace employé, candidatures","Dossiers salariés, congés et absences","Attestations et documents RH","Signalements des employés","Votre logo, vos couleurs, votre devise"],
+      pre:["Applications Android et iPhone à votre nom","Salariés illimités","Fiches de paie, heures sup et primes","Avances sur salaire et notes de frais"]},
+    stockpro:{n:"StockPro",f:"Pour les boutiques et commerçants qui suivent leur stock au jour près.",t:"3 semaines",eur:[190,590,120,29],usd:[199,649,129,29],xof:[95000,290000,75000,19000],
+      std:["Espace gérant et espace vendeur","Produits, photos, prix et stock","Ventes et alertes de stock faible","Catalogue à partager aux clients","Votre logo, vos couleurs, votre devise"],
+      pre:["Applications Android et iPhone à votre nom","Vendeurs et boutiques illimités","Rapports de ventes par vendeur, pertes","Clôture de caisse du jour, exports Excel"]},
+    phonepro:{n:"PhonePro",f:"Pour les vendeurs de téléphones haut de gamme : stock, ventes, reprises.",t:"3 semaines",eur:[220,690,140,35],usd:[239,749,149,39],xof:[125000,350000,85000,25000],
+      std:["Espace gérant, vendeur et livreur","Stock par modèle, capacité et IMEI","Ventes, reprises et échanges","Équipe et présences du jour","Votre logo, vos couleurs, votre devise"],
+      pre:["Applications Android et iPhone à votre nom","Vendeurs et boutiques illimités","Bilan de présence du mois","Clôture de caisse du jour, exports Excel"]}
+  };
+  var SER=["Import et mise à jour de vos données par notre équipe","Hébergement, sauvegardes et mises à jour des stores","Nouvelles fonctions incluses","Assistance prioritaire par WhatsApp","Formation des nouveaux membres de l'équipe"];
+  var app="nettopro",cur="usd";
+  var h=(location.hash||"").slice(1);if(P[h])app=h;
+  function fmt(n){if(cur==="xof")return n.toLocaleString("fr-FR")+" F CFA";if(cur==="usd")return "$"+n.toLocaleString("fr-FR");return n.toLocaleString("fr-FR")+" €"}
+  function li(arr,cls){return arr.map(function(x,i){return '<li class="'+(cls||"")+'" style="animation-delay:'+(i*45)+'ms">'+x+'</li>'}).join("")}
+  function draw(anim){
+    var a=P[app],v=a[cur];
+    document.querySelectorAll(".pr-seg [data-app]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.app===app)});
+    document.querySelectorAll(".pr-seg [data-cur]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.cur===cur)});
+    var vals={std:fmt(v[0]),pre:fmt(v[1]),ren:fmt(v[2]),ser:"+ "+fmt(v[3]),std2:fmt(v[0])};
+    document.querySelectorAll("[data-k]").forEach(function(el){var k=el.dataset.k;if(el.tagName==="B"&&anim){el.classList.add("swap");setTimeout(function(){el.textContent=vals[k];el.classList.remove("swap")},160)}else el.textContent=vals[k]});
+    document.getElementById("prFor").textContent=a.f;
+    document.getElementById("tStd").textContent="Livraison sous "+a.t;
+    document.getElementById("lStd").innerHTML=li(a.std.slice(0,4))+li(["Applications Android et iPhone"],"no");
+    document.getElementById("lPre").innerHTML=li(["Tout Standard"].concat(a.pre.slice(0,3),["Code source livré"]));
+    document.getElementById("lSer").innerHTML=li(SER.slice(0,4));
+    document.querySelectorAll(".pr-cta").forEach(function(b){b.href="devis.html#"+app});
+    var pg=document.getElementById("prPage");pg.href=app+"/dollars/";pg.textContent="Voir la page complète de "+a.n+" →";
+  }
+  document.querySelectorAll(".pr-seg [data-app]").forEach(function(b){b.onclick=function(){app=b.dataset.app;draw(true)}});
+  document.querySelectorAll(".pr-seg [data-cur]").forEach(function(b){b.onclick=function(){cur=b.dataset.cur;draw(true)}});
+  draw(false);
+})();
+</script>
+<script data-goatcounter="https://sackoconcept.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+const DATA={
+  net:{name:"NettoPro",c:"#7FC8A0",url:"sackoconcept.com/nettopro",demo:"nettopro/demo/",
+    side:["Tableau de bord","Planning","Agents","Sites clients","Devis et factures","Relances"],
+    title:"Tableau de bord · semaine 45",
+    kpis:[["Agents actifs","24","+2"],["Sites couverts","38","+3"],["Factures payées","92 %","+6 %"]],
+    head:["Site","Agent","Statut"],
+    rows:[["Clinique Les Palmiers","A. Kouassi","Terminé"],["Bureaux Atlantique","M. Diallo","En cours"],["Hôtel du Lac","F. Traoré","Terminé"],["Résidence Azur","S. Mensah","À venir"]]},
+  rh:{name:"RH Pro",c:"#8FB4E8",url:"sackoconcept.com/rhpro",demo:"rhpro/demo/",
+    side:["Tableau de bord","Salariés","Congés","Absences","Documents","Candidatures"],
+    title:"Ressources humaines · novembre",
+    kpis:[["Salariés","46","+3"],["Congés en attente","5",""],["Candidatures","12","+4"]],
+    head:["Salarié","Demande","Statut"],
+    rows:[["Aïcha Bamba","Congé 5 jours","Validé"],["Koffi Agbo","Attestation","En cours"],["Marie Lawson","Congé 2 jours","À valider"],["Ibrahim Sow","Signalement","En cours"]]},
+  stock:{name:"StockPro",c:"#E8B07F",url:"sackoconcept.com/stockpro",demo:"stockpro/demo/",
+    side:["Tableau de bord","Produits","Ventes","Entrées de stock","Vendeurs","Catalogue client"],
+    title:"Boutique · aujourd'hui",
+    kpis:[["Ventes du jour","37","+8"],["Produits","412",""],["Stock faible","6",""]],
+    head:["Produit","Stock","Alerte"],
+    rows:[["Robe wax taille M","3","Stock faible"],["Sac cuir camel","14","OK"],["Sandales dorées 39","2","Stock faible"],["Parfum 50 ml","21","OK"]]},
+  phone:{name:"PhonePro",c:"#C9A4E8",url:"sackoconcept.com/phonepro",demo:"phonepro/demo/",
+    side:["Tableau de bord","Stock par modèle","Ventes","Reprises et échanges","Équipe","Livraisons"],
+    title:"Magasin · aujourd'hui",
+    kpis:[["Ventes du jour","9","+2"],["Téléphones en stock","64",""],["Reprises","3","+1"]],
+    head:["Modèle","Opération","Statut"],
+    rows:[["iPhone 17 Pro Max 256 Go","Vente","Payé"],["Galaxy S26 Ultra","Échange","Payé"],["iPhone 16 Pro","Reprise","À vérifier"],["iPhone 17 Pro 512 Go","Livraison","En cours"]]},
+  immo:{name:"ImmoPro",c:"#D4B47A",url:"sackoconcept.com/immopro",demo:"devis.html",
+    side:["Tableau de bord","Biens","Locataires","Loyers","Visites","Documents"],
+    title:"Gestion locative · novembre",
+    kpis:[["Biens gérés","58","+4"],["Loyers encaissés","88 %","+5 %"],["Visites prévues","11",""]],
+    head:["Bien","Locataire","Loyer"],
+    rows:[["Appartement T3 Cocody","K. Yao","Payé"],["Villa Fidjrossè","N. Adjovi","Payé"],["Studio Haie Vive","D. Hounkpatin","En retard"],["Bureau Ganhi","SARL Delta","Payé"]]}
+};
+const warm=["En cours","À venir","À valider","Stock faible","À vérifier","En retard"];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function show(k){
+  const d=DATA[k];if(!d)return;
+  $("pv").style.setProperty("--accent",d.c);
+  $("pv-url").textContent=d.url;
+  $("pv-side").innerHTML='<div class="app"><i></i>'+esc(d.name)+'</div>'+d.side.map((s,i)=>'<div class="it'+(i?'':' on')+'">'+esc(s)+'</div>').join("");
+  $("pv-title").textContent=d.title;
+  $("pv-kpis").innerHTML=d.kpis.map(x=>'<div class="kpi"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b>'+(x[2]?'<em>'+esc(x[2])+'</em>':'')+'</div>').join("");
+  $("pv-rows").innerHTML='<div class="row">'+d.head.map(h=>'<span>'+esc(h)+'</span>').join("")+'</div>'+d.rows.map(r=>'<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span><span class="pill'+(warm.includes(r[2])?' w':'')+'">'+esc(r[2])+'</span></div>').join("");
+  const cta=$("demo-cta");cta.href=d.demo;cta.target="_self";
+  cta.textContent=d.demo.includes("devis")?"Être prévenu du lancement":"Tester la démo "+d.name;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k?"true":"false"));
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>show(c.dataset.k)));
+const KEYS=[["net",["nettoy","ménage","menage","propret","clean","entretien"]],["rh",["rh","salari","employ","personnel","congé","conge","école","ecole","clinique","hôtel","hotel","paie"]],["phone",["téléphone","telephone","iphone","samsung","phone","smartphone"]],["immo",["immo","locat","loyer","agence","appartement","villa","bien"]],["stock",["boutique","stock","commerce","magasin","vente","produit","shop"]]];
+$("ask").addEventListener("submit",e=>{
+  e.preventDefault();
+  const q=$("q").value.toLowerCase();
+  const hit=KEYS.find(([,w])=>w.some(x=>q.includes(x)));
+  show(hit?hit[0]:"stock");
+  $("pv").scrollIntoView({behavior:"smooth",block:"center"});
+});
+show("net");
+</script>
+<script src="sacko-config.js"></script>
+<script src="sacko-track.js" defer></script>
+<script src="sacko-promo.js" defer></script>
+<script src="sacko-lead.js" defer></script>
+</body>
+</html>
